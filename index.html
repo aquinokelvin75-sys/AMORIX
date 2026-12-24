@@ -7,344 +7,352 @@
 <meta name="theme-color" content="#100610">
 <title>AMORIX ❤️ Tu Asistente para Ligar</title>
 <style>
-:root {
-  --pink:#ff2d91;
-  --purple:#a855f7;
-  --bg:#100610;
-  --card:rgba(255,255,255,.075);
-}
+:root{--pink:#ff2d91;--purple:#a855f7;--card:rgba(255,255,255,.075)}
 *{box-sizing:border-box}
 body{
-  margin:0;color:white;font-family:Arial,sans-serif;
-  background:radial-gradient(ellipse at 50% 0%,#45102f 0%,#19091d 45%,#09050d 100%);
-  min-height:100vh;overflow-x:hidden;
+ margin:0;color:white;font-family:Arial,sans-serif;min-height:100vh;
+ background:radial-gradient(ellipse at 50% 0%,#45102f,#19091d 48%,#09050d);
+ overflow-x:hidden
 }
-button,input,textarea,select{font:inherit}
+button,input,textarea{font:inherit}
 button{cursor:pointer}
 header{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:18px 6%;position:sticky;top:0;z-index:5;
-  background:rgba(12,4,14,.78);backdrop-filter:blur(18px);
-  border-bottom:1px solid #ffffff12;
+ display:flex;justify-content:space-between;align-items:center;
+ padding:17px 6%;position:sticky;top:0;z-index:5;
+ background:#100610d9;backdrop-filter:blur(18px);
+ border-bottom:1px solid #ffffff18
 }
-.logo{
-  font-size:27px;font-weight:900;letter-spacing:3px;
-  color:#ff6bb5;text-shadow:0 0 12px #ff168a,0 0 30px #ff168a;
-}
+.logo{font-size:27px;font-weight:900;letter-spacing:3px;color:#ff6bb5;
+ text-shadow:0 0 12px #ff168a,0 0 30px #ff168a}
 .premium,.main-btn{
-  border:0;border-radius:30px;padding:12px 22px;color:white;
-  background:linear-gradient(100deg,#ff268b,#a52cff);
-  box-shadow:0 0 20px #ff268b70;
+ border:0;border-radius:30px;padding:12px 22px;color:white;
+ background:linear-gradient(100deg,#ff268b,#a52cff);
+ box-shadow:0 0 20px #ff268b70
 }
-main{max-width:850px;margin:auto;padding:35px 18px 110px}
-.hero{text-align:center;padding:22px 0 30px}
-.heart{
-  font-size:65px;display:inline-block;
-  filter:drop-shadow(0 0 20px #ff258f);
-  animation:beat 1.3s infinite;
-}
+main{max-width:850px;margin:auto;padding:30px 17px 110px}
+.hero{text-align:center;padding:20px 0 28px}
+.heart{font-size:65px;display:inline-block;filter:drop-shadow(0 0 20px #ff258f);animation:beat 1.3s infinite}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
 h1{font-size:clamp(30px,6vw,48px);margin:10px 0}
-.gradient{
-  background:linear-gradient(90deg,#ff5eaa,#d28aff,#ff5eaa);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
+.gradient{background:linear-gradient(90deg,#ff5eaa,#d28aff,#ff5eaa);-webkit-background-clip:text;background-clip:text;color:transparent}
 .subtitle{color:#d5c3d5;line-height:1.6}
 .panel{
-  background:var(--card);border:1px solid #ffffff20;
-  border-radius:23px;padding:23px;margin:18px 0;
-  backdrop-filter:blur(18px);
-  box-shadow:0 10px 35px #0005, inset 0 1px #ffffff12;
+ background:var(--card);border:1px solid #ffffff20;border-radius:23px;
+ padding:22px;margin:18px 0;backdrop-filter:blur(18px);
+ box-shadow:0 10px 35px #0005,inset 0 1px #ffffff12
 }
 .panel h2{margin-top:0;font-size:20px}
-.upload{
-  border:1px dashed #ff6bb5;border-radius:18px;padding:25px;
-  text-align:center;background:#ff2d910d;
-}
+.upload{border:1px dashed #ff6bb5;border-radius:18px;padding:24px;text-align:center;background:#ff2d910d}
 .upload input{max-width:100%;margin-top:15px}
 .preview{max-width:100%;max-height:280px;border-radius:14px;margin-top:15px}
-.styles{
-  display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
-}
+.styles{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
 .style{
-  padding:17px 10px;border-radius:16px;text-align:center;
-  border:1px solid #ffffff20;background:#ffffff09;color:white;
-  transition:.25s;
-}
-.style:hover,.style.active{
-  border-color:#ff5da9;background:#ff2d9125;
-  box-shadow:0 0 20px #ff2d9140;transform:translateY(-3px);
+ padding:16px 8px;border-radius:16px;text-align:center;
+ border:1px solid #ffffff20;background:#ffffff09;color:white;transition:.25s
 }
 .style span{display:block;font-size:25px;margin-bottom:7px}
+.style:hover,.style.active{border-color:#ff5da9;background:#ff2d9125;box-shadow:0 0 20px #ff2d9140;transform:translateY(-3px)}
 .main-btn{width:100%;font-weight:bold;font-size:16px;padding:16px;margin-top:15px}
-.main-btn:active{transform:scale(.98)}
 textarea,input[type=text]{
-  width:100%;background:#130b18;color:white;
-  border:1px solid #ffffff25;border-radius:13px;padding:14px;
-  outline:none;margin:8px 0;
+ width:100%;background:#130b18;color:white;border:1px solid #ffffff25;
+ border-radius:13px;padding:14px;outline:none;margin:8px 0
 }
 textarea:focus,input:focus{border-color:#ff5da9}
 .result{
-  white-space:pre-wrap;line-height:1.6;background:#120a18;
-  border:1px solid #ff5da944;border-radius:15px;padding:17px;
-  min-height:55px;margin-top:15px;
+ white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;
+ background:#120a18;border:1px solid #ff5da944;border-radius:15px;
+ padding:17px;min-height:55px;margin-top:15px
 }
-.tabs{
-  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px;
-}
-.tab{
-  padding:10px 15px;border-radius:25px;border:1px solid #ffffff22;
-  background:#ffffff0c;color:white;
-}
-.tab.active{background:#ff2d9140;border-color:#ff5da9}
+.status{font-size:13px;color:#e2c9df;margin-top:10px;line-height:1.5}
 .hidden{display:none!important}
-.status{font-size:13px;color:#d8bdd5;margin-top:10px}
 nav{
-  position:fixed;bottom:0;left:0;right:0;z-index:8;
-  display:flex;justify-content:space-around;padding:13px 5px;
-  background:#100811eF;backdrop-filter:blur(20px);
-  border-top:1px solid #ffffff20;
+ position:fixed;bottom:0;left:0;right:0;z-index:8;
+ display:flex;justify-content:space-around;padding:12px 5px;
+ background:#100811ed;backdrop-filter:blur(20px);border-top:1px solid #ffffff20
 }
 nav button{background:none;border:0;color:#d9c5d8;font-size:12px}
 nav button span{display:block;font-size:21px;margin-bottom:4px}
 nav button.active{color:#ff69b2}
-.floating{
-  position:fixed;bottom:-40px;z-index:-1;opacity:.25;
-  animation:floatUp linear infinite;pointer-events:none;
-}
+.floating{position:fixed;bottom:-40px;z-index:-1;opacity:.25;animation:floatUp linear infinite;pointer-events:none}
 @keyframes floatUp{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
-@media(min-width:650px){
- .styles{grid-template-columns:repeat(4,1fr)}
-}
+@media(min-width:650px){.styles{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
+
 <header>
-  <div class="logo">❤️ AMORIX</div>
-  <button class="premium" onclick="showPage('home')">AMORIX AI ✨</button>
+ <div class="logo">❤️ AMORIX</div>
+ <button class="premium" onclick="showPage('home')">AMORIX AI ✨</button>
 </header>
 
 <main>
 <section id="home" class="page">
-  <div class="hero">
-    <div class="heart">💗</div>
-    <h1><span class="gradient">Analiza, responde y enamora</span></h1>
-    <p class="subtitle">Tu asistente inteligente para conversaciones, conexiones y amor.</p>
+ <div class="hero">
+  <div class="heart">💗</div>
+  <h1><span class="gradient">Analiza, responde y enamora</span></h1>
+  <p class="subtitle">Tu asistente inteligente para conversaciones, conexiones y amor.</p>
+ </div>
+
+ <div class="panel">
+  <h2>💌 Analiza tu conversación</h2>
+  <p class="subtitle">Sube una captura y AMORIX te ayudará a entenderla y responder.</p>
+  <div class="upload">
+   <div style="font-size:35px">📸</div>
+   <strong>Subir captura</strong><br>
+   <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" onchange="previewImage(event)">
+   <img id="preview" class="preview hidden">
   </div>
 
-  <div class="panel">
-    <h2>💌 Analiza tu conversación</h2>
-    <p class="subtitle">Sube una captura y AMORIX te ayudará a entenderla y responder.</p>
-    <div class="upload">
-      <div style="font-size:35px">📸</div>
-      <strong>Subir captura</strong><br>
-      <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" onchange="previewImage(event)">
-      <img id="preview" class="preview hidden">
-    </div>
-    <h2 style="margin-top:25px">✨ Elige tu estilo de respuesta</h2>
-    <div class="styles" id="styles">
-      <button class="style active" data-style="Romántica" onclick="chooseStyle(this)"><span>🌹</span>Romántica</button>
-      <button class="style" data-style="Enamorada" onclick="chooseStyle(this)"><span>💘</span>Enamorada</button>
-      <button class="style" data-style="Coqueta" onclick="chooseStyle(this)"><span>😘</span>Coqueta</button>
-      <button class="style" data-style="Sutil" onclick="chooseStyle(this)"><span>🌷</span>Sutil</button>
-      <button class="style" data-style="Con confianza" onclick="chooseStyle(this)"><span>😎</span>Confianza</button>
-      <button class="style" data-style="Caos diabólico" onclick="chooseStyle(this)"><span>😈</span>Caos diabólico</button>
-      <button class="style" data-style="Remontada" onclick="chooseStyle(this)"><span>🔥</span>Remontada</button>
-      <button class="style" data-style="Rescate" onclick="chooseStyle(this)"><span>🛟</span>Rescate</button>
-    </div>
-    <button class="main-btn" onclick="analyzeScreenshot()">✨ Analizar mi captura</button>
-    <div id="imageResult" class="result hidden"></div>
-    <div id="imageStatus" class="status"></div>
+  <h2 style="margin-top:25px">✨ Elige tu estilo de respuesta</h2>
+  <div class="styles">
+   <button class="style active" data-style="Romántica" onclick="chooseStyle(this)"><span>🌹</span>Romántica</button>
+   <button class="style" data-style="Enamorada" onclick="chooseStyle(this)"><span>💘</span>Enamorada</button>
+   <button class="style" data-style="Coqueta" onclick="chooseStyle(this)"><span>😘</span>Coqueta</button>
+   <button class="style" data-style="Sutil" onclick="chooseStyle(this)"><span>🌷</span>Sutil</button>
+   <button class="style" data-style="Con confianza" onclick="chooseStyle(this)"><span>😎</span>Confianza</button>
+   <button class="style" data-style="Caos diabólico" onclick="chooseStyle(this)"><span>😈</span>Caos diabólico</button>
+   <button class="style" data-style="Remontada" onclick="chooseStyle(this)"><span>🔥</span>Remontada</button>
+   <button class="style" data-style="Rescate" onclick="chooseStyle(this)"><span>🛟</span>Rescate</button>
   </div>
 
-  <div class="panel">
-    <h2>💬 Modo Solo</h2>
-    <p class="subtitle">Escribe lo que quieres decir y deja que AMORIX te ayude.</p>
-    <textarea id="soloMessage" rows="3" placeholder="Escribe tu mensaje aquí..."></textarea>
-    <button class="main-btn" onclick="sendSolo()">Crear respuesta ❤️</button>
-    <div id="soloResult" class="result hidden"></div>
-    <div id="soloStatus" class="status"></div>
-  </div>
+  <button class="main-btn" id="analyzeButton" onclick="analyzeScreenshot()">✨ Analizar mi captura</button>
+  <div id="imageStatus" class="status"></div>
+  <div id="imageResult" class="result hidden"></div>
+ </div>
 
-  <div class="panel">
-    <h2>💑 Modo Partner (opcional)</h2>
-    <p class="subtitle">Puedes usar esta función o ignorarla. No necesitas añadir pareja.</p>
-    <input id="partnerName" type="text" placeholder="Nombre (opcional)">
-    <textarea id="partnerMessage" rows="3" placeholder="¿Qué quieres decirle?"></textarea>
-    <button class="main-btn" onclick="sendPartner()">Crear mensaje romántico 💗</button>
-    <div id="partnerResult" class="result hidden"></div>
-    <div id="partnerStatus" class="status"></div>
-  </div>
+ <div class="panel">
+  <h2>💬 Modo Solo</h2>
+  <p class="subtitle">Escribe lo que quieres decir y deja que AMORIX te ayude.</p>
+  <textarea id="soloMessage" rows="3" placeholder="Escribe tu mensaje aquí..."></textarea>
+  <button class="main-btn" id="soloButton" onclick="sendSolo()">Crear respuesta ❤️</button>
+  <div id="soloStatus" class="status"></div>
+  <div id="soloResult" class="result hidden"></div>
+ </div>
+
+ <div class="panel">
+  <h2>💑 Modo Partner (opcional)</h2>
+  <p class="subtitle">Puedes usar esta función o ignorarla. No necesitas añadir pareja.</p>
+  <input id="partnerName" type="text" placeholder="Nombre (opcional)">
+  <textarea id="partnerMessage" rows="3" placeholder="¿Qué quieres decirle?"></textarea>
+  <button class="main-btn" id="partnerButton" onclick="sendPartner()">Crear mensaje romántico 💗</button>
+  <div id="partnerStatus" class="status"></div>
+  <div id="partnerResult" class="result hidden"></div>
+ </div>
 </section>
 
 <section id="dreams" class="page hidden">
-  <div class="hero">
-    <div class="heart">✨</div>
-    <h1 class="gradient">AMORIX DREAMS</h1>
-    <p class="subtitle">Conversa con personajes virtuales creados con inteligencia artificial.</p>
-  </div>
-  <div class="panel">
-    <h2>🌙 Tu personaje virtual</h2>
-    <input id="dreamName" type="text" placeholder="Nombre del personaje (opcional)">
-    <textarea id="dreamMessage" rows="3" placeholder="Empieza una conversación..."></textarea>
-    <button class="main-btn" onclick="sendDream()">Hablar con mi personaje 💜</button>
-    <div id="dreamResult" class="result hidden"></div>
-    <div id="dreamStatus" class="status"></div>
-    <p class="status">Los personajes son virtuales y sus respuestas son generadas por IA.</p>
-  </div>
+ <div class="hero">
+  <div class="heart">✨</div>
+  <h1 class="gradient">AMORIX DREAMS</h1>
+  <p class="subtitle">Conversa con personajes virtuales creados con inteligencia artificial.</p>
+ </div>
+ <div class="panel">
+  <h2>🌙 Tu personaje virtual</h2>
+  <input id="dreamName" type="text" placeholder="Nombre del personaje (opcional)">
+  <textarea id="dreamMessage" rows="3" placeholder="Empieza una conversación..."></textarea>
+  <button class="main-btn" id="dreamButton" onclick="sendDream()">Hablar con mi personaje 💜</button>
+  <div id="dreamStatus" class="status"></div>
+  <div id="dreamResult" class="result hidden"></div>
+  <p class="status">Los personajes son virtuales y sus respuestas son generadas por IA.</p>
+ </div>
 </section>
 
 <section id="space" class="page hidden">
-  <div class="hero">
-    <div class="heart">💎</div>
-    <h1 class="gradient">Mi espacio</h1>
-    <p class="subtitle">Tu espacio personal de AMORIX.</p>
-  </div>
-  <div class="panel">
-    <h2>💖 Tu estilo favorito</h2>
-    <p class="subtitle">Elige un estilo en Inicio para crear tus respuestas.</p>
-    <button class="main-btn" onclick="showPage('home')">Volver al inicio</button>
-  </div>
+ <div class="hero"><div class="heart">💎</div><h1 class="gradient">Mi espacio</h1><p class="subtitle">Tu espacio personal de AMORIX.</p></div>
+ <div class="panel"><h2>💖 Tu estilo favorito</h2><p class="subtitle">Elige un estilo en Inicio para crear tus respuestas.</p><button class="main-btn" onclick="showPage('home')">Volver al inicio</button></div>
 </section>
 
 <section id="settings" class="page hidden">
-  <div class="hero">
-    <div class="heart">⚙️</div>
-    <h1 class="gradient">Ajustes</h1>
-  </div>
-  <div class="panel">
-    <h2>🌎 Idioma</h2>
-    <p class="subtitle">AMORIX está preparado para conversar en español o inglés.</p>
-    <button class="main-btn" onclick="alert('Próximamente: más ajustes de idioma.')">Configuración de idioma</button>
-  </div>
+ <div class="hero"><div class="heart">⚙️</div><h1 class="gradient">Ajustes</h1></div>
+ <div class="panel"><h2>🌎 Idioma</h2><p class="subtitle">Puedes escribirle a AMORIX en español o inglés.</p></div>
 </section>
 </main>
 
 <nav>
-  <button class="active" onclick="showPage('home',this)"><span>🏠</span>Inicio</button>
-  <button onclick="showPage('dreams',this)"><span>💬</span>Dreams</button>
-  <button onclick="showPage('space',this)"><span>💎</span>Mi espacio</button>
-  <button onclick="showPage('settings',this)"><span>⚙️</span>Ajustes</button>
+ <button class="active" onclick="showPage('home',this)"><span>🏠</span>Inicio</button>
+ <button onclick="showPage('dreams',this)"><span>💬</span>Dreams</button>
+ <button onclick="showPage('space',this)"><span>💎</span>Mi espacio</button>
+ <button onclick="showPage('settings',this)"><span>⚙️</span>Ajustes</button>
 </nav>
 
 <script>
-const AI_URL = "https://jolly-mouse-b29d.aquinokelvin75.workers.dev";
-let selectedStyle = "Romántica";
-let selectedImage = null;
+const AI_URL="https://jolly-mouse-b29d.aquinokelvin75.workers.dev";
+let selectedStyle="Romántica";
+let selectedImage=null;
 
 function showPage(id,button){
-  document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
-  document.getElementById(id).classList.remove('hidden');
-  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-  if(button) button.classList.add('active');
-  else document.querySelector('nav button').classList.toggle('active',id==='home');
-  window.scrollTo({top:0,behavior:'smooth'});
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ else if(id==="home")document.querySelector("nav button").classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 function chooseStyle(button){
-  document.querySelectorAll('.style').forEach(b=>b.classList.remove('active'));
-  button.classList.add('active');
-  selectedStyle=button.dataset.style;
+ document.querySelectorAll(".style").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ selectedStyle=button.dataset.style;
 }
 function previewImage(event){
-  const file=event.target.files[0];
-  if(!file)return;
-  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
-    alert('Usa una imagen JPG, PNG o WEBP.');return;
-  }
-  if(file.size>8*1024*1024){
-    alert('La imagen debe pesar menos de 8 MB.');return;
-  }
-  selectedImage=file;
-  const reader=new FileReader();
-  reader.onload=e=>{
-    const img=document.getElementById('preview');
-    img.src=e.target.result;img.classList.remove('hidden');
-  };
-  reader.readAsDataURL(file);
+ const file=event.target.files[0];
+ if(!file)return;
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+  alert("Selecciona una imagen JPG, PNG o WEBP.");return;
+ }
+ if(file.size>8*1024*1024){
+  alert("La imagen debe pesar menos de 8 MB.");return;
+ }
+ selectedImage=file;
+ const reader=new FileReader();
+ reader.onload=e=>{
+  const img=document.getElementById("preview");
+  img.src=e.target.result;
+  img.classList.remove("hidden");
+ };
+ reader.readAsDataURL(file);
 }
 async function callAI(path,data){
-  const response=await fetch(AI_URL+path,{
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify(data)
-  });
-  const result=await response.json();
-  if(!response.ok)throw new Error(result.error||result.message||'Error al conectar con AMORIX AI.');
-  return result;
-}
-function setStatus(id,message){document.getElementById(id).textContent=message}
-function setResult(id,message){
-  const el=document.getElementById(id);
-  el.textContent=message;el.classList.remove('hidden');
-}
-async function sendSolo(){
-  const message=document.getElementById('soloMessage').value.trim();
-  if(!message){alert('Escribe un mensaje primero.');return}
-  setStatus('soloStatus','✨ AMORIX está pensando...');
-  try{
-    const r=await callAI('/api/chat',{message,style:selectedStyle});
-    setResult('soloResult',r.reply||r.text||r.response||'No se recibió una respuesta.');
-    setStatus('soloStatus','❤️ Respuesta creada');
-  }catch(e){setStatus('soloStatus','Error: '+e.message)}
-}
-async function sendPartner(){
-  const message=document.getElementById('partnerMessage').value.trim();
-  if(!message){alert('Escribe lo que quieres decir.');return}
-  const name=document.getElementById('partnerName').value.trim();
-  setStatus('partnerStatus','💗 Preparando tu mensaje...');
-  try{
-    const r=await callAI('/api/chat',{
-      message:'Ayúdame a escribir un mensaje para '+(name||'mi persona especial')+'. '+message,
-      style:'Romántica'
-    });
-    setResult('partnerResult',r.reply||r.text||r.response||'No se recibió una respuesta.');
-    setStatus('partnerStatus','❤️ Mensaje listo');
-  }catch(e){setStatus('partnerStatus','Error: '+e.message)}
-}
-async function sendDream(){
-  const message=document.getElementById('dreamMessage').value.trim();
-  if(!message){alert('Escribe algo para comenzar.');return}
-  const name=document.getElementById('dreamName').value.trim()||'personaje virtual';
-  setStatus('dreamStatus','🌙 Tu personaje está escribiendo...');
-  try{
-    const r=await callAI('/api/chat',{
-      message:'Actúa como un personaje ficticio virtual llamado '+name+'. Mantén una conversación natural y respetuosa. Mensaje recibido: '+message,
-      style:'Natural y cariñosa'
-    });
-    setResult('dreamResult',r.reply||r.text||r.response||'No se recibió una respuesta.');
-    setStatus('dreamStatus','✨ Respuesta recibida');
-  }catch(e){setStatus('dreamStatus','Error: '+e.message)}
-}
-async function analyzeScreenshot(){
-  if(!selectedImage){alert('Primero selecciona una captura.');return}
-  setStatus('imageStatus','🔍 Analizando tu captura...');
-  try{
-    const base64=await new Promise((resolve,reject)=>{
-      const reader=new FileReader();
-      reader.onload=()=>resolve(reader.result);
-      reader.onerror=reject;
-      reader.readAsDataURL(selectedImage);
-    });
-    const r=await callAI('/api/analyze',{
-      imageBase64:base64,
-      mimeType:selectedImage.type,
-      style:selectedStyle
-    });
-    setResult('imageResult',r.reply||r.analysis||r.text||r.response||'No se recibió un análisis.');
-    setStatus('imageStatus','💖 Análisis completado');
-  }catch(e){setStatus('imageStatus','Error: '+e.message)}
+ const response=await fetch(AI_URL+path,{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify(data)
+ });
+ const raw=await response.text();
+ let result;
+ try{result=JSON.parse(raw)}
+ catch{throw new Error("El servidor devolvió una respuesta que no es JSON: "+raw.slice(0,250))}
+ if(!response.ok){
+  throw new Error(result.error||result.message||result.details||("Error del servidor: "+response.status));
+ }
+ return result;
 }
 
-// Corazones decorativos animados
-for(let i=0;i<15;i++){
-  const heart=document.createElement('div');
-  heart.className='floating';
-  heart.textContent=['♡','♥','💗','✧'][i%4];
-  heart.style.left=Math.random()*100+'%';
-  heart.style.fontSize=(15+Math.random()*22)+'px';
-  heart.style.animationDuration=(9+Math.random()*12)+'s';
-  heart.style.animationDelay=(-Math.random()*15)+'s';
-  document.body.appendChild(heart);
+/* Lee diferentes formatos de respuesta que puede devolver el servidor */
+function extractText(data){
+ if(data===null||data===undefined)return "";
+ if(typeof data==="string")return data;
+ if(Array.isArray(data)){
+  return data.map(extractText).filter(Boolean).join("\n");
+ }
+ const possible=[
+  data.answer,data.reply,data.analysis,data.text,data.response,
+  data.output,data.message,data.result,data.content
+ ];
+ for(const item of possible){
+  if(typeof item==="string"&&item.trim())return item;
+  if(item&&typeof item==="object"){
+   const found=extractText(item);
+   if(found)return found;
+  }
+ }
+ if(data.candidates){
+  const found=extractText(data.candidates);
+  if(found)return found;
+ }
+ if(data.parts){
+  const found=extractText(data.parts);
+  if(found)return found;
+ }
+ if(data.content&&Array.isArray(data.content.parts)){
+  const found=extractText(data.content.parts);
+  if(found)return found;
+ }
+ return "";
+}
+function displayResult(resultId,statusId,data,kind){
+ const answer=extractText(data);
+ if(answer){
+  const el=document.getElementById(resultId);
+  el.textContent=answer;
+  el.classList.remove("hidden");
+  setStatus(statusId,"❤️ "+kind+" completado.");
+ }else{
+  const el=document.getElementById(resultId);
+  el.textContent="El servidor respondió, pero no encontramos el texto de la respuesta. Respuesta técnica recibida:\n\n"+JSON.stringify(data,null,2);
+  el.classList.remove("hidden");
+  setStatus(statusId,"⚠️ La respuesta necesita revisión del servidor.");
+ }
+}
+function setStatus(id,message){document.getElementById(id).textContent=message}
+function setLoading(buttonId,statusId,message){
+ document.getElementById(buttonId).disabled=true;
+ document.getElementById(buttonId).style.opacity=".6";
+ setStatus(statusId,message);
+}
+function finishLoading(buttonId){
+ const b=document.getElementById(buttonId);
+ b.disabled=false;b.style.opacity="1";
+}
+
+async function sendSolo(){
+ const message=document.getElementById("soloMessage").value.trim();
+ if(!message){alert("Escribe un mensaje primero.");return}
+ setLoading("soloButton","soloStatus","✨ AMORIX está pensando...");
+ try{
+  const data=await callAI("/api/chat",{message,style:selectedStyle});
+  displayResult("soloResult","soloStatus",data,"Respuesta");
+ }catch(e){setStatus("soloStatus","Error: "+e.message)}
+ finally{finishLoading("soloButton")}
+}
+async function sendPartner(){
+ const message=document.getElementById("partnerMessage").value.trim();
+ if(!message){alert("Escribe lo que quieres decir.");return}
+ const name=document.getElementById("partnerName").value.trim();
+ setLoading("partnerButton","partnerStatus","💗 Preparando tu mensaje...");
+ try{
+  const data=await callAI("/api/chat",{
+   message:"Ayúdame a escribir un mensaje para "+(name||"mi persona especial")+". "+message,
+   style:"Romántica"
+  });
+  displayResult("partnerResult","partnerStatus",data,"Mensaje");
+ }catch(e){setStatus("partnerStatus","Error: "+e.message)}
+ finally{finishLoading("partnerButton")}
+}
+async function sendDream(){
+ const message=document.getElementById("dreamMessage").value.trim();
+ if(!message){alert("Escribe algo para comenzar.");return}
+ const name=document.getElementById("dreamName").value.trim()||"personaje virtual";
+ setLoading("dreamButton","dreamStatus","🌙 Tu personaje está escribiendo...");
+ try{
+  const data=await callAI("/api/chat",{
+   message:"Actúa como un personaje ficticio virtual llamado "+name+". Mantén una conversación natural, cariñosa y respetuosa. Mensaje recibido: "+message,
+   style:"Natural y cariñosa"
+  });
+  displayResult("dreamResult","dreamStatus",data,"Conversación");
+ }catch(e){setStatus("dreamStatus","Error: "+e.message)}
+ finally{finishLoading("dreamButton")}
+}
+async function analyzeScreenshot(){
+ if(!selectedImage){alert("Primero selecciona una captura.");return}
+ setLoading("analyzeButton","imageStatus","🔍 Analizando tu captura...");
+ document.getElementById("imageResult").classList.add("hidden");
+ try{
+  const base64=await new Promise((resolve,reject)=>{
+   const reader=new FileReader();
+   reader.onload=()=>resolve(reader.result);
+   reader.onerror=()=>reject(new Error("No se pudo leer la imagen."));
+   reader.readAsDataURL(selectedImage);
+  });
+  const data=await callAI("/api/analyze",{
+   imageBase64:base64,
+   mimeType:selectedImage.type,
+   style:selectedStyle
+  });
+  displayResult("imageResult","imageStatus",data,"Análisis");
+ }catch(e){setStatus("imageStatus","Error: "+e.message)}
+ finally{finishLoading("analyzeButton")}
+}
+
+/* Corazones decorativos */
+for(let i=0;i<16;i++){
+ const heart=document.createElement("div");
+ heart.className="floating";
+ heart.textContent=["♡","♥","💗","✧"][i%4];
+ heart.style.left=Math.random()*100+"%";
+ heart.style.fontSize=(15+Math.random()*22)+"px";
+ heart.style.animationDuration=(9+Math.random()*12)+"s";
+ heart.style.animationDelay=(-Math.random()*15)+"s";
+ document.body.appendChild(heart);
 }
 </script>
 </body>
