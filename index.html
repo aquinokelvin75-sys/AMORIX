@@ -92,7 +92,7 @@ textarea,input[type=text],input[type=email],input[type=password]{
 textarea:focus,input:focus{border-color:#ff5da9}
 .result{
  white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;
- background:#120a18;border:1px solid #ff5da944;
+ background:#120a18;border:1px solid #ff2d9144;
  border-radius:15px;padding:17px;min-height:55px;margin-top:15px;
 }
 .status{font-size:13px;color:#e2c9df;margin-top:10px;line-height:1.5}
@@ -135,8 +135,8 @@ nav button.active{color:#ff69b2}
 .auth-card h1{font-size:30px}
 .auth-card input{margin:9px 0;padding:15px}
 .auth-switch{
- background:none;border:0;color:#ff80bd;
- text-decoration:underline;margin-top:18px;
+ display:inline-block;background:none;border:0;color:#ff80bd;
+ text-decoration:underline;margin-top:16px;padding:8px;
 }
 .auth-message{
  min-height:35px;font-size:13px;line-height:1.5;
@@ -185,6 +185,26 @@ button:disabled{cursor:not-allowed;opacity:.6}
    <input id="authEmail" type="email" placeholder="Tu correo electrónico" autocomplete="email" required>
    <input id="authPassword" type="password" placeholder="Tu contraseña" autocomplete="current-password" minlength="6" required>
    <button id="authSubmit" class="main-btn" type="submit">Iniciar sesión ❤️</button>
+  </form>
+
+  <button type="button" id="forgotPasswordLink" class="auth-switch" onclick="showRecoveryForm()">
+   ¿Olvidaste tu contraseña?
+  </button>
+
+  <!-- FORMULARIO PARA SOLICITAR RECUPERACIÓN -->
+  <form id="recoveryForm" class="hidden">
+   <p class="subtitle">Escribe el correo de tu cuenta. Te enviaremos un enlace para recuperar el acceso.</p>
+   <input id="recoveryEmail" type="email" placeholder="Tu correo electrónico" autocomplete="email" required>
+   <button id="recoverySubmit" class="main-btn" type="submit">Enviar enlace ❤️</button>
+   <button type="button" class="auth-switch" onclick="backToLogin()">Volver al inicio de sesión</button>
+  </form>
+
+  <!-- FORMULARIO PARA CREAR UNA CONTRASEÑA NUEVA -->
+  <form id="newPasswordForm" class="hidden">
+   <p class="subtitle">Crea una contraseña nueva para tu cuenta AMORIX.</p>
+   <input id="newPassword" type="password" placeholder="Nueva contraseña" minlength="6" autocomplete="new-password" required>
+   <input id="confirmNewPassword" type="password" placeholder="Repite la nueva contraseña" minlength="6" autocomplete="new-password" required>
+   <button id="savePasswordButton" class="main-btn" type="submit">Guardar nueva contraseña 💗</button>
   </form>
 
   <div id="authMessage" class="auth-message"></div>
@@ -329,13 +349,24 @@ let selectedStyle = "Romántica";
 let selectedImage = null;
 let authMode = "login";
 let authBusy = false;
+let isRecoveryFlow = false;
 
-/* AUTENTICACIÓN */
+/* MENSAJES DE AUTENTICACIÓN */
+function showAuthMessage(message){
+ document.getElementById("authMessage").textContent=message;
+}
+
+/* CAMBIAR ENTRE INICIO DE SESIÓN Y REGISTRO */
 function setAuthMode(mode){
  authMode=mode;
 
  document.getElementById("loginTab").classList.toggle("active",mode==="login");
  document.getElementById("registerTab").classList.toggle("active",mode==="register");
+
+ document.getElementById("authForm").classList.remove("hidden");
+ document.getElementById("forgotPasswordLink").classList.toggle("hidden",mode!=="login");
+ document.getElementById("recoveryForm").classList.add("hidden");
+ document.getElementById("newPasswordForm").classList.add("hidden");
 
  document.getElementById("authSubmit").textContent=
   mode==="login"?"Iniciar sesión ❤️":"Crear mi cuenta 💗";
@@ -343,9 +374,10 @@ function setAuthMode(mode){
  document.getElementById("authPassword").autocomplete=
   mode==="login"?"current-password":"new-password";
 
- document.getElementById("authMessage").textContent="";
+ showAuthMessage("");
 }
 
+/* REGISTRO E INICIO DE SESIÓN */
 document.getElementById("authForm").addEventListener("submit",async function(event){
  event.preventDefault();
 
@@ -381,10 +413,9 @@ document.getElementById("authForm").addEventListener("submit",async function(eve
    if(data.session){
     showApp(data.session.user);
    }else{
-    showAuthMessage(
-     "¡Registro realizado! ❤️ Revisa tu correo y confirma tu cuenta. Después podrás iniciar sesión."
-    );
+    showAuthMessage("¡Registro realizado! ❤️ Revisa tu correo y confirma tu cuenta antes de iniciar sesión.");
     setAuthMode("login");
+    showAuthMessage("¡Registro realizado! ❤️ Revisa tu correo y confirma tu cuenta antes de iniciar sesión.");
    }
 
   }else{
@@ -407,19 +438,140 @@ document.getElementById("authForm").addEventListener("submit",async function(eve
  }
 });
 
-function showAuthMessage(message){
- document.getElementById("authMessage").textContent=message;
+/* MOSTRAR FORMULARIO DE RECUPERACIÓN */
+function showRecoveryForm(){
+ document.getElementById("authForm").classList.add("hidden");
+ document.getElementById("forgotPasswordLink").classList.add("hidden");
+ document.getElementById("recoveryForm").classList.remove("hidden");
+ document.getElementById("newPasswordForm").classList.add("hidden");
+
+ const email=document.getElementById("authEmail").value.trim();
+ document.getElementById("recoveryEmail").value=email;
+
+ showAuthMessage("");
 }
 
+/* VOLVER AL INICIO DE SESIÓN */
+function backToLogin(){
+ document.getElementById("authForm").classList.remove("hidden");
+ document.getElementById("forgotPasswordLink").classList.remove("hidden");
+ document.getElementById("recoveryForm").classList.add("hidden");
+ document.getElementById("newPasswordForm").classList.add("hidden");
+
+ showAuthMessage("");
+}
+
+/* ENVIAR CORREO DE RECUPERACIÓN */
+document.getElementById("recoveryForm").addEventListener("submit",async function(event){
+ event.preventDefault();
+
+ const email=document.getElementById("recoveryEmail").value.trim();
+
+ if(!email){
+  showAuthMessage("Escribe tu correo electrónico.");
+  return;
+ }
+
+ const button=document.getElementById("recoverySubmit");
+ button.disabled=true;
+ button.textContent="Enviando...";
+
+ try{
+  const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
+   redirectTo:window.location.origin+window.location.pathname
+  });
+
+  if(error)throw error;
+
+  showAuthMessage("❤️ Si el correo está registrado, recibirás un enlace para cambiar tu contraseña. Revisa también la carpeta de Spam.");
+ }catch(error){
+  showAuthMessage("No se pudo enviar el correo: "+error.message);
+ }finally{
+  button.disabled=false;
+  button.textContent="Enviar enlace ❤️";
+ }
+});
+
+/* MOSTRAR FORMULARIO DE NUEVA CONTRASEÑA */
+function showNewPasswordForm(){
+ isRecoveryFlow=true;
+
+ document.getElementById("authScreen").classList.remove("hidden");
+ document.getElementById("appShell").classList.add("hidden");
+
+ document.getElementById("authForm").classList.add("hidden");
+ document.getElementById("forgotPasswordLink").classList.add("hidden");
+ document.getElementById("recoveryForm").classList.add("hidden");
+ document.getElementById("newPasswordForm").classList.remove("hidden");
+
+ showAuthMessage("❤️ Verificación correcta. Ahora crea tu nueva contraseña.");
+}
+
+/* GUARDAR NUEVA CONTRASEÑA */
+document.getElementById("newPasswordForm").addEventListener("submit",async function(event){
+ event.preventDefault();
+
+ const password=document.getElementById("newPassword").value;
+ const confirmation=document.getElementById("confirmNewPassword").value;
+
+ if(password.length<6){
+  showAuthMessage("La contraseña debe tener al menos 6 caracteres.");
+  return;
+ }
+
+ if(password!==confirmation){
+  showAuthMessage("Las contraseñas no coinciden.");
+  return;
+ }
+
+ const button=document.getElementById("savePasswordButton");
+ button.disabled=true;
+ button.textContent="Guardando...";
+
+ try{
+  const {error}=await supabaseClient.auth.updateUser({
+   password:password
+  });
+
+  if(error)throw error;
+
+  isRecoveryFlow=false;
+
+  const {error:signOutError}=await supabaseClient.auth.signOut();
+  if(signOutError)throw signOutError;
+
+  document.getElementById("newPasswordForm").classList.add("hidden");
+  document.getElementById("authForm").classList.remove("hidden");
+  document.getElementById("forgotPasswordLink").classList.remove("hidden");
+  document.getElementById("recoveryForm").classList.add("hidden");
+
+  document.getElementById("authPassword").value="";
+  document.getElementById("newPassword").value="";
+  document.getElementById("confirmNewPassword").value="";
+
+  setAuthMode("login");
+  showAuthMessage("¡Contraseña cambiada correctamente! ❤️ Ya puedes iniciar sesión con tu nueva contraseña.");
+
+ }catch(error){
+  showAuthMessage("No se pudo cambiar la contraseña: "+error.message);
+ }finally{
+  button.disabled=false;
+  button.textContent="Guardar nueva contraseña 💗";
+ }
+});
+
+/* MOSTRAR APLICACIÓN */
 function showApp(user){
+ if(isRecoveryFlow)return;
+
  document.getElementById("authScreen").classList.add("hidden");
  document.getElementById("appShell").classList.remove("hidden");
 
  document.getElementById("accountEmail").textContent=user.email||"Cuenta AMORIX";
  showPage("home");
-
 }
 
+/* CERRAR SESIÓN */
 async function logout(){
  const message=document.getElementById("logoutMessage");
  message.textContent="Cerrando sesión...";
@@ -428,17 +580,46 @@ async function logout(){
   const {error}=await supabaseClient.auth.signOut();
   if(error)throw error;
 
+  isRecoveryFlow=false;
   document.getElementById("appShell").classList.add("hidden");
   document.getElementById("authScreen").classList.remove("hidden");
   document.getElementById("authPassword").value="";
   document.getElementById("authEmail").value="";
+
   setAuthMode("login");
-  showAuthMessage("Has cerrado sesión correctamente.");
+  showAuthMessage("Has cerrado sesión correctamente ❤️");
 
  }catch(error){
   message.textContent="Error al cerrar sesión: "+error.message;
  }
 }
+
+/* DETECTAR SI LA URL VIENE DE RECUPERACIÓN */
+function hasRecoveryMarker(){
+ const hash=new URLSearchParams(window.location.hash.replace(/^#/,""));
+ const params=new URLSearchParams(window.location.search);
+
+ return hash.get("type")==="recovery" || params.has("code");
+}
+
+/* ESCUCHAR EVENTOS DE SUPABASE */
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+ if(event==="PASSWORD_RECOVERY"){
+  showNewPasswordForm();
+  return;
+ }
+
+ if(event==="SIGNED_IN"&&session){
+  if(!isRecoveryFlow&&!hasRecoveryMarker()){
+   showApp(session.user);
+  }
+ }
+
+ if(event==="SIGNED_OUT"){
+  document.getElementById("appShell").classList.add("hidden");
+  document.getElementById("authScreen").classList.remove("hidden");
+ }
+});
 
 /* COMPROBAR SESIÓN AL ABRIR LA APP */
 async function initializeAuth(){
@@ -446,26 +627,23 @@ async function initializeAuth(){
   const {data,error}=await supabaseClient.auth.getSession();
   if(error)throw error;
 
+  if(hasRecoveryMarker()){
+   document.getElementById("authScreen").classList.remove("hidden");
+   document.getElementById("appShell").classList.add("hidden");
+   return;
+  }
+
   if(data.session){
    showApp(data.session.user);
   }else{
    document.getElementById("authScreen").classList.remove("hidden");
    document.getElementById("appShell").classList.add("hidden");
   }
+
  }catch(error){
   showAuthMessage("No se pudo comprobar la sesión: "+error.message);
  }
 }
-
-supabaseClient.auth.onAuthStateChange((event,session)=>{
- if(event==="SIGNED_IN"&&session){
-  showApp(session.user);
- }
- if(event==="SIGNED_OUT"){
-  document.getElementById("appShell").classList.add("hidden");
-  document.getElementById("authScreen").classList.remove("hidden");
- }
-});
 
 initializeAuth();
 
@@ -481,6 +659,7 @@ function showPage(id,button){
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
+/* ELEGIR ESTILO */
 function chooseStyle(button){
  document.querySelectorAll(".style").forEach(b=>b.classList.remove("active"));
  button.classList.add("active");
@@ -574,6 +753,7 @@ function extractText(data){
  return "";
 }
 
+/* MOSTRAR RESULTADOS */
 function displayResult(resultId,statusId,data,kind){
  const answer=extractText(data);
  const el=document.getElementById(resultId);
