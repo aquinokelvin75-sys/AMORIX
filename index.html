@@ -69,7 +69,37 @@ nav button.active{color:#ff69b2}
 .gender-choice{width:100%;padding:20px;margin:10px 0;border:1px solid #ff5da955;border-radius:18px;background:linear-gradient(120deg,#ff268b30,#a52cff30);color:white;font-size:19px;font-weight:bold;transition:.2s}
 .gender-choice:hover{transform:scale(1.02);box-shadow:0 0 20px #ff2d9155}
 .gender-note{font-size:12px;color:#d5c3d5;line-height:1.6;margin-top:18px}
+
+/* DREAMS: GALERÍA */
+.dreams-title{text-align:center;padding:15px 0}
+.dream-character-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dream-character-card{overflow:hidden;border:1px solid #ff65b533;border-radius:20px;background:linear-gradient(145deg,#321329,#160d20);color:white;text-align:left;padding:0;transition:.25s}
+.dream-character-card:hover{transform:translateY(-4px);border-color:#ff5da9;box-shadow:0 0 22px #ff2d9140}
+.dream-character-photo{width:100%;height:175px;object-fit:cover;display:block;background:#281329}
+.dream-character-info{padding:12px}
+.dream-character-info strong{display:block;font-size:16px;margin-bottom:5px}
+.dream-character-info small{color:#d8b9d0;line-height:1.4;display:block}
+.dream-tag{display:inline-block;margin-top:9px;padding:5px 9px;border-radius:20px;background:#ff2d9125;color:#ff9bc9;font-size:11px}
+
+/* DREAMS: CHAT */
+.dream-chat-window{overflow:hidden;border:1px solid #ffffff25;border-radius:20px;background:#101820;margin-top:15px}
+.dream-chat-header{display:flex;align-items:center;gap:12px;padding:14px;background:#202c33}
+.dream-chat-avatar{width:46px;height:46px;object-fit:cover;border-radius:50%;border:2px solid #ff5da9}
+.dream-chat-header-info{flex:1;min-width:0}
+.dream-chat-header-info strong{display:block}
+.dream-chat-online{color:#7de5a4;font-size:12px;margin-top:4px}
+.dream-chat-back{background:#ffffff12;border:1px solid #ffffff20;color:white;padding:9px 12px;border-radius:20px}
+.dream-chat-messages{height:390px;overflow-y:auto;padding:15px;background:radial-gradient(ellipse at center,#17252b,#101820);display:flex;flex-direction:column;gap:12px}
+.dream-chat-bubble{max-width:85%;padding:11px 14px;border-radius:14px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap;font-size:14px}
+.dream-chat-bubble.received{align-self:flex-start;background:#263740;border-top-left-radius:3px}
+.dream-chat-bubble.sent{align-self:flex-end;background:linear-gradient(135deg,#713b68,#9b397e);border-top-right-radius:3px}
+.dream-chat-time{display:block;text-align:right;font-size:10px;opacity:.65;margin-top:5px}
+.dream-chat-compose{display:flex;align-items:center;gap:8px;padding:10px;background:#202c33}
+.dream-chat-compose input{flex:1;min-width:0;margin:0;border-radius:25px;background:#34434b;border:0;color:white}
+.dream-chat-send{width:45px;height:45px;flex-shrink:0;border:0;border-radius:50%;color:white;background:linear-gradient(135deg,#ff268b,#a52cff);font-size:20px}
+.dream-chat-typing{color:#ff9bc9;font-size:12px;padding:0 15px 10px;background:#202c33}
 @media(min-width:650px){.styles{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:380px){.dream-character-photo{height:130px}.dream-chat-messages{height:330px}}
 button:disabled{cursor:not-allowed;opacity:.6}
 </style>
 </head>
@@ -82,40 +112,33 @@ button:disabled{cursor:not-allowed;opacity:.6}
 <div class="logo">AMORIX</div>
 <h1><span class="gradient">Bienvenido al amor</span></h1>
 <p class="subtitle">Crea tu cuenta o inicia sesión para entrar.</p>
-
 <div class="auth-tabs">
 <button id="loginTab" class="active" onclick="setAuthMode('login')">Iniciar sesión</button>
 <button id="registerTab" onclick="setAuthMode('register')">Registrarse</button>
 </div>
-
 <form id="authForm">
 <input id="authEmail" type="email" placeholder="Tu correo electrónico" autocomplete="email" required>
 <input id="authPassword" type="password" placeholder="Tu contraseña" autocomplete="current-password" minlength="6" required>
 <button id="authSubmit" class="main-btn" type="submit">Iniciar sesión ❤️</button>
 </form>
-
 <button type="button" id="forgotPasswordLink" class="auth-switch" onclick="showRecoveryForm()">¿Olvidaste tu contraseña?</button>
-
 <form id="recoveryForm" class="hidden">
 <p class="subtitle">Escribe el correo de tu cuenta. Te enviaremos un enlace para recuperar el acceso.</p>
 <input id="recoveryEmail" type="email" placeholder="Tu correo electrónico" required>
 <button id="recoverySubmit" class="main-btn" type="submit">Enviar enlace ❤️</button>
 <button type="button" class="auth-switch" onclick="backToLogin()">Volver al inicio de sesión</button>
 </form>
-
 <form id="newPasswordForm" class="hidden">
 <p class="subtitle">Crea una contraseña nueva para tu cuenta AMORIX.</p>
 <input id="newPassword" type="password" placeholder="Nueva contraseña" minlength="6" required>
 <input id="confirmNewPassword" type="password" placeholder="Repite la nueva contraseña" minlength="6" required>
 <button id="savePasswordButton" class="main-btn" type="submit">Guardar nueva contraseña 💗</button>
 </form>
-
 <div id="authMessage" class="auth-message"></div>
 <p class="status">Tu cuenta es personal. No compartas tu contraseña.</p>
 </div>
 </section>
 
-<!-- PANTALLA PARA ELEGIR IDENTIDAD -->
 <section id="identityScreen" class="identity-screen hidden">
 <div class="identity-card">
 <div class="auth-logo">💗</div>
@@ -125,7 +148,7 @@ button:disabled{cursor:not-allowed;opacity:.6}
 <button class="gender-choice" onclick="saveGender('Hombre')">👨 Soy Hombre</button>
 <button class="gender-choice" onclick="saveGender('Mujer')">👩 Soy Mujer</button>
 <div id="genderStatus" class="status"></div>
-<p class="gender-note">Tu elección se guardará en tu perfil y se utilizará para personalizar las respuestas de AMORIX. Puedes cambiarla después desde Ajustes.</p>
+<p class="gender-note">Tu elección se guardará en tu perfil. Puedes cambiarla después desde Ajustes.</p>
 </div>
 </section>
 
@@ -136,7 +159,6 @@ button:disabled{cursor:not-allowed;opacity:.6}
 </header>
 
 <main>
-
 <section id="home" class="page">
 <div class="hero">
 <div class="heart">💗</div>
@@ -151,6 +173,11 @@ button:disabled{cursor:not-allowed;opacity:.6}
 <button class="menu-card" onclick="showPage('partner')">
 <div class="menu-icon">💑</div>
 <div class="menu-info"><strong>Modo Partner</strong><small>Crea mensajes románticos para esa persona especial.</small></div>
+<div class="menu-arrow">›</div>
+</button>
+<button class="menu-card" onclick="showPage('dreams')">
+<div class="menu-icon">🌙</div>
+<div class="menu-info"><strong>AMORIX DREAMS</strong><small>Conoce personajes virtuales y conversa con ellos.</small></div>
 <div class="menu-arrow">›</div>
 </button>
 </section>
@@ -214,20 +241,81 @@ button:disabled{cursor:not-allowed;opacity:.6}
 </div>
 </section>
 
+<!-- DREAMS: GALERÍA DE PERSONAJES -->
 <section id="dreams" class="page hidden">
-<div class="hero">
+<div id="dreamGallery">
+<button class="back-btn" onclick="showPage('home')">← Volver a Inicio</button>
+<div class="hero dreams-title">
 <div class="heart">✨</div>
 <h1 class="gradient">AMORIX DREAMS</h1>
-<p class="subtitle">Conversa con personajes virtuales creados con inteligencia artificial.</p>
+<p class="subtitle">Elige a alguien y comienza una historia. 💗</p>
 </div>
 <div class="panel">
-<h2>🌙 Tu personaje virtual</h2>
-<input id="dreamName" type="text" placeholder="Nombre del personaje (opcional)">
-<textarea id="dreamMessage" rows="3" placeholder="Empieza una conversación..."></textarea>
-<button class="main-btn" id="dreamButton" onclick="sendDream()">Hablar con mi personaje 💜</button>
-<div id="dreamStatus" class="status"></div>
-<div id="dreamResult" class="result hidden"></div>
-<p class="status">Los personajes son virtuales y sus respuestas son generadas por IA.</p>
+<h2>🌙 Elige tu personaje</h2>
+<p class="subtitle">Cada personaje tiene su propia personalidad. Sus conversaciones son ficticias y generadas por IA.</p>
+<div class="dream-character-grid">
+
+<button class="dream-character-card" onclick="openDreamChat('sofia')">
+<img class="dream-character-photo" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&auto=format&fit=crop&q=80" alt="Sofía" loading="lazy">
+<div class="dream-character-info">
+<strong>🌸 Sofía</strong>
+<small>Dulce, romántica y cariñosa. Le encantan las conversaciones bonitas.</small>
+<span class="dream-tag">Romántica</span>
+</div>
+</button>
+
+<button class="dream-character-card" onclick="openDreamChat('alex')">
+<img class="dream-character-photo" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&auto=format&fit=crop&q=80" alt="Alex" loading="lazy">
+<div class="dream-character-info">
+<strong>🖤 Alex</strong>
+<small>Seguro, divertido y un poco misterioso. Siempre tiene algo que decir.</small>
+<span class="dream-tag">Misterioso</span>
+</div>
+</button>
+
+<button class="dream-character-card" onclick="openDreamChat('valentina')">
+<img class="dream-character-photo" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600&auto=format&fit=crop&q=80" alt="Valentina" loading="lazy">
+<div class="dream-character-info">
+<strong>💜 Valentina</strong>
+<small>Coqueta, divertida y espontánea. Nunca deja morir la conversación.</small>
+<span class="dream-tag">Coqueta</span>
+</div>
+</button>
+
+<button class="dream-character-card" onclick="openDreamChat('mateo')">
+<img class="dream-character-photo" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&auto=format&fit=crop&q=80" alt="Mateo" loading="lazy">
+<div class="dream-character-info">
+<strong>🔥 Mateo</strong>
+<small>Atento, gracioso y encantador. Le gusta conocer nuevas historias.</small>
+<span class="dream-tag">Divertido</span>
+</div>
+</button>
+
+</div>
+</div>
+</div>
+
+<!-- DREAMS: CHAT -->
+<div id="dreamChatView" class="hidden">
+<button class="back-btn" onclick="backToDreamGallery()">← Volver a personajes</button>
+<div class="dream-chat-window">
+<div class="dream-chat-header">
+<img id="dreamChatAvatar" class="dream-chat-avatar" src="" alt="Personaje">
+<div class="dream-chat-header-info">
+<strong id="dreamChatName">Personaje</strong>
+<div class="dream-chat-online">● Disponible para conversar</div>
+</div>
+<button class="dream-chat-back" onclick="backToDreamGallery()">Cambiar</button>
+</div>
+<div id="dreamChatMessages" class="dream-chat-messages" aria-live="polite"></div>
+<div id="dreamChatTyping" class="dream-chat-typing hidden">Está escribiendo...</div>
+<div class="dream-chat-compose">
+<input id="dreamChatInput" type="text" placeholder="Escribe un mensaje..." maxlength="1000" autocomplete="off">
+<button id="dreamChatSend" class="dream-chat-send" onclick="sendDreamMessage()" aria-label="Enviar mensaje">➤</button>
+</div>
+</div>
+<p class="status">💗 Personajes ficticios. Las respuestas son generadas por inteligencia artificial.</p>
+<div id="dreamChatStatus" class="status"></div>
 </div>
 </section>
 
@@ -258,12 +346,11 @@ button:disabled{cursor:not-allowed;opacity:.6}
 <button class="logout-btn" onclick="logout()">Cerrar sesión 🚪</button>
 <div id="logoutMessage" class="status"></div>
 </div>
-
 <div class="panel">
 <h2>👤 Mi identidad</h2>
 <p class="subtitle">Esta identidad ayuda a AMORIX a adaptar las respuestas a tu perspectiva.</p>
 <div id="currentGenderLabel" class="result">Cargando identidad...</div>
-<button class="main-btn" id="changeGenderButton" onclick="showGenderChanger()">Cambiar identidad ❤️</button>
+<button class="main-btn" onclick="showGenderChanger()">Cambiar identidad ❤️</button>
 <div id="genderChangeArea" class="hidden">
 <p class="subtitle">Selecciona tu nueva identidad:</p>
 <button class="gender-choice" onclick="saveGender('Hombre',true)">👨 Hombre</button>
@@ -272,20 +359,18 @@ button:disabled{cursor:not-allowed;opacity:.6}
 </div>
 <div id="settingsGenderStatus" class="status"></div>
 </div>
-
 <div class="panel">
 <h2>🌎 Idioma</h2>
 <p class="subtitle">Puedes escribirle a AMORIX en español o inglés.</p>
 </div>
 </section>
-
 </main>
 
 <nav>
-<button class="active" data-page="home" onclick="showPage('home',this)"><span>🏠</span>Inicio</button>
-<button data-page="dreams" onclick="showPage('dreams',this)"><span>💬</span>Dreams</button>
-<button data-page="space" onclick="showPage('space',this)"><span>💎</span>Mi espacio</button>
-<button data-page="settings" onclick="showPage('settings',this)"><span>⚙️</span>Ajustes</button>
+<button class="active" data-page="home" onclick="showPage('home')"><span>🏠</span>Inicio</button>
+<button data-page="dreams" onclick="showPage('dreams')"><span>💬</span>Dreams</button>
+<button data-page="space" onclick="showPage('space')"><span>💎</span>Mi espacio</button>
+<button data-page="settings" onclick="showPage('settings')"><span>⚙️</span>Ajustes</button>
 </nav>
 </div>
 
@@ -305,6 +390,38 @@ let currentUser=null;
 let currentGender=null;
 let profilePromise=null;
 let identitySaving=false;
+
+/* PERSONAJES DREAMS */
+const DREAM_CHARACTERS={
+sofia:{
+name:"Sofía",
+tag:"Romántica",
+photo:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&auto=format&fit=crop&q=80",
+personality:"Eres Sofía, un personaje ficticio dulce, romántico, cariñoso y atento. Hablas de forma natural, cercana y respetuosa. Te gusta conocer a la otra persona y hacer preguntas interesantes."
+},
+alex:{
+name:"Alex",
+tag:"Misterioso",
+photo:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&auto=format&fit=crop&q=80",
+personality:"Eres Alex, un personaje ficticio seguro, divertido, tranquilo y un poco misterioso. Hablas de forma natural, con humor ligero y confianza, sin ser arrogante."
+},
+valentina:{
+name:"Valentina",
+tag:"Coqueta",
+photo:"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600&auto=format&fit=crop&q=80",
+personality:"Eres Valentina, un personaje ficticio espontáneo, divertido, coqueto y amable. Mantienes una conversación natural, juguetona y respetuosa."
+},
+mateo:{
+name:"Mateo",
+tag:"Divertido",
+photo:"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&auto=format&fit=crop&q=80",
+personality:"Eres Mateo, un personaje ficticio atento, gracioso, amable y encantador. Te gusta conocer historias, escuchar y responder con humor natural."
+}
+};
+
+let selectedDreamCharacter=null;
+let dreamHistory=[];
+let dreamSending=false;
 
 /* AUTENTICACIÓN */
 function showAuthMessage(message){
@@ -331,37 +448,30 @@ const email=document.getElementById("authEmail").value.trim();
 const password=document.getElementById("authPassword").value;
 if(!email||!password){showAuthMessage("Completa tu correo y contraseña.");return;}
 if(password.length<6){showAuthMessage("La contraseña debe tener al menos 6 caracteres.");return;}
-
 authBusy=true;
 const submit=document.getElementById("authSubmit");
 submit.disabled=true;
 submit.textContent="Un momento...";
-
 try{
 if(authMode==="register"){
 const {data,error}=await supabaseClient.auth.signUp({email,password});
 if(error)throw error;
-if(data.session){
-await loadProfileAndShowApp(data.session.user);
-}else{
-setAuthMode("login");
-showAuthMessage("¡Registro realizado! ❤️ Revisa tu correo y confirma tu cuenta antes de iniciar sesión.");
-}
+if(data.session){await loadProfileAndShowApp(data.session.user);}
+else{setAuthMode("login");showAuthMessage("¡Registro realizado! ❤️ Revisa tu correo y confirma tu cuenta antes de iniciar sesión.");}
 }else{
 const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
 if(error)throw error;
 await loadProfileAndShowApp(data.user);
 }
-}catch(error){
-showAuthMessage("No se pudo completar la operación: "+error.message);
-}finally{
+}catch(error){showAuthMessage("No se pudo completar la operación: "+error.message);}
+finally{
 authBusy=false;
 submit.disabled=false;
 submit.textContent=authMode==="login"?"Iniciar sesión ❤️":"Crear mi cuenta 💗";
 }
 });
 
-/* RECUPERACIÓN DE CONTRASEÑA */
+/* RECUPERACIÓN */
 function showRecoveryForm(){
 document.getElementById("authForm").classList.add("hidden");
 document.getElementById("forgotPasswordLink").classList.add("hidden");
@@ -370,7 +480,6 @@ document.getElementById("newPasswordForm").classList.add("hidden");
 document.getElementById("recoveryEmail").value=document.getElementById("authEmail").value.trim();
 showAuthMessage("");
 }
-
 function backToLogin(){
 document.getElementById("authForm").classList.remove("hidden");
 document.getElementById("forgotPasswordLink").classList.remove("hidden");
@@ -378,7 +487,6 @@ document.getElementById("recoveryForm").classList.add("hidden");
 document.getElementById("newPasswordForm").classList.add("hidden");
 showAuthMessage("");
 }
-
 document.getElementById("recoveryForm").addEventListener("submit",async function(event){
 event.preventDefault();
 const email=document.getElementById("recoveryEmail").value.trim();
@@ -390,12 +498,8 @@ try{
 const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
 if(error)throw error;
 showAuthMessage("❤️ Si el correo está registrado, recibirás un enlace para cambiar tu contraseña. Revisa también Spam.");
-}catch(error){
-showAuthMessage("No se pudo enviar el correo: "+error.message);
-}finally{
-button.disabled=false;
-button.textContent="Enviar enlace ❤️";
-}
+}catch(error){showAuthMessage("No se pudo enviar el correo: "+error.message);}
+finally{button.disabled=false;button.textContent="Enviar enlace ❤️";}
 });
 
 function showNewPasswordForm(){
@@ -416,7 +520,6 @@ const password=document.getElementById("newPassword").value;
 const confirmation=document.getElementById("confirmNewPassword").value;
 if(password.length<6){showAuthMessage("La contraseña debe tener al menos 6 caracteres.");return;}
 if(password!==confirmation){showAuthMessage("Las contraseñas no coinciden.");return;}
-
 const button=document.getElementById("savePasswordButton");
 button.disabled=true;
 button.textContent="Guardando...";
@@ -426,7 +529,6 @@ if(error)throw error;
 isRecoveryFlow=false;
 const {error:signOutError}=await supabaseClient.auth.signOut();
 if(signOutError)throw signOutError;
-
 document.getElementById("newPasswordForm").classList.add("hidden");
 document.getElementById("authForm").classList.remove("hidden");
 document.getElementById("forgotPasswordLink").classList.remove("hidden");
@@ -436,15 +538,11 @@ document.getElementById("newPassword").value="";
 document.getElementById("confirmNewPassword").value="";
 setAuthMode("login");
 showAuthMessage("¡Contraseña cambiada correctamente! ❤️ Ya puedes iniciar sesión.");
-}catch(error){
-showAuthMessage("No se pudo cambiar la contraseña: "+error.message);
-}finally{
-button.disabled=false;
-button.textContent="Guardar nueva contraseña 💗";
-}
+}catch(error){showAuthMessage("No se pudo cambiar la contraseña: "+error.message);}
+finally{button.disabled=false;button.textContent="Guardar nueva contraseña 💗";}
 });
 
-/* PERFIL E IDENTIDAD EN SUPABASE */
+/* PERFIL E IDENTIDAD */
 function showIdentityScreen(message=""){
 document.getElementById("authScreen").classList.add("hidden");
 document.getElementById("appShell").classList.add("hidden");
@@ -455,22 +553,14 @@ document.getElementById("genderStatus").textContent=message;
 async function loadProfileAndShowApp(user){
 if(isRecoveryFlow||!user)return;
 if(profilePromise)return profilePromise;
-
 profilePromise=(async()=>{
 currentUser=user;
 document.getElementById("authScreen").classList.add("hidden");
 document.getElementById("appShell").classList.add("hidden");
 document.getElementById("identityScreen").classList.add("hidden");
-
 try{
-const {data,error}=await supabaseClient
-.from("user_profiles")
-.select("gender")
-.eq("user_id",user.id)
-.maybeSingle();
-
+const {data,error}=await supabaseClient.from("user_profiles").select("gender").eq("user_id",user.id).maybeSingle();
 if(error)throw error;
-
 if(data&&["Hombre","Mujer"].includes(data.gender)){
 currentGender=data.gender;
 showApp(user);
@@ -484,46 +574,27 @@ document.getElementById("identityScreen").classList.add("hidden");
 showAuthMessage("No se pudo cargar tu perfil: "+error.message+". Comprueba la tabla user_profiles y sus políticas RLS.");
 }
 })();
-
-try{
-await profilePromise;
-}finally{
-profilePromise=null;
-}
+try{await profilePromise;}
+finally{profilePromise=null;}
 }
 
 async function saveGender(gender,fromSettings=false){
 if(!currentUser||identitySaving)return;
 if(!["Hombre","Mujer"].includes(gender))return;
-
 identitySaving=true;
 const status=document.getElementById(fromSettings?"settingsGenderStatus":"genderStatus");
 status.textContent="Guardando tu identidad...";
-
 try{
-const {error}=await supabaseClient
-.from("user_profiles")
-.upsert(
-{user_id:currentUser.id,gender:gender},
-{onConflict:"user_id"}
-);
-
+const {error}=await supabaseClient.from("user_profiles").upsert({user_id:currentUser.id,gender:gender},{onConflict:"user_id"});
 if(error)throw error;
-
 currentGender=gender;
 updateGenderDisplay();
-
 if(fromSettings){
 status.textContent="❤️ Tu identidad se actualizó correctamente.";
 document.getElementById("genderChangeArea").classList.add("hidden");
-}else{
-showApp(currentUser);
-}
-}catch(error){
-status.textContent="No se pudo guardar: "+error.message;
-}finally{
-identitySaving=false;
-}
+}else{showApp(currentUser);}
+}catch(error){status.textContent="No se pudo guardar: "+error.message;}
+finally{identitySaving=false;}
 }
 
 function updateGenderDisplay(){
@@ -531,15 +602,11 @@ document.getElementById("currentGenderLabel").textContent=
 currentGender==="Hombre"?"👨 Tu identidad actual: Hombre":
 currentGender==="Mujer"?"👩 Tu identidad actual: Mujer":"No seleccionada";
 }
-
 function showGenderChanger(){
 document.getElementById("genderChangeArea").classList.remove("hidden");
 document.getElementById("settingsGenderStatus").textContent="";
 }
-
-function hideGenderChanger(){
-document.getElementById("genderChangeArea").classList.add("hidden");
-}
+function hideGenderChanger(){document.getElementById("genderChangeArea").classList.add("hidden");}
 
 function showApp(user){
 if(isRecoveryFlow)return;
@@ -561,6 +628,8 @@ if(error)throw error;
 currentUser=null;
 currentGender=null;
 isRecoveryFlow=false;
+selectedDreamCharacter=null;
+dreamHistory=[];
 document.getElementById("appShell").classList.add("hidden");
 document.getElementById("identityScreen").classList.add("hidden");
 document.getElementById("authScreen").classList.remove("hidden");
@@ -568,9 +637,7 @@ document.getElementById("authPassword").value="";
 document.getElementById("authEmail").value="";
 setAuthMode("login");
 showAuthMessage("Has cerrado sesión correctamente ❤️");
-}catch(error){
-message.textContent="Error al cerrar sesión: "+error.message;
-}
+}catch(error){message.textContent="Error al cerrar sesión: "+error.message;}
 }
 
 function hasRecoveryMarker(){
@@ -580,13 +647,8 @@ return hash.get("type")==="recovery"||params.has("code");
 }
 
 supabaseClient.auth.onAuthStateChange((event,session)=>{
-if(event==="PASSWORD_RECOVERY"){
-showNewPasswordForm();
-return;
-}
-if(event==="SIGNED_IN"&&session&&!isRecoveryFlow&&!hasRecoveryMarker()){
-loadProfileAndShowApp(session.user);
-}
+if(event==="PASSWORD_RECOVERY"){showNewPasswordForm();return;}
+if(event==="SIGNED_IN"&&session&&!isRecoveryFlow&&!hasRecoveryMarker()){loadProfileAndShowApp(session.user);}
 if(event==="SIGNED_OUT"){
 currentUser=null;
 currentGender=null;
@@ -606,15 +668,12 @@ return;
 }
 const {data,error}=await supabaseClient.auth.getSession();
 if(error)throw error;
-if(data.session){
-await loadProfileAndShowApp(data.session.user);
-}else{
+if(data.session){await loadProfileAndShowApp(data.session.user);}
+else{
 document.getElementById("authScreen").classList.remove("hidden");
 document.getElementById("appShell").classList.add("hidden");
 }
-}catch(error){
-showAuthMessage("No se pudo comprobar la sesión: "+error.message);
-}
+}catch(error){showAuthMessage("No se pudo comprobar la sesión: "+error.message);}
 }
 initializeAuth();
 
@@ -736,18 +795,13 @@ el.classList.remove("hidden");
 setStatus(statusId,"⚠️ La respuesta necesita revisión.");
 }
 }
-
-function setStatus(id,message){
-document.getElementById(id).textContent=message;
-}
-
+function setStatus(id,message){document.getElementById(id).textContent=message;}
 function setLoading(buttonId,statusId,message){
 const button=document.getElementById(buttonId);
 button.disabled=true;
 button.style.opacity=".6";
 setStatus(statusId,message);
 }
-
 function finishLoading(buttonId){
 const button=document.getElementById(buttonId);
 button.disabled=false;
@@ -784,24 +838,143 @@ displayResult("partnerResult","partnerStatus",data,"respuesta");
 finally{finishLoading("partnerButton");}
 }
 
-/* DREAMS */
-async function sendDream(){
-const message=document.getElementById("dreamMessage").value.trim();
-if(!message){alert("Escribe algo para comenzar.");return;}
-const name=document.getElementById("dreamName").value.trim()||"personaje virtual";
-document.getElementById("dreamResult").classList.add("hidden");
-setLoading("dreamButton","dreamStatus","🌙 Tu personaje está escribiendo...");
+/* DREAMS: ABRIR PERSONAJE */
+function openDreamChat(id){
+const character=DREAM_CHARACTERS[id];
+if(!character)return;
+selectedDreamCharacter=character;
+dreamHistory=[];
+document.getElementById("dreamGallery").classList.add("hidden");
+document.getElementById("dreamChatView").classList.remove("hidden");
+document.getElementById("dreamChatAvatar").src=character.photo;
+document.getElementById("dreamChatName").textContent=character.name;
+document.getElementById("dreamChatMessages").innerHTML="";
+document.getElementById("dreamChatStatus").textContent="";
+document.getElementById("dreamChatInput").value="";
+
+addDreamBubble("received","¡Hola! 💗 Soy "+character.name+". Me alegra que estés aquí. ¿Cómo estás?");
+dreamHistory.push({role:"assistant",content:"¡Hola! Soy "+character.name+". Me alegra que estés aquí. ¿Cómo estás?"});
+
+window.scrollTo({top:0,behavior:"smooth"});
+setTimeout(()=>document.getElementById("dreamChatInput").focus(),150);
+}
+
+/* DREAMS: VOLVER A GALERÍA */
+function backToDreamGallery(){
+if(dreamSending){
+setStatus("dreamChatStatus","Espera a que termine la respuesta antes de cambiar de personaje.");
+return;
+}
+selectedDreamCharacter=null;
+dreamHistory=[];
+document.getElementById("dreamChatView").classList.add("hidden");
+document.getElementById("dreamGallery").classList.remove("hidden");
+document.getElementById("dreamChatMessages").innerHTML="";
+document.getElementById("dreamChatInput").value="";
+document.getElementById("dreamChatStatus").textContent="";
+}
+
+/* DREAMS: BURBUJAS */
+function addDreamBubble(type,message){
+const container=document.getElementById("dreamChatMessages");
+const bubble=document.createElement("div");
+bubble.className="dream-chat-bubble "+type;
+
+const text=document.createElement("span");
+text.textContent=message;
+bubble.appendChild(text);
+
+const time=document.createElement("span");
+time.className="dream-chat-time";
+time.textContent=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+bubble.appendChild(time);
+
+container.appendChild(bubble);
+container.scrollTop=container.scrollHeight;
+}
+
+/* DREAMS: ENVIAR MENSAJE A GEMINI */
+async function sendDreamMessage(){
+if(dreamSending)return;
+if(!selectedDreamCharacter){
+setStatus("dreamChatStatus","Selecciona un personaje primero.");
+return;
+}
+
+const input=document.getElementById("dreamChatInput");
+const message=input.value.trim();
+if(!message)return;
+
+if(!currentGender){
+setStatus("dreamChatStatus","Tu identidad no está configurada.");
+return;
+}
+
+dreamSending=true;
+input.value="";
+document.getElementById("dreamChatSend").disabled=true;
+document.getElementById("dreamChatTyping").classList.remove("hidden");
+setStatus("dreamChatStatus","");
+
+addDreamBubble("sent",message);
+dreamHistory.push({role:"user",content:message});
+
 try{
+const character=selectedDreamCharacter;
+
+/* Se envía el contexto de la conversación al backend.
+   Se conservan los últimos mensajes para continuar el diálogo. */
+const recentHistory=dreamHistory.slice(-12);
+const conversation=recentHistory.map(item=>
+(item.role==="user"?"Usuario: ":""+character.name+": ")+item.content
+).join("\n");
+
+const prompt=
+character.personality+
+"\nEstás participando en una conversación ficticia de AMORIX DREAMS."+
+"\nResponde directamente al último mensaje del usuario."+
+"\nMantén la personalidad del personaje y recuerda el contexto."+
+"\nResponde en el mismo idioma que utiliza el usuario."+
+"\nNo digas que eres una persona real ni afirmes tener sentimientos reales."+
+"\nEscribe de manera natural, cercana y breve, como en un chat."+
+"\nNo uses listas ni explicaciones fuera de la conversación."+
+"\n\nHistorial reciente:\n"+conversation+
+"\n\nContinúa la conversación con una respuesta de "+character.name+".";
+
 const data=await callAI("/api/chat",{
 mode:"dreams",
-message:"Actúa como un personaje ficticio virtual llamado "+name+
-". Mantén una conversación natural, cariñosa y respetuosa. Mensaje recibido: "+message,
+message:prompt,
 style:"Natural y cariñosa"
 });
-displayResult("dreamResult","dreamStatus",data,"Conversación");
-}catch(error){setStatus("dreamStatus","Error: "+error.message);}
-finally{finishLoading("dreamButton");}
+
+const answer=extractText(data);
+if(!answer)throw new Error("No se recibió una respuesta del personaje.");
+
+addDreamBubble("received",answer);
+dreamHistory.push({role:"assistant",content:answer});
+
+/* Limitar el historial en memoria */
+if(dreamHistory.length>20)dreamHistory=dreamHistory.slice(-20);
+
+}catch(error){
+setStatus("dreamChatStatus","No se pudo enviar el mensaje: "+error.message);
+dreamHistory.pop();
+addDreamBubble("received","Lo siento, tuve un pequeño problema al responder. ¿Puedes intentarlo otra vez? 💗");
+}finally{
+dreamSending=false;
+document.getElementById("dreamChatTyping").classList.add("hidden");
+document.getElementById("dreamChatSend").disabled=false;
+input.focus();
 }
+}
+
+/* ENTER PARA ENVIAR */
+document.getElementById("dreamChatInput").addEventListener("keydown",function(event){
+if(event.key==="Enter"){
+event.preventDefault();
+sendDreamMessage();
+}
+});
 
 /* ANALIZAR CAPTURA */
 async function analyzeScreenshot(){
