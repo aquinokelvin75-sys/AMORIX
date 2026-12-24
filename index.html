@@ -7,6 +7,8 @@
 <meta name="theme-color" content="#100610">
 <title>AMORIX ❤️ Tu Asistente para Ligar</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{
  --pink:#ff2d91;
@@ -82,7 +84,7 @@ h1{font-size:clamp(30px,6vw,48px);margin:10px 0}
  box-shadow:0 0 20px #ff2d9140;transform:translateY(-3px);
 }
 .main-btn{width:100%;font-weight:bold;font-size:16px;padding:16px;margin-top:15px}
-textarea,input[type=text]{
+textarea,input[type=text],input[type=email],input[type=password]{
  width:100%;background:#130b18;color:white;
  border:1px solid #ffffff25;border-radius:13px;
  padding:14px;outline:none;margin:8px 0;
@@ -113,6 +115,51 @@ nav button.active{color:#ff69b2}
  to{transform:translateY(-115vh) rotate(40deg);opacity:0}
 }
 
+/* PANTALLA DE CUENTAS */
+.auth-screen{
+ min-height:100vh;display:flex;align-items:center;
+ justify-content:center;padding:25px 16px;
+}
+.auth-card{
+ width:100%;max-width:420px;
+ background:rgba(255,255,255,.075);
+ border:1px solid #ffffff25;border-radius:25px;
+ padding:28px 23px;text-align:center;
+ backdrop-filter:blur(20px);
+ box-shadow:0 15px 50px #0008,0 0 30px #ff2d9120;
+}
+.auth-logo{
+ font-size:42px;margin-bottom:5px;
+ filter:drop-shadow(0 0 15px #ff2d91);
+}
+.auth-card h1{font-size:30px}
+.auth-card input{margin:9px 0;padding:15px}
+.auth-switch{
+ background:none;border:0;color:#ff80bd;
+ text-decoration:underline;margin-top:18px;
+}
+.auth-message{
+ min-height:35px;font-size:13px;line-height:1.5;
+ color:#ffd0e7;margin-top:12px;
+}
+.auth-tabs{
+ display:flex;gap:10px;margin:20px 0;
+}
+.auth-tabs button{
+ flex:1;padding:12px;border-radius:20px;
+ border:1px solid #ffffff25;background:#ffffff09;color:white;
+}
+.auth-tabs button.active{
+ background:linear-gradient(100deg,#ff268b,#a52cff);
+ border-color:transparent;
+}
+.logout-btn{
+ width:100%;padding:14px;border-radius:20px;
+ background:#ff2d9115;border:1px solid #ff5da9;
+ color:white;margin-top:12px;
+}
+button:disabled{cursor:not-allowed;opacity:.6}
+
 @media(min-width:650px){
  .styles{grid-template-columns:repeat(4,1fr)}
 }
@@ -121,12 +168,37 @@ nav button.active{color:#ff69b2}
 
 <body>
 
+<!-- PANTALLA DE REGISTRO E INICIO DE SESIÓN -->
+<section id="authScreen" class="auth-screen">
+ <div class="auth-card">
+  <div class="auth-logo">💗</div>
+  <div class="logo">AMORIX</div>
+  <h1><span class="gradient">Bienvenido al amor</span></h1>
+  <p class="subtitle">Crea tu cuenta o inicia sesión para entrar.</p>
+
+  <div class="auth-tabs">
+   <button id="loginTab" class="active" onclick="setAuthMode('login')">Iniciar sesión</button>
+   <button id="registerTab" onclick="setAuthMode('register')">Registrarse</button>
+  </div>
+
+  <form id="authForm">
+   <input id="authEmail" type="email" placeholder="Tu correo electrónico" autocomplete="email" required>
+   <input id="authPassword" type="password" placeholder="Tu contraseña" autocomplete="current-password" minlength="6" required>
+   <button id="authSubmit" class="main-btn" type="submit">Iniciar sesión ❤️</button>
+  </form>
+
+  <div id="authMessage" class="auth-message"></div>
+  <p class="status">Tu cuenta es personal. No compartas tu contraseña.</p>
+ </div>
+</section>
+
+<!-- APLICACIÓN -->
+<div id="appShell" class="hidden">
+
 <header>
  <div class="logo">❤️ AMORIX</div>
  <button class="premium" onclick="showPage('home')">AMORIX AI ✨</button>
 </header>
-
-<div id="appShell">
 
 <main>
 
@@ -219,6 +291,9 @@ nav button.active{color:#ff69b2}
  <div class="panel">
   <h2>❤️ AMORIX</h2>
   <p class="subtitle">Tu asistente inteligente para conversaciones y amor.</p>
+  <p class="subtitle">Cuenta conectada: <strong id="accountEmail"></strong></p>
+  <button class="logout-btn" onclick="logout()">Cerrar sesión 🚪</button>
+  <div id="logoutMessage" class="status"></div>
  </div>
  <div class="panel">
   <h2>🌎 Idioma</h2>
@@ -238,11 +313,161 @@ nav button.active{color:#ff69b2}
 </div>
 
 <script>
+/* CONFIGURACIÓN SUPABASE */
+const SUPABASE_URL = "https://zxztiagollilnglqhipm.supabase.co";
+const SUPABASE_KEY = "sb_publishable_GBj0Yu-PcdYlYkfcAY--wA_3O5wSeRk";
+
+const supabaseClient = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
 /* CONFIGURACIÓN DE AMORIX AI */
 const AI_URL = "https://jolly-mouse-b29d.aquinokelvin75.workers.dev";
 
 let selectedStyle = "Romántica";
 let selectedImage = null;
+let authMode = "login";
+let authBusy = false;
+
+/* AUTENTICACIÓN */
+function setAuthMode(mode){
+ authMode=mode;
+
+ document.getElementById("loginTab").classList.toggle("active",mode==="login");
+ document.getElementById("registerTab").classList.toggle("active",mode==="register");
+
+ document.getElementById("authSubmit").textContent=
+  mode==="login"?"Iniciar sesión ❤️":"Crear mi cuenta 💗";
+
+ document.getElementById("authPassword").autocomplete=
+  mode==="login"?"current-password":"new-password";
+
+ document.getElementById("authMessage").textContent="";
+}
+
+document.getElementById("authForm").addEventListener("submit",async function(event){
+ event.preventDefault();
+
+ if(authBusy)return;
+
+ const email=document.getElementById("authEmail").value.trim();
+ const password=document.getElementById("authPassword").value;
+
+ if(!email||!password){
+  showAuthMessage("Completa tu correo y contraseña.");
+  return;
+ }
+
+ if(password.length<6){
+  showAuthMessage("La contraseña debe tener al menos 6 caracteres.");
+  return;
+ }
+
+ authBusy=true;
+ const submit=document.getElementById("authSubmit");
+ submit.disabled=true;
+ submit.textContent="Un momento...";
+
+ try{
+  if(authMode==="register"){
+   const {data,error}=await supabaseClient.auth.signUp({
+    email,
+    password
+   });
+
+   if(error)throw error;
+
+   if(data.session){
+    showApp(data.session.user);
+   }else{
+    showAuthMessage(
+     "¡Registro realizado! ❤️ Revisa tu correo y confirma tu cuenta. Después podrás iniciar sesión."
+    );
+    setAuthMode("login");
+   }
+
+  }else{
+   const {data,error}=await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+   });
+
+   if(error)throw error;
+
+   showApp(data.user);
+  }
+
+ }catch(error){
+  showAuthMessage("No se pudo completar la operación: "+error.message);
+ }finally{
+  authBusy=false;
+  submit.disabled=false;
+  submit.textContent=authMode==="login"?"Iniciar sesión ❤️":"Crear mi cuenta 💗";
+ }
+});
+
+function showAuthMessage(message){
+ document.getElementById("authMessage").textContent=message;
+}
+
+function showApp(user){
+ document.getElementById("authScreen").classList.add("hidden");
+ document.getElementById("appShell").classList.remove("hidden");
+
+ document.getElementById("accountEmail").textContent=user.email||"Cuenta AMORIX";
+ showPage("home");
+
+}
+
+async function logout(){
+ const message=document.getElementById("logoutMessage");
+ message.textContent="Cerrando sesión...";
+
+ try{
+  const {error}=await supabaseClient.auth.signOut();
+  if(error)throw error;
+
+  document.getElementById("appShell").classList.add("hidden");
+  document.getElementById("authScreen").classList.remove("hidden");
+  document.getElementById("authPassword").value="";
+  document.getElementById("authEmail").value="";
+  setAuthMode("login");
+  showAuthMessage("Has cerrado sesión correctamente.");
+
+ }catch(error){
+  message.textContent="Error al cerrar sesión: "+error.message;
+ }
+}
+
+/* COMPROBAR SESIÓN AL ABRIR LA APP */
+async function initializeAuth(){
+ try{
+  const {data,error}=await supabaseClient.auth.getSession();
+  if(error)throw error;
+
+  if(data.session){
+   showApp(data.session.user);
+  }else{
+   document.getElementById("authScreen").classList.remove("hidden");
+   document.getElementById("appShell").classList.add("hidden");
+  }
+ }catch(error){
+  showAuthMessage("No se pudo comprobar la sesión: "+error.message);
+ }
+}
+
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_IN"&&session){
+  showApp(session.user);
+ }
+ if(event==="SIGNED_OUT"){
+  document.getElementById("appShell").classList.add("hidden");
+  document.getElementById("authScreen").classList.remove("hidden");
+ }
+});
+
+initializeAuth();
 
 /* NAVEGACIÓN */
 function showPage(id,button){
