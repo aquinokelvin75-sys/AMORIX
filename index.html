@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10060d">
+  <title>AMORIX — Your Love, Your Rules</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, #451027, #10060d 55%);
+      color: white;
+      min-height: 100vh;
+    }
+    header {
+      display: flex; justify-content: space-between;
+      align-items: center; padding: 22px 7%;
+      border-bottom: 1px solid #ffffff18;
+    }
+    .logo { font-size: 27px; font-weight: 900; color: #ff386d; }
+    button {
+      border: 0; border-radius: 14px; padding: 13px 19px;
+      background: linear-gradient(135deg,#ff245e,#a90048);
+      color: white; font-weight: bold; cursor: pointer;
+    }
+    main { max-width: 1050px; margin: auto; padding: 55px 22px; }
+    .hero { text-align: center; padding: 35px 0; }
+    .heart {
+      font-size: 85px;
+      filter: drop-shadow(0 0 25px #ff245e);
+      animation: pulse 1.7s infinite;
+    }
+    @keyframes pulse {
+      50% { transform: scale(1.12); }
+    }
+    h1 { font-size: clamp(40px,8vw,70px); margin: 12px 0; }
+    h1 span { color: #ff4778; }
+    .subtitle { color: #d9b9c7; line-height: 1.7; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 17px; margin-top: 35px;
+    }
+    .card {
+      background: #ffffff0b; border: 1px solid #ffffff20;
+      border-radius: 20px; padding: 23px;
+      backdrop-filter: blur(15px);
+    }
+    .card h3 { color: #ff789a; }
+    .card p { color: #d8c6ce; line-height: 1.5; }
+    .section { margin-top: 45px; }
+    input, textarea, select {
+      width: 100%; padding: 14px; margin: 9px 0;
+      border-radius: 12px; border: 1px solid #ffffff25;
+      background: #1d1019; color: white;
+    }
+    textarea { min-height: 100px; resize: vertical; }
+    .result {
+      margin-top: 15px; padding: 17px; border-radius: 14px;
+      background: #ff245e18; border: 1px solid #ff477855;
+      white-space: pre-wrap;
+    }
+    footer { text-align: center; padding: 35px; color: #aa8998; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">❤️ AMORIX</div>
+  <button onclick="toggleLanguage()">ES / EN</button>
+</header>
+<main>
+  <section class="hero">
+    <div class="heart">❤️</div>
+    <h1>YOUR LOVE, <span>YOUR RULES.</span></h1>
+    <p class="subtitle">Tu espacio para conectar, conversar y conquistar.<br>Inteligencia artificial para tus conversaciones.</p>
+    <button onclick="document.getElementById('solo').scrollIntoView({behavior:'smooth'})">EMPEZAR</button>
+  </section>
+
+  <section class="grid">
+    <div class="card"><h3>❤️ MODO SOLO</h3><p>Usa AMORIX sin agregar una pareja. No es obligatorio tener partner.</p></div>
+    <div class="card"><h3>💘 AMORIX DREAMS</h3><p>Practica conversaciones con personajes virtuales de IA.</p></div>
+    <div class="card"><h3>📸 SCREEN AI</h3><p>Analiza capturas de conversaciones y descubre posibles respuestas.</p></div>
+    <div class="card"><h3>✨ SMART REPLIES</h3><p>Encuentra una respuesta que combine con tu estilo.</p></div>
+  </section>
+
+  <section class="section card" id="solo">
+    <h2>❤️ MODO SOLO</h2>
+    <p>Disfruta de AMORIX sin agregar un partner.</p>
+    <button onclick="alert('¡Bienvenido a MODO SOLO!')">Entrar sin partner</button>
+  </section>
+
+  <section class="section card">
+    <h2>📸 AMORIX SCREEN AI</h2>
+    <p>Selecciona una captura de conversación para preparar el análisis.</p>
+    <input type="file" id="screenshot" accept="image/*">
+    <select id="style">
+      <option>Romántica</option>
+      <option>Enamorada</option>
+      <option>Coqueta</option>
+      <option>Sutil</option>
+      <option>Con confianza</option>
+      <option>Caos diabólico</option>
+      <option>Remontada</option>
+      <option>Rescate</option>
+    </select>
+    <button onclick="preview()">Preparar captura</button>
+    <div id="preview" class="result">Tu captura aparecerá aquí.</div>
+  </section>
+
+  <section class="section card">
+    <h2>💭 AMORIX DREAMS</h2>
+    <p>Practica una conversación con un personaje virtual.</p>
+    <input id="character" placeholder="Nombre del personaje">
+    <select id="personality">
+      <option>Romántico</option>
+      <option>Divertido</option>
+      <option>Tímido</option>
+      <option>Coqueto</option>
+    </select>
+    <button onclick="dream()">Crear personaje</button>
+    <div id="dreamResult" class="result"></div>
+  </section>
+</main>
+<footer>AMORIX © 2026 — Made with ❤️</footer>
+<script>
+  let english = false;
+  function preview() {
+    const file = document.getElementById('screenshot').files[0];
+    const style = document.getElementById('style').value;
+    const output = document.getElementById('preview');
+    if (!file) {
+      output.textContent = 'Primero selecciona una captura.';
+      return;
+    }
+    output.textContent = 'Captura seleccionada: ' + file.name +
+      '\nEstilo elegido: ' + style +
+      '\nLa conexión con la inteligencia artificial se configurará en el siguiente paso.';
+  }
+  function dream() {
+    const name = document.getElementById('character').value.trim();
+    const personality = document.getElementById('personality').value;
+    document.getElementById('dreamResult').textContent =
+      name ? 'Personaje preparado: ' + name + ' · Personalidad: ' + personality +
+      '. La conversación con IA se conectará después.' :
+      'Escribe un nombre para tu personaje.';
+  }
+  function toggleLanguage() {
+    english = !english;
+    alert(english ? 'English mode will be configured next.' : 'Modo español.');
+  }
+</script>
+</body>
+</html>
