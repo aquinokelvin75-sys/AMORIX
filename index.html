@@ -679,7 +679,7 @@ const CUSTOMER_PORTAL_URL=SUPABASE_URL+"/functions/v1/customer-portal";
 // Precios creados en Stripe (modo de prueba según la configuración actual de AMORIX).
 const AMORIX_PRICE_IDS={
  premium:{monthly:"price_1UqT3D3TzvK3v8BX8PvpW2TC",yearly:"price_1UqTOP3TzvK3v8BXE736wK0K"},
- ultra:{monthly:"price_1UqTS83TzvK3v8BX5P9xeL1z",yearly:"price_1UqTQO3TzvK3v8BXXOh5kk9T"}
+ ultra:{monthly:"price_1UqTQO3TzvK3v8BXXOh5kk9T",yearly:"price_1UqTS83TzvK3v8BX5P9xeL1z"}
 };
 let billingCycle="monthly";
 
@@ -1469,6 +1469,15 @@ character.personality+
 "\nNo uses listas ni explicaciones fuera de la conversación."+
 "\n\nHistorial reciente:\n"+conversation+
 "\n\nContinúa la conversación con una respuesta de "+character.name+".";
+
+/* Comprobar y reservar primero la respuesta: 2 gratis al día; después, 5 diamantes. */
+const {data:usageResult,error:usageError}=await supabaseClient.rpc("consume_chat_response");
+if(usageError){
+  if((usageError.message||"").includes("No tienes suficientes diamantes")){
+    throw new Error("Se terminaron tus 2 respuestas gratis de hoy y no tienes suficientes diamantes. 💎");
+  }
+  throw new Error("No se pudo comprobar tu saldo de diamantes: "+usageError.message);
+}
 
 const data=await callAI("/api/chat",{
 mode:"dreams",
