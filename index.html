@@ -385,44 +385,21 @@ button:disabled{cursor:not-allowed;opacity:.6}
 <div id="appShell" class="hidden">
 <aside class="amorix-sidebar">
  <div class="amorix-side-brand"><div class="brand-mark">👑💗</div><div class="logo">AMORIX</div><small>Tu Asistente para Ligar 💗</small></div>
- <button class="side-link active" data-page="home" onclick="showPage('home')"><span>🏠</span>Inicio</button>
- <button class="side-link" data-page="dreams" onclick="showPage('dreams')"><span>💬</span>Dreams ✦</button>
- <button class="side-link" data-page="space" onclick="showPage('space')"><span>💎</span>Mi Espacio</button>
+ <button class="side-link active" data-page="solo" onclick="showPage('solo')"><span>💌</span>Modo Solo</button>
  <button class="side-link" data-page="subscriptions" onclick="showPage('subscriptions')"><span>👑</span>Suscripciones</button>
  <button class="side-link" data-page="settings" onclick="showPage('settings')"><span>⚙️</span>Ajustes</button>
  <div class="side-premium"><div style="font-size:30px">👑</div><strong>AMORIX AI</strong><small>Más magia,<br>más amor ✨</small><button type="button" onclick="showPage('subscriptions')">Ver planes</button></div>
 </aside>
 <header>
-<div class="logo">♡ AMORIX DREAMS</div>
+<div class="logo">♡ AMORIX</div>
 <button class="premium" onclick="showPage('settings')">👤 <span id="topAccountEmail">Mi cuenta</span>⌄</button>
 </header>
 
 <main>
-<section id="home" class="page">
- <div class="home-title"><div class="heart">♡</div><div><h1 class="gradient">AMORIX DREAMS</h1><p class="subtitle">Conversa, crea historias y disfruta tu mundo anime 💗</p></div></div>
- <div class="home-section">
-  <h2>⭐ Tu personaje favorito</h2>
-  <div class="home-search-row"><input id="homeCharacterSearch" type="text" placeholder="Ej: Sofía, Alex, Valentina..." oninput="filterHomeCharacters()"><button type="button" onclick="searchHomeCharacter()">⌕ Buscar</button></div>
-  <div class="home-favorites" id="homeFavorites">
-   <button class="home-favorite" data-character="sofia" onclick="openDreamChat('sofia')"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=80" alt="Sofía"><strong>🌸 Sofía</strong></button>
-   <button class="home-favorite" data-character="alex" onclick="openDreamChat('alex')"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500&auto=format&fit=crop&q=80" alt="Alex"><strong>🖤 Alex</strong></button>
-   <button class="home-favorite" data-character="valentina" onclick="openDreamChat('valentina')"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500&auto=format&fit=crop&q=80" alt="Valentina"><strong>💜 Valentina</strong></button>
-   <button class="home-favorite" data-character="mateo" onclick="openDreamChat('mateo')"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500&auto=format&fit=crop&q=80" alt="Mateo"><strong>🔥 Mateo</strong></button>
-  </div>
-  <div id="homeSearchStatus" class="status"></div>
- </div>
- <div class="home-section">
-  <h2>♡ Habla con tu personaje</h2>
-  <div class="home-chat-box"><textarea id="homeDreamMessage" rows="2" placeholder="Escribe tu mensaje aquí..."></textarea><button type="button" onclick="startHomeDreamChat()">➤ Enviar mensaje 💕</button></div>
-  <p class="status">✨ Selecciona un personaje arriba o usa Sofía como personaje inicial.</p>
- </div>
- <div class="home-perks"><div class="home-perk"><span>⭐</span>Conversación<br>sin límites</div><div class="home-perk"><span>⚡</span>Personajes<br>virtuales</div><div class="home-perk"><span>💗</span>Respuestas<br>personalizadas</div><div class="home-perk"><span>∞</span>Tu mundo<br>AMORIX</div></div>
- <div class="home-section"><h2>💞 Otras funciones de AMORIX</h2><button class="menu-card" onclick="showPage('solo')"><div class="menu-icon">💬</div><div class="menu-info"><strong>Modo Solo</strong><small>Sube una captura y recibe tres respuestas listas para enviar.</small></div><div class="menu-arrow">›</div></button><button class="menu-card" onclick="showPage('partner')"><div class="menu-icon">💑</div><div class="menu-info"><strong>Modo Partner</strong><small>Crea mensajes románticos para esa persona especial.</small></div><div class="menu-arrow">›</div></button></div>
- <div class="home-footer">AMORIX DREAMS 💗 Siempre contigo</div>
-</section>
+
 
 <section id="solo" class="page hidden">
-<button class="back-btn" onclick="showPage('home')">← Volver a Inicio</button>
+
 <div class="hero">
 <div class="heart">💌</div>
 <h1 class="gradient">Modo Solo</h1>
@@ -463,7 +440,7 @@ button:disabled{cursor:not-allowed;opacity:.6}
 </section>
 
 <section id="partner" class="page hidden">
-<button class="back-btn" onclick="showPage('home')">← Volver a Inicio</button>
+<button class="back-btn" onclick="showPage('solo')">← Volver a Modo Solo</button>
 <div class="hero">
 <div class="heart">💑</div>
 <h1 class="gradient">Modo Partner</h1>
@@ -481,106 +458,13 @@ button:disabled{cursor:not-allowed;opacity:.6}
 </section>
 
 <!-- DREAMS: GALERÍA DE PERSONAJES -->
-<section id="dreams" class="page hidden">
-<div id="dreamGallery">
-<button class="back-btn" onclick="showPage('home')">← Volver a Inicio</button>
-<div class="hero dreams-title">
-<div class="heart">✨</div>
-<h1 class="gradient">AMORIX DREAMS</h1>
-<p class="subtitle">Elige a alguien y comienza una historia. 💗</p>
-</div>
-<div class="panel dreams-intro">
-<h2>Tu mundo de historias comienza aquí</h2>
-<p class="subtitle">Conoce personajes virtuales, conversa con ellos y crea momentos especiales en un espacio lleno de magia, corazones y fantasía.</p>
-<div class="home-banner-pills"><span>💗 Personajes virtuales</span><span>✨ Respuestas con IA</span><span>🌙 Historias a tu estilo</span></div>
-</div>
-<div class="panel">
-<h2>🌙 Elige tu personaje</h2>
-<p class="subtitle">Cada personaje tiene su propia personalidad. Sus conversaciones son ficticias y generadas por IA.</p>
-<div class="dream-character-grid">
 
-<button class="dream-character-card" onclick="openDreamChat('sofia')">
-<img class="dream-character-photo" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&auto=format&fit=crop&q=80" alt="Sofía" loading="lazy">
-<div class="dream-character-info">
-<strong>🌸 Sofía</strong>
-<small>Dulce, romántica y cariñosa. Le encantan las conversaciones bonitas.</small>
-<span class="dream-tag">Romántica</span>
-</div>
-</button>
 
-<button class="dream-character-card" onclick="openDreamChat('alex')">
-<img class="dream-character-photo" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&auto=format&fit=crop&q=80" alt="Alex" loading="lazy">
-<div class="dream-character-info">
-<strong>🖤 Alex</strong>
-<small>Seguro, divertido y un poco misterioso. Siempre tiene algo que decir.</small>
-<span class="dream-tag">Misterioso</span>
-</div>
-</button>
 
-<button class="dream-character-card" onclick="openDreamChat('valentina')">
-<img class="dream-character-photo" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600&auto=format&fit=crop&q=80" alt="Valentina" loading="lazy">
-<div class="dream-character-info">
-<strong>💜 Valentina</strong>
-<small>Coqueta, divertida y espontánea. Nunca deja morir la conversación.</small>
-<span class="dream-tag">Coqueta</span>
-</div>
-</button>
-
-<button class="dream-character-card" onclick="openDreamChat('mateo')">
-<img class="dream-character-photo" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&auto=format&fit=crop&q=80" alt="Mateo" loading="lazy">
-<div class="dream-character-info">
-<strong>🔥 Mateo</strong>
-<small>Atento, gracioso y encantador. Le gusta conocer nuevas historias.</small>
-<span class="dream-tag">Divertido</span>
-</div>
-</button>
-
-</div>
-</div>
-</div>
-
-<!-- DREAMS: CHAT -->
-<div id="dreamChatView" class="hidden">
-<button class="back-btn" onclick="backToDreamGallery()">← Volver a personajes</button>
-<div class="dream-chat-window">
-<div class="dream-chat-header">
-<img id="dreamChatAvatar" class="dream-chat-avatar" src="" alt="Personaje">
-<div class="dream-chat-header-info">
-<strong id="dreamChatName">Personaje</strong>
-<div class="dream-chat-online">● Disponible para conversar</div>
-</div>
-<button class="dream-chat-back" onclick="backToDreamGallery()">Cambiar</button>
-</div>
-<div id="dreamChatMessages" class="dream-chat-messages" aria-live="polite"></div>
-<div id="dreamChatTyping" class="dream-chat-typing hidden">Está escribiendo...</div>
-<div class="dream-chat-compose">
-<input id="dreamChatInput" type="text" placeholder="Escribe un mensaje..." maxlength="1000" autocomplete="off">
-<button id="dreamChatSend" class="dream-chat-send" onclick="sendDreamMessage()" aria-label="Enviar mensaje">➤</button>
-</div>
-</div>
-<p class="status">💗 Personajes ficticios. Las respuestas son generadas por inteligencia artificial.</p>
-<div id="dreamChatStatus" class="status"></div>
-</div>
-</section>
-
-<section id="space" class="page hidden">
-<div class="hero">
-<div class="heart">💎</div>
-<h1 class="gradient">Mi espacio</h1>
-<p class="subtitle">Tu espacio personal de AMORIX.</p>
-</div>
-<div class="panel">
-<h2>💖 Tu estilo favorito</h2>
-<p class="subtitle">Tu estilo seleccionado actualmente es:</p>
-<div id="favoriteStyle" class="result">🌹 Romántica</div>
-<p class="subtitle">Puedes cambiarlo desde Modo Solo.</p>
-<button class="main-btn" onclick="showPage('solo')">Ir a Modo Solo ❤️</button>
-</div>
-</section>
 
 
 <section id="subscriptions" class="page hidden">
- <button class="back-btn" onclick="showPage('home')">← Volver a Inicio</button>
+ <button class="back-btn" onclick="showPage('solo')">← Volver a Modo Solo</button>
  <div class="hero">
   <div class="heart">👑</div>
   <h1 class="gradient">Suscripciones AMORIX</h1>
@@ -662,9 +546,7 @@ button:disabled{cursor:not-allowed;opacity:.6}
 </main>
 
 <nav>
-<button class="active" data-page="home" onclick="showPage('home')"><span>🏠</span>Inicio</button>
-<button data-page="dreams" onclick="showPage('dreams')"><span>💬</span>Dreams</button>
-<button data-page="space" onclick="showPage('space')"><span>💎</span>Mi espacio</button>
+<button class="active" data-page="solo" onclick="showPage('solo')"><span>💌</span>Modo Solo</button>
 <button data-page="subscriptions" onclick="showPage('subscriptions')"><span>👑</span>Planes</button>
 <button data-page="settings" onclick="showPage('settings')"><span>⚙️</span>Ajustes</button>
 </nav>
@@ -964,7 +846,7 @@ document.getElementById("appShell").classList.remove("hidden");
 document.getElementById("accountEmail").textContent=user.email||"Cuenta AMORIX";
 document.getElementById("topAccountEmail").textContent=user.email||"Mi cuenta";
 updateGenderDisplay();
-showPage("home");
+showPage("solo");
 loadSubscriptionStatus();
 }
 
@@ -1474,7 +1356,7 @@ character.personality+
 "\n\nHistorial reciente:\n"+conversation+
 "\n\nContinúa la conversación con una respuesta de "+character.name+".";
 
-/* Comprobar y reservar primero la respuesta: 2 gratis al día; después, 15 diamantes. */
+/* Comprobar y reservar primero la respuesta: 2 gratis al día; después, 5 diamantes. */
 const {data:usageResult,error:usageError}=await supabaseClient.rpc("consume_chat_response");
 if(usageError){
   if((usageError.message||"").includes("No tienes suficientes diamantes")){
