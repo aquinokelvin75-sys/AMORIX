@@ -282,75 +282,28 @@ button:disabled{cursor:not-allowed;opacity:.6}
 @media(max-width:390px){.home-title h1{font-size:30px!important}.home-section{padding:14px}.home-favorite img{height:105px}}
 
 
-/* AJUSTE RESPONSIVE AMORIX — teléfonos y tabletas */
-@media (max-width:760px){
-  html,body{width:100%;max-width:100%;overflow-x:hidden}
-  #appShell{width:100%;min-height:100svh;padding-bottom:calc(68px + env(safe-area-inset-bottom))}
-  #appShell>header{position:sticky;top:0;z-index:30;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;min-height:58px}
-  #appShell>header .logo{font-size:clamp(16px,4.8vw,23px);letter-spacing:1px;white-space:nowrap;min-width:0}
-  #appShell>header .premium{font-size:11px;padding:9px 11px;max-width:48%;overflow:hidden;text-overflow:ellipsis}
-  #appShell>main{width:100%;max-width:100%;margin:0;padding:14px 12px calc(22px + env(safe-area-inset-bottom))}
-  #appShell .page{width:100%;min-width:0}
-  #home .home-title{display:block;text-align:center;padding:8px 3px 14px}
-  #home .home-title .heart{font-size:42px;margin-bottom:2px}
-  #home .home-title h1{font-size:clamp(27px,8vw,39px);line-height:1.08;overflow-wrap:anywhere;margin:4px 0}
-  #home .home-title .subtitle{font-size:13px;margin:5px auto;max-width:34ch}
-  .home-banner{min-height:205px;height:auto;padding:12px;border-radius:19px;background-position:center 38%;align-items:flex-end}
-  .home-banner-copy{width:100%;max-width:none;padding:12px;border-radius:14px}
-  .home-banner-copy h2{font-size:clamp(20px,6vw,27px);line-height:1.12}
-  .home-banner-copy p{font-size:12px;line-height:1.4}
-  .home-banner-pills{gap:6px;margin-top:10px}
-  .home-banner-pills span{font-size:10px;padding:6px 8px}
-  .home-section{margin:14px 0;padding:15px 12px;border-radius:19px}
-  .home-section h2{font-size:18px;line-height:1.25;margin-bottom:12px}
-  .home-search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
-  .home-search-row input{width:100%;padding:12px 10px;font-size:13px}
-  .home-search-row button{padding:12px 13px;font-size:12px;white-space:nowrap}
-  .home-favorites{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  .home-favorite{padding:6px;border-radius:13px}
-  .home-favorite img{height:clamp(82px,25vw,116px);border-radius:9px}
-  .home-favorite strong{font-size:11px;display:block;overflow-wrap:anywhere}
-  .home-chat-box{padding:10px;border-radius:14px}
-  .home-chat-box textarea{width:100%;min-height:76px;font-size:14px}
-  .home-chat-box button{padding:12px;font-size:14px}
-  .home-perks{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
-  .home-perk{padding:13px 7px;font-size:12px;border-radius:14px}
-  .home-perk span{font-size:24px}
-  .menu-card{gap:10px;padding:13px;margin:10px 0;border-radius:15px}
-  .menu-icon{width:44px;height:44px;flex-basis:44px;font-size:23px;border-radius:13px}
-  .menu-info strong{font-size:14px}
-  .menu-info small{font-size:11px;line-height:1.35}
-  #appShell nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:rgba(12,4,20,.97);border-top:1px solid #d62aff66;box-shadow:0 -8px 24px #0008;backdrop-filter:blur(16px)}
-  #appShell nav button{min-width:0;padding:5px 2px;font-size:10px;line-height:1.15;white-space:nowrap}
-  #appShell nav button span{font-size:20px;margin-bottom:3px}
-  #appShell .panel{padding:15px 12px;margin:13px 0;border-radius:18px}
-  #appShell .panel h2{font-size:18px}
-  .dream-character-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .dream-character-photo{height:clamp(105px,34vw,150px)}
-  .dream-character-info{padding:9px}
-  .dream-character-info strong{font-size:14px}
-  .dream-chat-messages{height:min(48svh,390px);min-height:220px;padding:10px}
-  .dream-chat-compose{gap:6px;padding:8px}
-  .dream-chat-compose input{font-size:13px;padding:12px}
-  .dream-chat-header{gap:8px;padding:10px}
-  .dream-chat-back{padding:8px;font-size:12px}
-  .styles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .auth-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-}
-@media (max-width:390px){
-  #appShell>header .logo{font-size:15px;letter-spacing:0}
-  #appShell>header .premium{font-size:10px;padding:8px 9px}
-  #appShell>main{padding-left:9px;padding-right:9px}
-  .home-favorites{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .home-favorite img{height:clamp(105px,38vw,135px)}
-  .home-section{padding:13px 10px}
-  #appShell nav button{font-size:9px}
-  #appShell nav button span{font-size:18px}
-}
-@media (min-width:761px) and (max-width:1024px){
-  #appShell>main{padding-left:22px;padding-right:22px}
-  .home-favorites{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
+/* SUSCRIPCIONES AMORIX */
+.subscription-intro{max-width:760px;margin:0 auto 22px;text-align:center}
+.subscription-switch{display:flex;justify-content:center;gap:8px;margin:22px auto;flex-wrap:wrap}
+.subscription-switch button{border:1px solid #e83de4;background:#1a0a29;color:#fce7ff;border-radius:24px;padding:11px 20px;font-weight:800}
+.subscription-switch button.active{background:linear-gradient(100deg,#ff1598,#a20bdf);border-color:#ff9ae9;box-shadow:0 0 18px #ed16b866}
+.subscription-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+.subscription-card{position:relative;border:1px solid #dc36e877;border-radius:24px;padding:24px;background:linear-gradient(150deg,#2b103c,#12091f);box-shadow:0 10px 30px #0005;display:flex;flex-direction:column;min-width:0}
+.subscription-card.ultra{border-color:#ffcc62;box-shadow:0 0 24px #ffba3622,0 10px 30px #0005}
+.subscription-card h2{font-size:23px;margin:5px 0 8px;color:#fff}
+.subscription-card .plan-symbol{font-size:35px}
+.subscription-card .plan-price{font-size:38px;font-weight:900;color:#ffd0ef;margin:12px 0 3px}
+.subscription-card.ultra .plan-price{color:#ffe19a}
+.subscription-card .plan-period{color:#e3c8e4;font-size:13px;min-height:20px}
+.subscription-card ul{padding-left:21px;line-height:1.9;color:#f4e6f6;flex:1}
+.subscription-card .main-btn{width:100%;margin-top:15px}
+.subscription-popular{display:inline-block;align-self:flex-start;background:#ffcf67;color:#3a1730;border-radius:20px;padding:5px 11px;font-size:11px;font-weight:900;letter-spacing:.4px}
+.subscription-status{border:1px solid #e83de477;background:#1b0b2a;border-radius:18px;padding:16px;margin:18px 0;color:#f9e8ff;line-height:1.6}
+.subscription-status strong{color:#ffd5f0}
+.subscription-note{font-size:12px;color:#cbb8d2;line-height:1.55;margin-top:14px}
+.subscription-manage{margin-top:10px;border:1px solid #f4b8e9;border-radius:25px;padding:10px 17px;background:#31113b;color:#fff;font-weight:800}
+.subscription-message{min-height:22px;text-align:center;color:#ffc4e8;margin:12px 0}
+@media(max-width:650px){.subscription-grid{grid-template-columns:1fr}.subscription-card{padding:20px}.subscription-card .plan-price{font-size:34px}}
 
 </style>
 </head>
@@ -435,8 +388,9 @@ button:disabled{cursor:not-allowed;opacity:.6}
  <button class="side-link active" data-page="home" onclick="showPage('home')"><span>🏠</span>Inicio</button>
  <button class="side-link" data-page="dreams" onclick="showPage('dreams')"><span>💬</span>Dreams ✦</button>
  <button class="side-link" data-page="space" onclick="showPage('space')"><span>💎</span>Mi Espacio</button>
+ <button class="side-link" data-page="subscriptions" onclick="showPage('subscriptions')"><span>👑</span>Suscripciones</button>
  <button class="side-link" data-page="settings" onclick="showPage('settings')"><span>⚙️</span>Ajustes</button>
- <div class="side-premium"><div style="font-size:30px">👑</div><strong>AMORIX AI</strong><small>Más magia,<br>más amor ✨</small><button type="button" onclick="showPage('settings')">Mi cuenta</button></div>
+ <div class="side-premium"><div style="font-size:30px">👑</div><strong>AMORIX AI</strong><small>Más magia,<br>más amor ✨</small><button type="button" onclick="showPage('subscriptions')">Ver planes</button></div>
 </aside>
 <header>
 <div class="logo">♡ AMORIX DREAMS</div>
@@ -620,6 +574,57 @@ button:disabled{cursor:not-allowed;opacity:.6}
 </div>
 </section>
 
+
+<section id="subscriptions" class="page hidden">
+ <button class="back-btn" onclick="showPage('home')">← Volver a Inicio</button>
+ <div class="hero">
+  <div class="heart">👑</div>
+  <h1 class="gradient">Suscripciones AMORIX</h1>
+  <p class="subtitle">Elige el plan que acompañará tu mundo AMORIX. 💗</p>
+ </div>
+ <div class="subscription-intro">
+  <div id="subscriptionCurrentStatus" class="subscription-status">Consultando tu suscripción...</div>
+  <button id="manageSubscriptionButton" class="subscription-manage hidden" type="button" onclick="openCustomerPortal()">Administrar mi suscripción</button>
+  <div class="subscription-switch" aria-label="Frecuencia de pago">
+   <button id="monthlyBillingButton" class="active" type="button" aria-pressed="true" onclick="setBillingCycle('monthly')">Mensual</button>
+   <button id="yearlyBillingButton" type="button" aria-pressed="false" onclick="setBillingCycle('yearly')">Anual · Ahorra 2 meses</button>
+  </div>
+ </div>
+ <div class="subscription-grid">
+  <article class="subscription-card">
+   <div class="plan-symbol">💗</div>
+   <h2>AMORIX Premium</h2>
+   <p class="subtitle">Más herramientas para disfrutar tus conversaciones.</p>
+   <div class="plan-price" id="premiumPlanPrice">$4.99</div>
+   <div class="plan-period" id="premiumPlanPeriod">USD / mes</div>
+   <ul>
+    <li>Chat premium</li>
+    <li>Personajes virtuales</li>
+    <li>Memoria</li>
+    <li>Recompensas</li>
+   </ul>
+   <button id="premiumCheckoutButton" class="main-btn" type="button" onclick="startSubscriptionCheckout('premium')">Elegir Premium ❤️</button>
+  </article>
+  <article class="subscription-card ultra">
+   <span class="subscription-popular">✨ PLAN ULTRA</span>
+   <div class="plan-symbol">👑</div>
+   <h2>AMORIX Ultra</h2>
+   <p class="subtitle">La experiencia AMORIX de nivel Ultra.</p>
+   <div class="plan-price" id="ultraPlanPrice">$9.99</div>
+   <div class="plan-period" id="ultraPlanPeriod">USD / mes</div>
+   <ul>
+    <li>Todas las funciones Premium</li>
+    <li>Chat y personajes</li>
+    <li>Memoria y recompensas</li>
+    <li>Plan Ultra de AMORIX</li>
+   </ul>
+   <button id="ultraCheckoutButton" class="main-btn" type="button" onclick="startSubscriptionCheckout('ultra')">Elegir Ultra 👑</button>
+  </article>
+ </div>
+ <div id="subscriptionMessage" class="subscription-message" role="status" aria-live="polite"></div>
+ <p class="subscription-note">Los cobros se procesan de forma segura mediante Stripe. Los precios se muestran en USD. Puedes administrar o cancelar tu suscripción desde el portal de facturación, cuando esté disponible para tu cuenta.</p>
+</section>
+
 <section id="settings" class="page hidden">
 <div class="hero">
 <div class="heart">⚙️</div>
@@ -656,16 +661,28 @@ button:disabled{cursor:not-allowed;opacity:.6}
 <button class="active" data-page="home" onclick="showPage('home')"><span>🏠</span>Inicio</button>
 <button data-page="dreams" onclick="showPage('dreams')"><span>💬</span>Dreams</button>
 <button data-page="space" onclick="showPage('space')"><span>💎</span>Mi espacio</button>
+<button data-page="subscriptions" onclick="showPage('subscriptions')"><span>👑</span>Planes</button>
 <button data-page="settings" onclick="showPage('settings')"><span>⚙️</span>Ajustes</button>
 </nav>
 </div>
 
 <script>
 /* CONFIGURACIÓN */
-const SUPABASE_URL="https://maigoqxmwfaxvpanpsuk.supabase.co";
-const SUPABASE_KEY="sb_publishable_dEEXUsDYK6AtEO6PaiI5Iw_q3WrL6pz";
+const SUPABASE_URL="https://zxztiagollilnglqhipm.supabase.co";
+const SUPABASE_KEY="sb_publishable_GBj0Yu-PcdYlYkfc";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const AI_URL="https://jolly-mouse-b29d.aquinokelvin75.workers.dev";
+
+const CREATE_CHECKOUT_URL=SUPABASE_URL+"/functions/v1/create-checkout";
+const CUSTOMER_PORTAL_URL=SUPABASE_URL+"/functions/v1/customer-portal";
+
+// Precios creados en Stripe (modo de prueba según la configuración actual de AMORIX).
+const AMORIX_PRICE_IDS={
+ premium:{monthly:"price_1UqT3D3TzvK3v8BX8PvpW2TC",yearly:"price_1UqTOP3TzvK3v8BXE736wK0K"},
+ ultra:{monthly:"price_1UqTS83TzvK3v8BX5P9xeL1z",yearly:"price_1UqTQO3TzvK3v8BXXOh5kk9T"}
+};
+let billingCycle="monthly";
+
 
 let selectedStyle="Romántica";
 let selectedImage=null;
@@ -944,6 +961,7 @@ document.getElementById("accountEmail").textContent=user.email||"Cuenta AMORIX";
 document.getElementById("topAccountEmail").textContent=user.email||"Mi cuenta";
 updateGenderDisplay();
 showPage("home");
+loadSubscriptionStatus();
 }
 
 async function logout(){
@@ -1029,6 +1047,158 @@ function startHomeDreamChat(){
  setTimeout(()=>sendDreamMessage(),180);
 }
 
+
+/* SUSCRIPCIONES Y PAGOS STRIPE */
+function setBillingCycle(cycle){
+ if(cycle!=="monthly"&&cycle!=="yearly")return;
+ billingCycle=cycle;
+ const monthly=cycle==="monthly";
+ document.getElementById("monthlyBillingButton").classList.toggle("active",monthly);
+ document.getElementById("yearlyBillingButton").classList.toggle("active",!monthly);
+ document.getElementById("monthlyBillingButton").setAttribute("aria-pressed",String(monthly));
+ document.getElementById("yearlyBillingButton").setAttribute("aria-pressed",String(!monthly));
+ document.getElementById("premiumPlanPrice").textContent=monthly?"$4.99":"$49.99";
+ document.getElementById("ultraPlanPrice").textContent=monthly?"$9.99":"$99.99";
+ document.getElementById("premiumPlanPeriod").textContent=monthly?"USD / mes":"USD / año";
+ document.getElementById("ultraPlanPeriod").textContent=monthly?"USD / mes":"USD / año";
+}
+
+function setSubscriptionMessage(message){
+ const el=document.getElementById("subscriptionMessage");
+ if(el)el.textContent=message||"";
+}
+
+async function getAuthenticatedSession(){
+ const {data,error}=await supabaseClient.auth.getSession();
+ if(error)throw error;
+ if(!data.session||!data.session.access_token){
+  throw new Error("Tu sesión no está activa. Cierra sesión y vuelve a entrar en AMORIX.");
+ }
+ return data.session;
+}
+
+async function readFunctionResponse(response){
+ const raw=await response.text();
+ let data={};
+ try{data=raw?JSON.parse(raw):{};}catch{data={message:raw};}
+ if(!response.ok){
+  throw new Error(data.error||data.message||data.details||("Supabase respondió con el código "+response.status+"."));
+ }
+ return data;
+}
+
+async function startSubscriptionCheckout(plan){
+ if(!["premium","ultra"].includes(plan))return;
+ const button=document.getElementById(plan+"CheckoutButton");
+ const originalText=button.textContent;
+ button.disabled=true;
+ button.textContent="Conectando con Stripe...";
+ setSubscriptionMessage("Preparando el pago seguro...");
+ try{
+  const session=await getAuthenticatedSession();
+  const priceId=AMORIX_PRICE_IDS[plan][billingCycle];
+  const returnBase=window.location.origin+window.location.pathname;
+  const response=await fetch(CREATE_CHECKOUT_URL,{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    "Authorization":"Bearer "+session.access_token,
+    "apikey":SUPABASE_KEY
+   },
+   body:JSON.stringify({
+    price_id:priceId,
+    priceId:priceId,
+    plan:plan,
+    billing_cycle:billingCycle,
+    billingCycle:billingCycle,
+    interval:billingCycle,
+    user_id:session.user.id,
+    userId:session.user.id,
+    success_url:returnBase+"?checkout=success",
+    cancel_url:returnBase+"?checkout=cancel",
+    successUrl:returnBase+"?checkout=success",
+    cancelUrl:returnBase+"?checkout=cancel"
+   })
+  });
+  const data=await readFunctionResponse(response);
+  const checkoutUrl=data.url||data.checkout_url||data.checkoutUrl||data.session_url||data.sessionUrl||data.session?.url;
+  if(!checkoutUrl||typeof checkoutUrl!=="string"){
+   throw new Error("La función create-checkout respondió, pero no devolvió el enlace de Stripe. Hay que revisar esa función en Supabase.");
+  }
+  window.location.assign(checkoutUrl);
+ }catch(error){
+  setSubscriptionMessage("No se pudo iniciar el pago: "+error.message);
+  button.disabled=false;
+  button.textContent=originalText;
+ }
+}
+
+async function openCustomerPortal(){
+ const button=document.getElementById("manageSubscriptionButton");
+ const originalText=button.textContent;
+ button.disabled=true;
+ button.textContent="Abriendo...";
+ setSubscriptionMessage("Conectando con el portal de facturación...");
+ try{
+  const session=await getAuthenticatedSession();
+  const returnUrl=window.location.origin+window.location.pathname+"?billing=returned";
+  const response=await fetch(CUSTOMER_PORTAL_URL,{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    "Authorization":"Bearer "+session.access_token,
+    "apikey":SUPABASE_KEY
+   },
+   body:JSON.stringify({return_url:returnUrl,returnUrl:returnUrl})
+  });
+  const data=await readFunctionResponse(response);
+  const portalUrl=data.url||data.portal_url||data.portalUrl||data.session?.url;
+  if(!portalUrl||typeof portalUrl!=="string"){
+   throw new Error("La función customer-portal no devolvió el enlace de facturación. Hay que revisar esa función en Supabase.");
+  }
+  window.location.assign(portalUrl);
+ }catch(error){
+  setSubscriptionMessage("No se pudo abrir la administración: "+error.message);
+  button.disabled=false;
+  button.textContent=originalText;
+ }
+}
+
+async function loadSubscriptionStatus(){
+ const statusEl=document.getElementById("subscriptionCurrentStatus");
+ const manageButton=document.getElementById("manageSubscriptionButton");
+ if(!statusEl||!currentUser)return;
+ statusEl.textContent="Consultando tu suscripción...";
+ try{
+  const {data,error}=await supabaseClient
+   .from("amorix_subscriptions")
+   .select("plan,status,current_period_end,cancel_at_period_end")
+   .eq("user_id",currentUser.id)
+   .order("updated_at",{ascending:false})
+   .limit(1)
+   .maybeSingle();
+  if(error)throw error;
+  if(!data){
+   statusEl.innerHTML="Aún no tienes una suscripción registrada. <strong>Elige Premium o Ultra</strong> para comenzar. 💗";
+   manageButton.classList.add("hidden");
+   return;
+  }
+  const planName=data.plan==="ultra"?"AMORIX Ultra":"AMORIX Premium";
+  const statusName=data.status==="active"?"Activa":data.status==="trialing"?"En prueba":data.status==="past_due"?"Pago pendiente":data.status==="canceled"?"Cancelada":data.status||"Sin estado";
+  let ending="";
+  if(data.current_period_end){
+   const date=new Date(data.current_period_end);
+   if(!Number.isNaN(date.getTime()))ending=" · Próxima fecha de fin: "+date.toLocaleDateString("es-ES");
+  }
+  const cancelNote=data.cancel_at_period_end?" · Se cancelará al terminar el periodo actual":"";
+  statusEl.textContent="Tu plan: "+planName+" · Estado: "+statusName+ending+cancelNote;
+  manageButton.classList.toggle("hidden",data.status==="canceled");
+ }catch(error){
+  statusEl.textContent="No pudimos consultar tu suscripción ahora. Puedes elegir un plan o volver a intentarlo más tarde. ("+error.message+")";
+  manageButton.classList.add("hidden");
+ }
+}
+
 /* NAVEGACIÓN */
 function showPage(id,button){
 const page=document.getElementById(id);
@@ -1039,6 +1209,12 @@ document.querySelectorAll("nav button,.side-link").forEach(b=>b.classList.remove
 const navButton=document.querySelectorAll('[data-page="'+id+'"]');
 navButton.forEach(b=>b.classList.add("active"));
 if(button&&button.dataset.page)button.classList.add("active");
+if(id==="subscriptions"){
+  loadSubscriptionStatus();
+  const checkoutResult=new URLSearchParams(window.location.search).get("checkout");
+  if(checkoutResult==="success")setSubscriptionMessage("Stripe recibió el regreso del pago. Tu suscripción aparecerá aquí cuando llegue la confirmación.");
+  else if(checkoutResult==="cancel")setSubscriptionMessage("El pago se canceló. No se realizó ningún cobro.");
+ }
 window.scrollTo({top:0,behavior:"smooth"});
 }
 
