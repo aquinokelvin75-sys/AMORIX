@@ -400,7 +400,6 @@ button:disabled{cursor:not-allowed;opacity:.6}
 <main>
 <section id="home" class="page">
  <div class="home-title"><div class="heart">♡</div><div><h1 class="gradient">AMORIX DREAMS</h1><p class="subtitle">Conversa, crea historias y disfruta tu mundo anime 💗</p></div></div>
- <div class="home-banner"><div class="home-banner-copy"><h2>Tu mundo de historias comienza aquí</h2><p>Conoce personajes virtuales, conversa con ellos y crea momentos especiales en un espacio lleno de magia, corazones y fantasía.</p><div class="home-banner-pills"><span>💗 Personajes virtuales</span><span>✨ Respuestas con IA</span><span>🌙 Historias a tu estilo</span></div></div></div>
  <div class="home-section">
   <h2>⭐ Tu personaje favorito</h2>
   <div class="home-search-row"><input id="homeCharacterSearch" type="text" placeholder="Ej: Sofía, Alex, Valentina..." oninput="filterHomeCharacters()"><button type="button" onclick="searchHomeCharacter()">⌕ Buscar</button></div>
@@ -489,6 +488,11 @@ button:disabled{cursor:not-allowed;opacity:.6}
 <div class="heart">✨</div>
 <h1 class="gradient">AMORIX DREAMS</h1>
 <p class="subtitle">Elige a alguien y comienza una historia. 💗</p>
+</div>
+<div class="panel dreams-intro">
+<h2>Tu mundo de historias comienza aquí</h2>
+<p class="subtitle">Conoce personajes virtuales, conversa con ellos y crea momentos especiales en un espacio lleno de magia, corazones y fantasía.</p>
+<div class="home-banner-pills"><span>💗 Personajes virtuales</span><span>✨ Respuestas con IA</span><span>🌙 Historias a tu estilo</span></div>
 </div>
 <div class="panel">
 <h2>🌙 Elige tu personaje</h2>
@@ -1470,7 +1474,7 @@ character.personality+
 "\n\nHistorial reciente:\n"+conversation+
 "\n\nContinúa la conversación con una respuesta de "+character.name+".";
 
-/* Comprobar y reservar primero la respuesta: 2 gratis al día; después, 5 diamantes. */
+/* Comprobar y reservar primero la respuesta: 2 gratis al día; después, 15 diamantes. */
 const {data:usageResult,error:usageError}=await supabaseClient.rpc("consume_chat_response");
 if(usageError){
   if((usageError.message||"").includes("No tienes suficientes diamantes")){
