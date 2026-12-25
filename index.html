@@ -281,6 +281,77 @@ button:disabled{cursor:not-allowed;opacity:.6}
 }
 @media(max-width:390px){.home-title h1{font-size:30px!important}.home-section{padding:14px}.home-favorite img{height:105px}}
 
+
+/* AJUSTE RESPONSIVE AMORIX — teléfonos y tabletas */
+@media (max-width:760px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  #appShell{width:100%;min-height:100svh;padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  #appShell>header{position:sticky;top:0;z-index:30;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;min-height:58px}
+  #appShell>header .logo{font-size:clamp(16px,4.8vw,23px);letter-spacing:1px;white-space:nowrap;min-width:0}
+  #appShell>header .premium{font-size:11px;padding:9px 11px;max-width:48%;overflow:hidden;text-overflow:ellipsis}
+  #appShell>main{width:100%;max-width:100%;margin:0;padding:14px 12px calc(22px + env(safe-area-inset-bottom))}
+  #appShell .page{width:100%;min-width:0}
+  #home .home-title{display:block;text-align:center;padding:8px 3px 14px}
+  #home .home-title .heart{font-size:42px;margin-bottom:2px}
+  #home .home-title h1{font-size:clamp(27px,8vw,39px);line-height:1.08;overflow-wrap:anywhere;margin:4px 0}
+  #home .home-title .subtitle{font-size:13px;margin:5px auto;max-width:34ch}
+  .home-banner{min-height:205px;height:auto;padding:12px;border-radius:19px;background-position:center 38%;align-items:flex-end}
+  .home-banner-copy{width:100%;max-width:none;padding:12px;border-radius:14px}
+  .home-banner-copy h2{font-size:clamp(20px,6vw,27px);line-height:1.12}
+  .home-banner-copy p{font-size:12px;line-height:1.4}
+  .home-banner-pills{gap:6px;margin-top:10px}
+  .home-banner-pills span{font-size:10px;padding:6px 8px}
+  .home-section{margin:14px 0;padding:15px 12px;border-radius:19px}
+  .home-section h2{font-size:18px;line-height:1.25;margin-bottom:12px}
+  .home-search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
+  .home-search-row input{width:100%;padding:12px 10px;font-size:13px}
+  .home-search-row button{padding:12px 13px;font-size:12px;white-space:nowrap}
+  .home-favorites{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .home-favorite{padding:6px;border-radius:13px}
+  .home-favorite img{height:clamp(82px,25vw,116px);border-radius:9px}
+  .home-favorite strong{font-size:11px;display:block;overflow-wrap:anywhere}
+  .home-chat-box{padding:10px;border-radius:14px}
+  .home-chat-box textarea{width:100%;min-height:76px;font-size:14px}
+  .home-chat-box button{padding:12px;font-size:14px}
+  .home-perks{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+  .home-perk{padding:13px 7px;font-size:12px;border-radius:14px}
+  .home-perk span{font-size:24px}
+  .menu-card{gap:10px;padding:13px;margin:10px 0;border-radius:15px}
+  .menu-icon{width:44px;height:44px;flex-basis:44px;font-size:23px;border-radius:13px}
+  .menu-info strong{font-size:14px}
+  .menu-info small{font-size:11px;line-height:1.35}
+  #appShell nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:rgba(12,4,20,.97);border-top:1px solid #d62aff66;box-shadow:0 -8px 24px #0008;backdrop-filter:blur(16px)}
+  #appShell nav button{min-width:0;padding:5px 2px;font-size:10px;line-height:1.15;white-space:nowrap}
+  #appShell nav button span{font-size:20px;margin-bottom:3px}
+  #appShell .panel{padding:15px 12px;margin:13px 0;border-radius:18px}
+  #appShell .panel h2{font-size:18px}
+  .dream-character-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .dream-character-photo{height:clamp(105px,34vw,150px)}
+  .dream-character-info{padding:9px}
+  .dream-character-info strong{font-size:14px}
+  .dream-chat-messages{height:min(48svh,390px);min-height:220px;padding:10px}
+  .dream-chat-compose{gap:6px;padding:8px}
+  .dream-chat-compose input{font-size:13px;padding:12px}
+  .dream-chat-header{gap:8px;padding:10px}
+  .dream-chat-back{padding:8px;font-size:12px}
+  .styles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .auth-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+}
+@media (max-width:390px){
+  #appShell>header .logo{font-size:15px;letter-spacing:0}
+  #appShell>header .premium{font-size:10px;padding:8px 9px}
+  #appShell>main{padding-left:9px;padding-right:9px}
+  .home-favorites{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home-favorite img{height:clamp(105px,38vw,135px)}
+  .home-section{padding:13px 10px}
+  #appShell nav button{font-size:9px}
+  #appShell nav button span{font-size:18px}
+}
+@media (min-width:761px) and (max-width:1024px){
+  #appShell>main{padding-left:22px;padding-right:22px}
+  .home-favorites{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
 </style>
 </head>
 
