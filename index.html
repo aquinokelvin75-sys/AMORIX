@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,7 +6,6 @@
 <meta name="theme-color" content="#100610">
 <title>AMORIX ❤️ Tu Asistente para Ligar</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 :root{--pink:#ff2d91;--purple:#a855f7;--card:rgba(255,255,255,.075)}
 *{box-sizing:border-box}
@@ -69,8 +67,6 @@ nav button.active{color:#ff69b2}
 .gender-choice{width:100%;padding:20px;margin:10px 0;border:1px solid #ff5da955;border-radius:18px;background:linear-gradient(120deg,#ff268b30,#a52cff30);color:white;font-size:19px;font-weight:bold;transition:.2s}
 .gender-choice:hover{transform:scale(1.02);box-shadow:0 0 20px #ff2d9155}
 .gender-note{font-size:12px;color:#d5c3d5;line-height:1.6;margin-top:18px}
-
-/* DREAMS: GALERÍA */
 .dreams-title{text-align:center;padding:15px 0}
 .dream-character-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .dream-character-card{overflow:hidden;border:1px solid #ff65b533;border-radius:20px;background:linear-gradient(145deg,#321329,#160d20);color:white;text-align:left;padding:0;transition:.25s}
@@ -80,8 +76,6 @@ nav button.active{color:#ff69b2}
 .dream-character-info strong{display:block;font-size:16px;margin-bottom:5px}
 .dream-character-info small{color:#d8b9d0;line-height:1.4;display:block}
 .dream-tag{display:inline-block;margin-top:9px;padding:5px 9px;border-radius:20px;background:#ff2d9125;color:#ff9bc9;font-size:11px}
-
-/* DREAMS: CHAT */
 .dream-chat-window{overflow:hidden;border:1px solid #ffffff25;border-radius:20px;background:#101820;margin-top:15px}
 .dream-chat-header{display:flex;align-items:center;gap:12px;padding:14px;background:#202c33}
 .dream-chat-avatar{width:46px;height:46px;object-fit:cover;border-radius:50%;border:2px solid #ff5da9}
@@ -101,15 +95,39 @@ nav button.active{color:#ff69b2}
 @media(min-width:650px){.styles{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:380px){.dream-character-photo{height:130px}.dream-chat-messages{height:330px}}
 button:disabled{cursor:not-allowed;opacity:.6}
+.auth-screen{
+  min-height:100vh;width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr);
+  align-items:center;justify-items:center;gap:clamp(20px,4vw,65px);
+  padding:clamp(22px,5vw,70px);position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 20% 45%,#501044 0%,#1a071e 48%,#08050d 100%);
+}
+.auth-showcase{width:100%;max-width:760px;min-height:620px;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:clamp(25px,5vw,60px);border:1px solid #ff5da955;border-radius:30px;overflow:hidden;
+  background:linear-gradient(0deg,rgba(10,3,15,.94),rgba(10,3,15,.08) 75%),url('fondo-amorix.webp') center/cover no-repeat,
+  radial-gradient(circle at 50% 35%,#8b246c,#210d31 65%,#09050d);
+  box-shadow:0 0 55px #ff2d9125,inset 0 0 45px #ff2d9110;
+}
+.auth-showcase .showcase-kicker{color:#ff8ac5;letter-spacing:4px;font-weight:800;text-transform:uppercase}
+.auth-showcase h2{font-size:clamp(38px,5vw,66px);line-height:1.02;margin:14px 0;text-shadow:0 0 24px #ff168a80}
+.auth-showcase p{max-width:480px;color:#f2d8ec;font-size:17px;line-height:1.7}
+.auth-showcase .showcase-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.auth-showcase .showcase-pills span{padding:10px 14px;border:1px solid #ff79bd70;border-radius:30px;background:#1b0a22bb;color:#ffd7ed;font-size:13px}
+.auth-card{max-width:460px;width:100%;padding:clamp(24px,4vw,38px)}
+.auth-card .logo{font-size:34px}
+.auth-card h1{font-size:clamp(27px,3vw,36px)}
+@media(max-width:850px){.auth-screen{grid-template-columns:1fr;gap:20px;padding:22px 15px 35px}.auth-showcase{min-height:280px;max-width:520px;padding:25px;background-position:center 35%}.auth-showcase h2{font-size:38px}.auth-showcase p{font-size:14px;margin:5px 0}.auth-card{max-width:520px}}
 </style>
 </head>
-
 <body>
-
 <section id="authScreen" class="auth-screen">
+<div class="auth-showcase">
+<div class="showcase-kicker">Tu historia comienza aquí</div>
+<h2>AMORIX <span class="gradient">♥</span></h2>
+<p>Bienvenido a un lugar donde las palabras conectan corazones. Deja que AMORIX te ayude a expresar lo que sientes.</p>
+<div class="showcase-pills"><span>💬 Modo Solo</span><span>💑 Modo Partner</span><span>🌙 AMORIX Dreams</span></div>
+</div>
 <div class="auth-card">
-<div class="auth-logo">💗</div>
-<div class="logo">AMORIX</div>
+<div class="auth-logo">💗</div><div class="logo">AMORIX</div>
 <h1><span class="gradient">Bienvenido al amor</span></h1>
 <p class="subtitle">Crea tu cuenta o inicia sesión para entrar.</p>
 <div class="auth-tabs">
@@ -138,11 +156,9 @@ button:disabled{cursor:not-allowed;opacity:.6}
 <p class="status">Tu cuenta es personal. No compartas tu contraseña.</p>
 </div>
 </section>
-
 <section id="identityScreen" class="identity-screen hidden">
 <div class="identity-card">
-<div class="auth-logo">💗</div>
-<div class="logo">AMORIX</div>
+<div class="auth-logo">💗</div><div class="logo">AMORIX</div>
 <h1><span class="gradient">¡Una última cosa!</span></h1>
 <p class="subtitle">¿Cómo quieres que AMORIX adapte sus respuestas para ti?</p>
 <button class="gender-choice" onclick="saveGender('Hombre')">👨 Soy Hombre</button>
@@ -151,53 +167,21 @@ button:disabled{cursor:not-allowed;opacity:.6}
 <p class="gender-note">Tu elección se guardará en tu perfil. Puedes cambiarla después desde Ajustes.</p>
 </div>
 </section>
-
 <div id="appShell" class="hidden">
-<header>
-<div class="logo">❤️ AMORIX</div>
-<button class="premium" onclick="showPage('home')">AMORIX AI ✨</button>
-</header>
-
+<header><div class="logo">❤️ AMORIX</div><button class="premium" onclick="showPage('home')">AMORIX AI ✨</button></header>
 <main>
 <section id="home" class="page">
-<div class="hero">
-<div class="heart">💗</div>
-<h1><span class="gradient">Bienvenido a AMORIX</span></h1>
-<p class="subtitle">¿Qué quieres hacer hoy?</p>
-</div>
-<button class="menu-card" onclick="showPage('solo')">
-<div class="menu-icon">💬</div>
-<div class="menu-info"><strong>Modo Solo</strong><small>Sube una conversación y recibe tres respuestas listas para enviar.</small></div>
-<div class="menu-arrow">›</div>
-</button>
-<button class="menu-card" onclick="showPage('partner')">
-<div class="menu-icon">💑</div>
-<div class="menu-info"><strong>Modo Partner</strong><small>Crea mensajes románticos para esa persona especial.</small></div>
-<div class="menu-arrow">›</div>
-</button>
-<button class="menu-card" onclick="showPage('dreams')">
-<div class="menu-icon">🌙</div>
-<div class="menu-info"><strong>AMORIX DREAMS</strong><small>Conoce personajes virtuales y conversa con ellos.</small></div>
-<div class="menu-arrow">›</div>
-</button>
+<div class="hero"><div class="heart">💗</div><h1><span class="gradient">Bienvenido a AMORIX</span></h1><p class="subtitle">¿Qué quieres hacer hoy?</p></div>
+<button class="menu-card" onclick="showPage('solo')"><div class="menu-icon">💬</div><div class="menu-info"><strong>Modo Solo</strong><small>Sube una conversación y recibe tres respuestas listas para enviar.</small></div><div class="menu-arrow">›</div></button>
+<button class="menu-card" onclick="showPage('partner')"><div class="menu-icon">💑</div><div class="menu-info"><strong>Modo Partner</strong><small>Crea mensajes románticos para esa persona especial.</small></div><div class="menu-arrow">›</div></button>
+<button class="menu-card" onclick="showPage('dreams')"><div class="menu-icon">🌙</div><div class="menu-info"><strong>AMORIX DREAMS</strong><small>Conoce personajes virtuales y conversa con ellos.</small></div><div class="menu-arrow">›</div></button>
 </section>
-
 <section id="solo" class="page hidden">
 <button class="back-btn" onclick="showPage('home')">← Volver a Inicio</button>
-<div class="hero">
-<div class="heart">💌</div>
-<h1 class="gradient">Modo Solo</h1>
-<p class="subtitle">Tres respuestas para continuar tu conversación.</p>
-</div>
+<div class="hero"><div class="heart">💌</div><h1 class="gradient">Modo Solo</h1><p class="subtitle">Tres respuestas para continuar tu conversación.</p></div>
 <div class="panel">
-<h2>💌 Tus respuestas</h2>
-<p class="subtitle">Sube una captura y AMORIX te dará tres respuestas listas para copiar y enviar.</p>
-<div class="upload">
-<div style="font-size:35px">📸</div>
-<strong>Subir captura</strong><br>
-<input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" onchange="previewImage(event)">
-<img id="preview" class="preview hidden" alt="Vista previa">
-</div>
+<h2>💌 Tus respuestas</h2><p class="subtitle">Sube una captura y AMORIX te dará tres respuestas listas para copiar y enviar.</p>
+<div class="upload"><div style="font-size:35px">📸</div><strong>Subir captura</strong><br><input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" onchange="previewImage(event)"><img id="preview" class="preview hidden" alt="Vista previa"></div>
 <h2 style="margin-top:25px">✨ Elige tu estilo de respuesta</h2>
 <div class="styles">
 <button class="style active" data-style="Romántica" onclick="chooseStyle(this)"><span>🌹</span>Romántica</button>
@@ -209,117 +193,19 @@ button:disabled{cursor:not-allowed;opacity:.6}
 <button class="style" data-style="Remontada" onclick="chooseStyle(this)"><span>🔥</span>Remontada</button>
 <button class="style" data-style="Rescate" onclick="chooseStyle(this)"><span>🛟</span>Rescate</button>
 </div>
-<button class="main-btn" id="analyzeButton" onclick="analyzeScreenshot()">✨ Crear mis 3 respuestas</button>
-<div id="imageStatus" class="status"></div>
-<div id="imageResult" class="result hidden"></div>
+<button class="main-btn" id="analyzeButton" onclick="analyzeScreenshot()">✨ Crear mis 3 respuestas</button><div id="imageStatus" class="status"></div><div id="imageResult" class="result hidden"></div>
 </div>
-<div class="panel">
-<h2>💬 Crear una respuesta</h2>
-<p class="subtitle">Escribe lo que quieres decir y recibe tres opciones.</p>
-<textarea id="soloMessage" rows="3" placeholder="Escribe tu mensaje aquí..."></textarea>
-<button class="main-btn" id="soloButton" onclick="sendSolo()">Crear mis respuestas ❤️</button>
-<div id="soloStatus" class="status"></div>
-<div id="soloResult" class="result hidden"></div>
-</div>
+<div class="panel"><h2>💬 Crear una respuesta</h2><p class="subtitle">Escribe lo que quieres decir y recibe tres opciones.</p><textarea id="soloMessage" rows="3" placeholder="Escribe tu mensaje aquí..."></textarea><button class="main-btn" id="soloButton" onclick="sendSolo()">Crear mis respuestas ❤️</button><div id="soloStatus" class="status"></div><div id="soloResult" class="result hidden"></div></div>
 </section>
-
 <section id="partner" class="page hidden">
 <button class="back-btn" onclick="showPage('home')">← Volver a Inicio</button>
-<div class="hero">
-<div class="heart">💑</div>
-<h1 class="gradient">Modo Partner</h1>
-<p class="subtitle">Un espacio especial para crear mensajes llenos de cariño.</p>
-</div>
-<div class="panel">
-<h2>💗 Crea un mensaje romántico</h2>
-<p class="subtitle">Puedes usar esta función o ignorarla. No necesitas añadir pareja.</p>
-<input id="partnerName" type="text" placeholder="Nombre (opcional)">
-<textarea id="partnerMessage" rows="4" placeholder="¿Qué quieres decirle?"></textarea>
-<button class="main-btn" id="partnerButton" onclick="sendPartner()">Crear mensaje romántico 💗</button>
-<div id="partnerStatus" class="status"></div>
-<div id="partnerResult" class="result hidden"></div>
-</div>
+<div class="hero"><div class="heart">💑</div><h1 class="gradient">Modo Partner</h1><p class="subtitle">Un espacio especial para crear mensajes llenos de cariño.</p></div>
+<div class="panel"><h2>💗 Crea un mensaje romántico</h2><p class="subtitle">Puedes usar esta función o ignorarla. No necesitas añadir pareja.</p><input id="partnerName" type="text" placeholder="Nombre (opcional)"><textarea id="partnerMessage" rows="4" placeholder="¿Qué quieres decirle?"></textarea><button class="main-btn" id="partnerButton" onclick="sendPartner()">Crear mensaje romántico 💗</button><div id="partnerStatus" class="status"></div><div id="partnerResult" class="result hidden"></div></div>
 </section>
-
-<!-- DREAMS: GALERÍA DE PERSONAJES -->
 <section id="dreams" class="page hidden">
 <div id="dreamGallery">
 <button class="back-btn" onclick="showPage('home')">← Volver a Inicio</button>
-<div class="hero dreams-title">
-<div class="heart">✨</div>
-<h1 class="gradient">AMORIX DREAMS</h1>
-<p class="subtitle">Elige a alguien y comienza una historia. 💗</p>
-</div>
-<div class="panel">
-<h2>🌙 Elige tu personaje</h2>
-<p class="subtitle">Cada personaje tiene su propia personalidad. Sus conversaciones son ficticias y generadas por IA.</p>
-<div class="dream-character-grid">
-
-<button class="dream-character-card" onclick="openDreamChat('sofia')">
-<img class="dream-character-photo" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&auto=format&fit=crop&q=80" alt="Sofía" loading="lazy">
-<div class="dream-character-info">
-<strong>🌸 Sofía</strong>
-<small>Dulce, romántica y cariñosa. Le encantan las conversaciones bonitas.</small>
-<span class="dream-tag">Romántica</span>
-</div>
-</button>
-
-<button class="dream-character-card" onclick="openDreamChat('alex')">
-<img class="dream-character-photo" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&auto=format&fit=crop&q=80" alt="Alex" loading="lazy">
-<div class="dream-character-info">
-<strong>🖤 Alex</strong>
-<small>Seguro, divertido y un poco misterioso. Siempre tiene algo que decir.</small>
-<span class="dream-tag">Misterioso</span>
-</div>
-</button>
-
-<button class="dream-character-card" onclick="openDreamChat('valentina')">
-<img class="dream-character-photo" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600&auto=format&fit=crop&q=80" alt="Valentina" loading="lazy">
-<div class="dream-character-info">
-<strong>💜 Valentina</strong>
-<small>Coqueta, divertida y espontánea. Nunca deja morir la conversación.</small>
-<span class="dream-tag">Coqueta</span>
-</div>
-</button>
-
-<button class="dream-character-card" onclick="openDreamChat('mateo')">
-<img class="dream-character-photo" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&auto=format&fit=crop&q=80" alt="Mateo" loading="lazy">
-<div class="dream-character-info">
-<strong>🔥 Mateo</strong>
-<small>Atento, gracioso y encantador. Le gusta conocer nuevas historias.</small>
-<span class="dream-tag">Divertido</span>
-</div>
-</button>
-
-</div>
-</div>
-</div>
-
-<!-- DREAMS: CHAT -->
-<div id="dreamChatView" class="hidden">
-<button class="back-btn" onclick="backToDreamGallery()">← Volver a personajes</button>
-<div class="dream-chat-window">
-<div class="dream-chat-header">
-<img id="dreamChatAvatar" class="dream-chat-avatar" src="" alt="Personaje">
-<div class="dream-chat-header-info">
-<strong id="dreamChatName">Personaje</strong>
-<div class="dream-chat-online">● Disponible para conversar</div>
-</div>
-<button class="dream-chat-back" onclick="backToDreamGallery()">Cambiar</button>
-</div>
-<div id="dreamChatMessages" class="dream-chat-messages" aria-live="polite"></div>
-<div id="dreamChatTyping" class="dream-chat-typing hidden">Está escribiendo...</div>
-<div class="dream-chat-compose">
-<input id="dreamChatInput" type="text" placeholder="Escribe un mensaje..." maxlength="1000" autocomplete="off">
-<button id="dreamChatSend" class="dream-chat-send" onclick="sendDreamMessage()" aria-label="Enviar mensaje">➤</button>
-</div>
-</div>
-<p class="status">💗 Personajes ficticios. Las respuestas son generadas por inteligencia artificial.</p>
-<div id="dreamChatStatus" class="status"></div>
-</div>
-</section>
-
-<section id="space" class="page hidden">
+<div class="hero dreams-title"><div class="heart">✨</div><h1 class="gradient">AMORIX DREAMS</h1><p class="subtitle">Elige un personaje y comienza una conversación.</p></div><section id="space" class="page hidden">
 <div class="hero">
 <div class="heart">💎</div>
 <h1 class="gradient">Mi espacio</h1>
@@ -667,348 +553,351 @@ document.getElementById("appShell").classList.add("hidden");
 return;
 }
 const {data,error}=await supabaseClient.auth.getSession();
-if(error)throw error;
-if(data.session){await loadProfileAndShowApp(data.session.user);}
-else{
+if(error)throw error;if(data.session){
+await loadProfileAndShowApp(data.session.user);
+}else{
 document.getElementById("authScreen").classList.remove("hidden");
-document.getElementById("appShell").classList.add("hidden");
 }
-}catch(error){showAuthMessage("No se pudo comprobar la sesión: "+error.message);}
+}catch(error){
+document.getElementById("authScreen").classList.remove("hidden");
+showAuthMessage("Error al iniciar AMORIX: "+error.message);
 }
-initializeAuth();
+}
 
 /* NAVEGACIÓN */
-function showPage(id,button){
-const page=document.getElementById(id);
-if(!page)return;
-document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
-page.classList.remove("hidden");
-document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-const navButton=document.querySelector('nav button[data-page="'+id+'"]');
-if(navButton)navButton.classList.add("active");
-else if(button&&button.dataset.page)button.classList.add("active");
-window.scrollTo({top:0,behavior:"smooth"});
+function showPage(page){
+document.querySelectorAll(".page").forEach(element=>{
+element.classList.add("hidden");
+});
+const target=document.getElementById(page);
+if(target)target.classList.remove("hidden");
+
+document.querySelectorAll("nav button").forEach(button=>{
+button.classList.toggle("active",button.dataset.page===page);
+});
+
+if(page==="settings"){
+updateGenderDisplay();
+document.getElementById("accountEmail").textContent=currentUser?.email||"";
+}
 }
 
-/* ESTILOS */
-function chooseStyle(button){
-document.querySelectorAll(".style").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
-selectedStyle=button.dataset.style;
-document.getElementById("favoriteStyle").textContent="✨ "+selectedStyle;
+function selectStyle(style,element){
+selectedStyle=style;
+document.querySelectorAll(".style-option").forEach(button=>{
+button.classList.remove("selected");
+});
+if(element)element.classList.add("selected");
+const favorite=document.getElementById("favoriteStyle");
+if(favorite)favorite.textContent=style;
 }
 
-/* IMÁGENES */
-function previewImage(event){
-const file=event.target.files[0];
-if(!file)return;
-if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
-alert("Selecciona una imagen JPG, PNG o WEBP.");
-event.target.value="";
-return;
-}
-if(file.size>8*1024*1024){
-alert("La imagen debe pesar menos de 8 MB.");
-event.target.value="";
-return;
-}
-selectedImage=file;
-const reader=new FileReader();
-reader.onload=e=>{
-const img=document.getElementById("preview");
-img.src=e.target.result;
-img.classList.remove("hidden");
-};
-reader.readAsDataURL(file);
-}
-
-/* CONEXIÓN CON AMORIX AI */
+/* CONEXIÓN CON INTELIGENCIA ARTIFICIAL */
 async function callAI(path,data){
-if(!currentGender)throw new Error("Primero selecciona tu identidad en AMORIX.");
+if(!currentUser)throw new Error("Inicia sesión para utilizar AMORIX.");
+const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();
+if(sessionError)throw sessionError;
+const token=sessionData.session?.access_token;
+if(!token)throw new Error("Tu sesión ha expirado. Inicia sesión otra vez.");
+
 const response=await fetch(AI_URL+path,{
 method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({...data,gender:currentGender})
+headers:{
+"Content-Type":"application/json",
+"Authorization":"Bearer "+token
+},
+body:JSON.stringify({
+...data,
+gender:currentGender
+})
 });
-const raw=await response.text();
+
 let result;
-try{result=JSON.parse(raw);}
-catch{throw new Error("El servidor devolvió una respuesta que no es JSON: "+raw.slice(0,250));}
-if(!response.ok)throw new Error(result.error||result.message||result.details||("Error del servidor: "+response.status));
-if(result.ok===false)throw new Error(result.error||"No se pudo generar la respuesta.");
+try{result=await response.json();}
+catch(error){throw new Error("El servidor devolvió una respuesta no válida.");}
+
+if(!response.ok){
+throw new Error(result.error||result.message||"Error del servidor ("+response.status+").");
+}
 return result;
 }
 
-/* EXTRAER TEXTO */
-function extractText(data){
-if(data===null||data===undefined)return "";
-if(typeof data==="string")return data;
-if(Array.isArray(data))return data.map(extractText).filter(Boolean).join("\n");
-const possible=[data.answer,data.reply,data.analysis,data.text,data.response,data.output,data.message,data.result,data.content];
-for(const item of possible){
-if(typeof item==="string"&&item.trim())return item;
-if(item&&typeof item==="object"){const found=extractText(item);if(found)return found;}
-}
-if(data.candidates)return extractText(data.candidates);
-if(data.parts)return extractText(data.parts);
-return "";
-}
+/* SUBIR CAPTURA */
+const imageInput=document.getElementById("imageInput");
+if(imageInput){
+imageInput.addEventListener("change",function(event){
+const file=event.target.files?.[0];
+if(!file)return;
 
-function extractThreeReplies(text){
-const lines=String(text||"").split(/\r?\n/);
-const replies={};
-for(const originalLine of lines){
-let line=originalLine.trim().replace(/^[-*]\s+/,"");
-const match=line.match(/^(?:\*\*)?([1-3])[.)]\s+(.+?)(?:\*\*)?$/);
-if(!match)continue;
-const number=Number(match[1]);
-let reply=match[2].replace(/\*\*/g,"").replace(/^["'“”]+|["'“”]+$/g,"").trim();
-if(reply&&!replies[number])replies[number]=reply;
-}
-if(!replies[1]||!replies[2]||!replies[3])return null;
-return["1. "+replies[1],"2. "+replies[2],"3. "+replies[3]].join("\n\n");
-}
-
-/* MOSTRAR RESULTADOS */
-function displayResult(resultId,statusId,data,kind){
-const answer=extractText(data);
-const el=document.getElementById(resultId);
-if(kind==="captura"||kind==="respuesta"){
-const cleanAnswer=extractThreeReplies(answer);
-if(!cleanAnswer){
-el.classList.add("hidden");
-setStatus(statusId,"⚠️ No se pudieron identificar las tres respuestas. Inténtalo otra vez.");
+if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+alert("Solo puedes subir imágenes JPG, PNG o WEBP.");
+imageInput.value="";
 return;
 }
-el.textContent=cleanAnswer;
-el.classList.remove("hidden");
-setStatus(statusId,"❤️ ¡Tus tres respuestas están listas!");
+if(file.size>8*1024*1024){
+alert("La imagen no puede superar los 8 MB.");
+imageInput.value="";
 return;
 }
-if(answer){
-el.textContent=answer;
-el.classList.remove("hidden");
-setStatus(statusId,"❤️ "+kind+" completado.");
-}else{
-el.textContent="No se encontró texto en la respuesta del servidor.";
-el.classList.remove("hidden");
-setStatus(statusId,"⚠️ La respuesta necesita revisión.");
+selectedImage=file;
+const preview=document.getElementById("imagePreview");
+preview.innerHTML="";
+const image=document.createElement("img");
+image.src=URL.createObjectURL(file);
+image.alt="Vista previa de tu captura";
+preview.appendChild(image);
+preview.classList.remove("hidden");
+});
 }
+
+/* ANALIZAR CAPTURA */
+async function analyzeScreenshot(){
+if(!selectedImage){
+alert("Primero sube una captura de tu conversación.");
+return;
 }
-function setStatus(id,message){document.getElementById(id).textContent=message;}
-function setLoading(buttonId,statusId,message){
-const button=document.getElementById(buttonId);
+const button=document.getElementById("analyzeButton");
+const results=document.getElementById("soloResults");
 button.disabled=true;
-button.style.opacity=".6";
-setStatus(statusId,message);
-}
-function finishLoading(buttonId){
-const button=document.getElementById(buttonId);
+button.textContent="Analizando tu conversación...";
+results.classList.remove("hidden");
+results.textContent="💗 AMORIX está leyendo tu captura...";
+
+try{
+const formData=new FormData();
+formData.append("image",selectedImage);
+formData.append("style",selectedStyle);
+formData.append("gender",currentGender||"");
+
+const {data:sessionData}=await supabaseClient.auth.getSession();
+const token=sessionData.session?.access_token;
+if(!token)throw new Error("Inicia sesión nuevamente.");
+
+const response=await fetch(AI_URL+"/api/analyze",{
+method:"POST",
+headers:{"Authorization":"Bearer "+token},
+body:formData
+});
+const result=await response.json();
+if(!response.ok)throw new Error(result.error||"No se pudo analizar la captura.");
+
+renderAnswers(result);
+}catch(error){
+results.textContent="No se pudo analizar la captura: "+error.message;
+}finally{
 button.disabled=false;
-button.style.opacity="1";
+button.textContent="✨ Crear mis 3 respuestas";
+}
 }
 
-/* MODO SOLO */
-async function sendSolo(){
-const message=document.getElementById("soloMessage").value.trim();
-if(!message){alert("Escribe un mensaje primero.");return;}
-document.getElementById("soloResult").classList.add("hidden");
-setLoading("soloButton","soloStatus","✨ Creando tus tres respuestas...");
+function renderAnswers(result){
+const container=document.getElementById("soloResults");
+container.innerHTML="";
+const answers=result.answers||result.responses||result.suggestions||[];
+if(!Array.isArray(answers)||answers.length===0){
+container.textContent=result.message||"AMORIX no encontró respuestas. Inténtalo otra vez.";
+return;
+}
+const heading=document.createElement("h3");
+heading.textContent="💗 Tus respuestas";
+container.appendChild(heading);
+
+answers.slice(0,3).forEach((answer,index)=>{
+const text=typeof answer==="string"?answer:(answer.text||answer.message||"");
+const card=document.createElement("div");
+card.className="answer-card";
+const title=document.createElement("strong");
+title.textContent="Opción "+(index+1);
+const paragraph=document.createElement("p");
+paragraph.textContent=text;
+const copy=document.createElement("button");
+copy.textContent="Copiar respuesta 📋";
+copy.onclick=()=>copyText(text,copy);
+card.append(title,paragraph,copy);
+container.appendChild(card);
+});
+}
+
+async function copyText(text,button){
 try{
-const data=await callAI("/api/chat",{message,style:selectedStyle});
-displayResult("soloResult","soloStatus",data,"respuesta");
-}catch(error){setStatus("soloStatus","Error: "+error.message);}
-finally{finishLoading("soloButton");}
+await navigator.clipboard.writeText(text);
+button.textContent="¡Copiado! ❤️";
+}catch(error){
+const field=document.createElement("textarea");
+field.value=text;
+document.body.appendChild(field);
+field.select();
+document.execCommand("copy");
+field.remove();
+button.textContent="¡Copiado! ❤️";
+}
+}
+
+/* CREAR RESPUESTAS CON TEXTO */
+async function createTextAnswers(){
+const input=document.getElementById("messageInput");
+const message=input.value.trim();
+if(!message){
+alert("Escribe primero lo que quieres responder.");
+return;
+}
+const button=document.getElementById("textAnswerButton");
+const container=document.getElementById("textResults");
+button.disabled=true;
+button.textContent="Creando respuestas...";
+container.classList.remove("hidden");
+container.textContent="💗 AMORIX está pensando...";
+
+try{
+const result=await callAI("/api/chat",{
+mode:"solo",
+message,
+style:selectedStyle
+});
+renderTextAnswers(result,container);
+}catch(error){
+container.textContent="Error: "+error.message;
+}finally{
+button.disabled=false;
+button.textContent="Crear mis respuestas ❤️";
+}
+}
+
+function renderTextAnswers(result,container){
+container.innerHTML="";
+const answers=result.answers||result.responses||result.suggestions||[];
+if(Array.isArray(answers)&&answers.length){
+answers.slice(0,3).forEach((answer,index)=>{
+const value=typeof answer==="string"?answer:(answer.text||answer.message||"");
+const card=document.createElement("div");
+card.className="answer-card";
+const title=document.createElement("strong");
+title.textContent="Opción "+(index+1);
+const paragraph=document.createElement("p");
+paragraph.textContent=value;
+const copy=document.createElement("button");
+copy.textContent="Copiar 📋";
+copy.onclick=()=>copyText(value,copy);
+card.append(title,paragraph,copy);
+container.appendChild(card);
+});
+}else{
+container.textContent=result.message||"No se encontraron respuestas.";
+}
 }
 
 /* MODO PARTNER */
-async function sendPartner(){
-const message=document.getElementById("partnerMessage").value.trim();
-if(!message){alert("Escribe lo que quieres decir.");return;}
-const name=document.getElementById("partnerName").value.trim();
-document.getElementById("partnerResult").classList.add("hidden");
-setLoading("partnerButton","partnerStatus","💗 Preparando tus respuestas...");
-try{
-const data=await callAI("/api/chat",{
-message:"Ayúdame a escribir un mensaje para "+(name||"mi persona especial")+". "+message,
-style:"Romántica"
-});
-displayResult("partnerResult","partnerStatus",data,"respuesta");
-}catch(error){setStatus("partnerStatus","Error: "+error.message);}
-finally{finishLoading("partnerButton");}
-}
-
-/* DREAMS: ABRIR PERSONAJE */
-function openDreamChat(id){
-const character=DREAM_CHARACTERS[id];
-if(!character)return;
-selectedDreamCharacter=character;
-dreamHistory=[];
-document.getElementById("dreamGallery").classList.add("hidden");
-document.getElementById("dreamChatView").classList.remove("hidden");
-document.getElementById("dreamChatAvatar").src=character.photo;
-document.getElementById("dreamChatName").textContent=character.name;
-document.getElementById("dreamChatMessages").innerHTML="";
-document.getElementById("dreamChatStatus").textContent="";
-document.getElementById("dreamChatInput").value="";
-
-addDreamBubble("received","¡Hola! 💗 Soy "+character.name+". Me alegra que estés aquí. ¿Cómo estás?");
-dreamHistory.push({role:"assistant",content:"¡Hola! Soy "+character.name+". Me alegra que estés aquí. ¿Cómo estás?"});
-
-window.scrollTo({top:0,behavior:"smooth"});
-setTimeout(()=>document.getElementById("dreamChatInput").focus(),150);
-}
-
-/* DREAMS: VOLVER A GALERÍA */
-function backToDreamGallery(){
-if(dreamSending){
-setStatus("dreamChatStatus","Espera a que termine la respuesta antes de cambiar de personaje.");
+async function createPartnerMessage(){
+const input=document.getElementById("partnerMessage");
+const message=input.value.trim();
+if(!message){
+alert("Escribe una idea o un mensaje primero.");
 return;
 }
-selectedDreamCharacter=null;
-dreamHistory=[];
-document.getElementById("dreamChatView").classList.add("hidden");
-document.getElementById("dreamGallery").classList.remove("hidden");
-document.getElementById("dreamChatMessages").innerHTML="";
-document.getElementById("dreamChatInput").value="";
-document.getElementById("dreamChatStatus").textContent="";
+const button=document.getElementById("partnerButton");
+const output=document.getElementById("partnerResult");
+button.disabled=true;
+button.textContent="Creando mensaje...";
+output.classList.remove("hidden");
+output.textContent="💗 AMORIX está creando algo especial...";
+
+try{
+const result=await callAI("/api/chat",{
+mode:"partner",
+message,
+style:"Romántica"
+});
+const answer=result.answer||result.message||result.response||result.text;
+output.textContent=answer||"No se pudo crear el mensaje.";
+}catch(error){
+output.textContent="Error: "+error.message;
+}finally{
+button.disabled=false;
+button.textContent="Crear mensaje romántico 💗";
+}
 }
 
-/* DREAMS: BURBUJAS */
-function addDreamBubble(type,message){
-const container=document.getElementById("dreamChatMessages");
+/* DREAMS: SELECCIONAR PERSONAJE */
+function chooseDreamCharacter(key){
+const character=DREAM_CHARACTERS[key];
+if(!character)return;
+selectedDreamCharacter=key;
+dreamHistory=[];
+document.getElementById("dreamCharacterList").classList.add("hidden");
+document.getElementById("dreamChat").classList.remove("hidden");
+document.getElementById("dreamCharacterName").textContent=character.name;
+document.getElementById("dreamCharacterTag").textContent=character.tag;
+document.getElementById("dreamCharacterPhoto").src=character.photo;
+document.getElementById("dreamMessages").innerHTML="";
+addDreamMessage("assistant","¡Hola! 💗 Soy "+character.name+". ¿Cómo estás? Me gustaría conocerte.");
+}
+
+function backToDreamCharacters(){
+selectedDreamCharacter=null;
+dreamHistory=[];
+document.getElementById("dreamChat").classList.add("hidden");
+document.getElementById("dreamCharacterList").classList.remove("hidden");
+}
+
+function addDreamMessage(role,text){
+const container=document.getElementById("dreamMessages");
 const bubble=document.createElement("div");
-bubble.className="dream-chat-bubble "+type;
-
-const text=document.createElement("span");
-text.textContent=message;
-bubble.appendChild(text);
-
-const time=document.createElement("span");
-time.className="dream-chat-time";
-time.textContent=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
-bubble.appendChild(time);
-
+bubble.className="dream-message "+(role==="user"?"user-message":"assistant-message");
+bubble.textContent=text;
 container.appendChild(bubble);
 container.scrollTop=container.scrollHeight;
 }
 
-/* DREAMS: ENVIAR MENSAJE A GEMINI */
+/* DREAMS: ENVIAR MENSAJE */
 async function sendDreamMessage(){
-if(dreamSending)return;
-if(!selectedDreamCharacter){
-setStatus("dreamChatStatus","Selecciona un personaje primero.");
-return;
-}
-
-const input=document.getElementById("dreamChatInput");
+if(dreamSending||!selectedDreamCharacter)return;
+const input=document.getElementById("dreamInput");
 const message=input.value.trim();
 if(!message)return;
 
-if(!currentGender){
-setStatus("dreamChatStatus","Tu identidad no está configurada.");
-return;
-}
-
+const character=DREAM_CHARACTERS[selectedDreamCharacter];
 dreamSending=true;
 input.value="";
-document.getElementById("dreamChatSend").disabled=true;
-document.getElementById("dreamChatTyping").classList.remove("hidden");
-setStatus("dreamChatStatus","");
-
-addDreamBubble("sent",message);
+addDreamMessage("user",message);
 dreamHistory.push({role:"user",content:message});
 
+const button=document.getElementById("dreamSendButton");
+button.disabled=true;
+button.textContent="...";
 try{
-const character=selectedDreamCharacter;
-
-/* Se envía el contexto de la conversación al backend.
-   Se conservan los últimos mensajes para continuar el diálogo. */
-const recentHistory=dreamHistory.slice(-12);
-const conversation=recentHistory.map(item=>
-(item.role==="user"?"Usuario: ":""+character.name+": ")+item.content
-).join("\n");
-
-const prompt=
-character.personality+
-"\nEstás participando en una conversación ficticia de AMORIX DREAMS."+
-"\nResponde directamente al último mensaje del usuario."+
-"\nMantén la personalidad del personaje y recuerda el contexto."+
-"\nResponde en el mismo idioma que utiliza el usuario."+
-"\nNo digas que eres una persona real ni afirmes tener sentimientos reales."+
-"\nEscribe de manera natural, cercana y breve, como en un chat."+
-"\nNo uses listas ni explicaciones fuera de la conversación."+
-"\n\nHistorial reciente:\n"+conversation+
-"\n\nContinúa la conversación con una respuesta de "+character.name+".";
-
-const data=await callAI("/api/chat",{
+const result=await callAI("/api/chat",{
 mode:"dreams",
-message:prompt,
-style:"Natural y cariñosa"
+character:character.name,
+personality:character.personality,
+message,
+history:dreamHistory.slice(-12)
 });
-
-const answer=extractText(data);
-if(!answer)throw new Error("No se recibió una respuesta del personaje.");
-
-addDreamBubble("received",answer);
+const answer=result.answer||result.message||result.response||result.text||"Cuéntame un poco más. 💗";
+addDreamMessage("assistant",answer);
 dreamHistory.push({role:"assistant",content:answer});
-
-/* Limitar el historial en memoria */
-if(dreamHistory.length>20)dreamHistory=dreamHistory.slice(-20);
-
 }catch(error){
-setStatus("dreamChatStatus","No se pudo enviar el mensaje: "+error.message);
-dreamHistory.pop();
-addDreamBubble("received","Lo siento, tuve un pequeño problema al responder. ¿Puedes intentarlo otra vez? 💗");
+addDreamMessage("assistant","Lo siento, ocurrió un error: "+error.message);
 }finally{
 dreamSending=false;
-document.getElementById("dreamChatTyping").classList.add("hidden");
-document.getElementById("dreamChatSend").disabled=false;
+button.disabled=false;
+button.textContent="➤";
 input.focus();
 }
 }
 
-/* ENTER PARA ENVIAR */
-document.getElementById("dreamChatInput").addEventListener("keydown",function(event){
+/* EVENTOS DE TECLADO */
+const dreamInput=document.getElementById("dreamInput");
+if(dreamInput){
+dreamInput.addEventListener("keydown",event=>{
 if(event.key==="Enter"){
 event.preventDefault();
 sendDreamMessage();
 }
 });
-
-/* ANALIZAR CAPTURA */
-async function analyzeScreenshot(){
-if(!selectedImage){alert("Primero selecciona una captura.");return;}
-document.getElementById("imageResult").classList.add("hidden");
-setLoading("analyzeButton","imageStatus","💗 Preparando tus tres respuestas...");
-try{
-const base64=await new Promise((resolve,reject)=>{
-const reader=new FileReader();
-reader.onload=()=>resolve(reader.result);
-reader.onerror=()=>reject(new Error("No se pudo leer la imagen."));
-reader.readAsDataURL(selectedImage);
-});
-const data=await callAI("/api/analyze",{
-imageBase64:base64,
-mimeType:selectedImage.type,
-style:selectedStyle
-});
-displayResult("imageResult","imageStatus",data,"captura");
-}catch(error){setStatus("imageStatus","Error: "+error.message);}
-finally{finishLoading("analyzeButton");}
 }
 
-/* CORAZONES DECORATIVOS */
-for(let i=0;i<16;i++){
-const heart=document.createElement("div");
-heart.className="floating";
-heart.textContent=["♡","♥","💗","✧"][i%4];
-heart.style.left=Math.random()*100+"%";
-heart.style.fontSize=(15+Math.random()*22)+"px";
-heart.style.animationDuration=(9+Math.random()*12)+"s";
-heart.style.animationDelay=(-Math.random()*15)+"s";
-document.body.appendChild(heart);
-}
+/* INICIO */
+initializeAuth();
 </script>
 </body>
 </html>
