@@ -6,1009 +6,2475 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#100610">
 <title>AMORIX ❤️ Tu Asistente para Ligar</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root{--pink:#ff2d91;--purple:#a855f7;--card:rgba(255,255,255,.075)}
-*{box-sizing:border-box}
-body{margin:0;color:white;font-family:Arial,sans-serif;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#45102f,#19091d 48%,#09050d);overflow-x:hidden}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-header{display:flex;justify-content:space-between;align-items:center;padding:17px 6%;position:sticky;top:0;z-index:5;background:#100610e8;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff18}
-.logo{font-size:27px;font-weight:900;letter-spacing:3px;color:#ff6bb5;text-shadow:0 0 12px #ff168a,0 0 30px #ff168a}
-.premium,.main-btn{border:0;border-radius:30px;padding:12px 22px;color:white;background:linear-gradient(100deg,#ff268b,#a52cff);box-shadow:0 0 20px #ff268b70}
-main{max-width:850px;margin:auto;padding:25px 17px 110px}
-.page{animation:pageIn .35s ease}
-@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.hero{text-align:center;padding:20px 0 28px}
-.heart{font-size:65px;display:inline-block;filter:drop-shadow(0 0 20px #ff258f);animation:beat 1.3s infinite}
-@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
-h1{font-size:clamp(30px,6vw,48px);margin:10px 0}
-.gradient{background:linear-gradient(90deg,#ff5eaa,#d28aff,#ff5eaa);-webkit-background-clip:text;background-clip:text;color:transparent}
-.subtitle{color:#d5c3d5;line-height:1.6}
-.panel{background:var(--card);border:1px solid #ffffff20;border-radius:23px;padding:22px;margin:18px 0;backdrop-filter:blur(18px);box-shadow:0 10px 35px #0005,inset 0 1px #ffffff12}
-.panel h2{margin-top:0;font-size:20px}
-.menu-card{display:flex;align-items:center;gap:16px;width:100%;padding:20px;margin:15px 0;text-align:left;color:white;border-radius:21px;border:1px solid #ffffff25;background:linear-gradient(120deg,#ffffff12,#ff2d9110);transition:.25s}
-.menu-card:hover{transform:translateY(-3px);border-color:#ff5da9;box-shadow:0 0 24px #ff2d9135}
-.menu-icon{width:58px;height:58px;display:grid;place-items:center;flex-shrink:0;border-radius:18px;font-size:30px;background:linear-gradient(135deg,#ff268b55,#a52cff55)}
-.menu-info{flex:1}
-.menu-info strong{font-size:18px;display:block;margin-bottom:5px}
-.menu-info small{color:#d5c3d5;line-height:1.5}
-.menu-arrow{font-size:24px;color:#ff80bd}
-.back-btn{border:1px solid #ff5da955;background:#ff2d9115;color:#ff9bc9;border-radius:25px;padding:10px 16px;margin:0 0 15px}
-.upload{border:1px dashed #ff6bb5;border-radius:18px;padding:24px;text-align:center;background:#ff2d910d}
-.upload input{max-width:100%;margin-top:15px}
-.preview{max-width:100%;max-height:280px;border-radius:14px;margin-top:15px}
-.styles{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-.style{padding:16px 8px;border-radius:16px;text-align:center;border:1px solid #ffffff20;background:#ffffff09;color:white;transition:.25s}
-.style span{display:block;font-size:25px;margin-bottom:7px}
-.style:hover,.style.active{border-color:#ff5da9;background:#ff2d9125;box-shadow:0 0 20px #ff2d9140;transform:translateY(-3px)}
-.main-btn{width:100%;font-weight:bold;font-size:16px;padding:16px;margin-top:15px}
-textarea,input[type=text],input[type=email],input[type=password]{width:100%;background:#130b18;color:white;border:1px solid #ffffff25;border-radius:13px;padding:14px;outline:none;margin:8px 0}
-textarea:focus,input:focus{border-color:#ff5da9}
-.result{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;background:#120a18;border:1px solid #ff2d9144;border-radius:15px;padding:17px;min-height:55px;margin-top:15px}
-.status{font-size:13px;color:#e2c9df;margin-top:10px;line-height:1.5}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:8;display:flex;justify-content:space-around;padding:12px 5px;background:#100811ed;backdrop-filter:blur(20px);border-top:1px solid #ffffff20}
-nav button{background:none;border:0;color:#d9c5d8;font-size:12px}
-nav button span{display:block;font-size:21px;margin-bottom:4px}
-nav button.active{color:#ff69b2}
-.floating{position:fixed;bottom:-40px;z-index:-1;opacity:.25;animation:floatUp linear infinite;pointer-events:none}
-@keyframes floatUp{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
-.auth-screen,.identity-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:25px 16px}
-.auth-card,.identity-card{width:100%;max-width:420px;background:rgba(255,255,255,.075);border:1px solid #ffffff25;border-radius:25px;padding:28px 23px;text-align:center;backdrop-filter:blur(20px);box-shadow:0 15px 50px #0008,0 0 30px #ff2d9120}
-.auth-logo{font-size:42px;margin-bottom:5px;filter:drop-shadow(0 0 15px #ff2d91)}
-.auth-card h1,.identity-card h1{font-size:30px}
-.auth-card input{margin:9px 0;padding:15px}
-.auth-switch{display:inline-block;background:none;border:0;color:#ff80bd;text-decoration:underline;margin-top:16px;padding:8px}
-.auth-message{min-height:35px;font-size:13px;line-height:1.5;color:#ffd0e7;margin-top:12px}
-.auth-tabs{display:flex;gap:10px;margin:20px 0}
-.auth-tabs button{flex:1;padding:12px;border-radius:20px;border:1px solid #ffffff25;background:#ffffff09;color:white}
-.auth-tabs button.active{background:linear-gradient(100deg,#ff268b,#a52cff);border-color:transparent}
-.logout-btn{width:100%;padding:14px;border-radius:20px;background:#ff2d9115;border:1px solid #ff5da9;color:white;margin-top:12px}
-.gender-choice{width:100%;padding:20px;margin:10px 0;border:1px solid #ff5da955;border-radius:18px;background:linear-gradient(120deg,#ff268b30,#a52cff30);color:white;font-size:19px;font-weight:bold;transition:.2s}
-.gender-choice:hover{transform:scale(1.02);box-shadow:0 0 20px #ff2d9155}
-.gender-note{font-size:12px;color:#d5c3d5;line-height:1.6;margin-top:18px}
+:root {
+  --pink: #ff2d91;
+  --purple: #a855f7;
+  --card: rgba(255,255,255,.075);
+}
 
-/* DREAMS: GALERÍA */
-.dreams-title{text-align:center;padding:15px 0}
-.dream-character-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.dream-character-card{overflow:hidden;border:1px solid #ff65b533;border-radius:20px;background:linear-gradient(145deg,#321329,#160d20);color:white;text-align:left;padding:0;transition:.25s}
-.dream-character-card:hover{transform:translateY(-4px);border-color:#ff5da9;box-shadow:0 0 22px #ff2d9140}
-.dream-character-photo{width:100%;height:175px;object-fit:cover;display:block;background:#281329}
-.dream-character-info{padding:12px}
-.dream-character-info strong{display:block;font-size:16px;margin-bottom:5px}
-.dream-character-info small{color:#d8b9d0;line-height:1.4;display:block}
-.dream-tag{display:inline-block;margin-top:9px;padding:5px 9px;border-radius:20px;background:#ff2d9125;color:#ff9bc9;font-size:11px}
+* {
+  box-sizing: border-box;
+}
 
-/* DREAMS: CHAT */
-.dream-chat-window{overflow:hidden;border:1px solid #ffffff25;border-radius:20px;background:#101820;margin-top:15px}
-.dream-chat-header{display:flex;align-items:center;gap:12px;padding:14px;background:#202c33}
-.dream-chat-avatar{width:46px;height:46px;object-fit:cover;border-radius:50%;border:2px solid #ff5da9}
-.dream-chat-header-info{flex:1;min-width:0}
-.dream-chat-header-info strong{display:block}
-.dream-chat-online{color:#7de5a4;font-size:12px;margin-top:4px}
-.dream-chat-back{background:#ffffff12;border:1px solid #ffffff20;color:white;padding:9px 12px;border-radius:20px}
-.dream-chat-messages{height:390px;overflow-y:auto;padding:15px;background:radial-gradient(ellipse at center,#17252b,#101820);display:flex;flex-direction:column;gap:12px}
-.dream-chat-bubble{max-width:85%;padding:11px 14px;border-radius:14px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap;font-size:14px}
-.dream-chat-bubble.received{align-self:flex-start;background:#263740;border-top-left-radius:3px}
-.dream-chat-bubble.sent{align-self:flex-end;background:linear-gradient(135deg,#713b68,#9b397e);border-top-right-radius:3px}
-.dream-chat-time{display:block;text-align:right;font-size:10px;opacity:.65;margin-top:5px}
-.dream-chat-compose{display:flex;align-items:center;gap:8px;padding:10px;background:#202c33}
-.dream-chat-compose input{flex:1;min-width:0;margin:0;border-radius:25px;background:#34434b;border:0;color:white}
-.dream-chat-send{width:45px;height:45px;flex-shrink:0;border:0;border-radius:50%;color:white;background:linear-gradient(135deg,#ff268b,#a52cff);font-size:20px}
-.dream-chat-typing{color:#ff9bc9;font-size:12px;padding:0 15px 10px;background:#202c33}
-@media(min-width:650px){.styles{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:380px){.dream-character-photo{height:130px}.dream-chat-messages{height:330px}}
-button:disabled{cursor:not-allowed;opacity:.6}
+body {
+  margin: 0;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    #45102f,
+    #19091d 48%,
+    #09050d
+  );
+  overflow-x: hidden;
+}
+
+button,input,textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 6%;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #100610e8;
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid #ffffff18;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #ff6bb5;
+  text-shadow: 0 0 12px #ff168a, 0 0 30px #ff168a;
+}
+
+.premium,.main-btn {
+  border: 0;
+  border-radius: 30px;
+  padding: 12px 22px;
+  color: white;
+  background: linear-gradient(100deg,#ff268b,#a52cff);
+  box-shadow: 0 0 20px #ff268b70;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 25px 17px 110px;
+}
+
+.page {
+  animation: pageIn .35s ease;
+}
+
+@keyframes pageIn {
+  from {opacity:0;transform:translateY(12px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.hero {
+  text-align: center;
+  padding: 20px 0 28px;
+}
+
+.heart {
+  font-size: 65px;
+  display: inline-block;
+  filter: drop-shadow(0 0 20px #ff258f);
+  animation: beat 1.3s infinite;
+}
+
+@keyframes beat {
+  0%,100% {transform:scale(1)}
+  15% {transform:scale(1.18)}
+  30% {transform:scale(1)}
+  45% {transform:scale(1.12)}
+}
+
+h1 {
+  font-size: clamp(30px,6vw,48px);
+  margin: 10px 0;
+}
+
+.gradient {
+  background: linear-gradient(90deg,#ff5eaa,#d28aff,#ff5eaa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  color: #d5c3d5;
+  line-height: 1.6;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid #ffffff20;
+  border-radius: 23px;
+  padding: 22px;
+  margin: 18px 0;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 10px 35px #0005,inset 0 1px #ffffff12;
+}
+
+.panel h2 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+.menu-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 20px;
+  margin: 15px 0;
+  text-align: left;
+  color: white;
+  border-radius: 21px;
+  border: 1px solid #ffffff25;
+  background: linear-gradient(120deg,#ffffff12,#ff2d9110);
+  transition: .25s;
+}
+
+.menu-card:hover {
+  transform: translateY(-3px);
+  border-color: #ff5da9;
+  box-shadow: 0 0 24px #ff2d9135;
+}
+
+.menu-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 18px;
+  font-size: 30px;
+  background: linear-gradient(135deg,#ff268b55,#a52cff55);
+}
+
+.menu-info {
+  flex: 1;
+}
+
+.menu-info strong {
+  font-size: 18px;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.menu-info small {
+  color: #d5c3d5;
+  line-height: 1.5;
+}
+
+.menu-arrow {
+  font-size: 24px;
+  color: #ff80bd;
+}
+
+.back-btn {
+  border: 1px solid #ff5da955;
+  background: #ff2d9115;
+  color: #ff9bc9;
+  border-radius: 25px;
+  padding: 10px 16px;
+  margin: 0 0 15px;
+}
+
+.upload {
+  border: 1px dashed #ff6bb5;
+  border-radius: 18px;
+  padding: 24px;
+  text-align: center;
+  background: #ff2d910d;
+}
+
+.upload input {
+  max-width: 100%;
+  margin-top: 15px;
+}
+
+.preview {
+  max-width: 100%;
+  max-height: 280px;
+  border-radius: 14px;
+  margin-top: 15px;
+}
+
+.styles {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 11px;
+}
+
+.style {
+  padding: 16px 8px;
+  border-radius: 16px;
+  text-align: center;
+  border: 1px solid #ffffff20;
+  background: #ffffff09;
+  color: white;
+  transition: .25s;
+}
+
+.style span {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 7px;
+}
+
+.style:hover,.style.active {
+  border-color: #ff5da9;
+  background: #ff2d9125;
+  box-shadow: 0 0 20px #ff2d9140;
+  transform: translateY(-3px);
+}
+
+.main-btn {
+  width: 100%;
+  font-weight: bold;
+  font-size: 16px;
+  padding: 16px;
+  margin-top: 15px;
+}
+
+textarea,input[type=text],input[type=email],input[type=password] {
+  width: 100%;
+  background: #130b18;
+  color: white;
+  border: 1px solid #ffffff25;
+  border-radius: 13px;
+  padding: 14px;
+  outline: none;
+  margin: 8px 0;
+}
+
+textarea:focus,input:focus {
+  border-color: #ff5da9;
+}
+
+.result {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+  background: #120a18;
+  border: 1px solid #ff2d9144;
+  border-radius: 15px;
+  padding: 17px;
+  min-height: 55px;
+  margin-top: 15px;
+}
+
+.status {
+  font-size: 13px;
+  color: #e2c9df;
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 8;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 5px;
+  background: #100811ed;
+  backdrop-filter: blur(20px);
+  border-top: 1px solid #ffffff20;
+}
+
+nav button {
+  background: none;
+  border: 0;
+  color: #d9c5d8;
+  font-size: 12px;
+}
+
+nav button span {
+  display: block;
+  font-size: 21px;
+  margin-bottom: 4px;
+}
+
+nav button.active {
+  color: #ff69b2;
+}
+
+.floating {
+  position: fixed;
+  bottom: -40px;
+  z-index: -1;
+  opacity: .25;
+  animation: floatUp linear infinite;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-115vh) rotate(40deg);
+    opacity: 0;
+  }
+}
+
+/* AUTENTICACIÓN E IDENTIDAD */
+
+.auth-screen,.identity-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 16px;
+}
+
+.auth-card,.identity-card {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255,255,255,.075);
+  border: 1px solid #ffffff25;
+  border-radius: 25px;
+  padding: 28px 23px;
+  text-align: center;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 15px 50px #0008,0 0 30px #ff2d9120;
+}
+
+.auth-logo {
+  font-size: 42px;
+  margin-bottom: 5px;
+  filter: drop-shadow(0 0 15px #ff2d91);
+}
+
+.auth-card h1,.identity-card h1 {
+  font-size: 30px;
+}
+
+.auth-card input {
+  margin: 9px 0;
+  padding: 15px;
+}
+
+.auth-switch {
+  display: inline-block;
+  background: none;
+  border: 0;
+  color: #ff80bd;
+  text-decoration: underline;
+  margin-top: 16px;
+  padding: 8px;
+}
+
+.auth-message {
+  min-height: 35px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #ffd0e7;
+  margin-top: 12px;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.auth-tabs button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 20px;
+  border: 1px solid #ffffff25;
+  background: #ffffff09;
+  color: white;
+}
+
+.auth-tabs button.active {
+  background: linear-gradient(100deg,#ff268b,#a52cff);
+  border-color: transparent;
+}
+
+.logout-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 20px;
+  background: #ff2d9115;
+  border: 1px solid #ff5da9;
+  color: white;
+  margin-top: 12px;
+}
+
+.gender-choice {
+  width: 100%;
+  padding: 20px;
+  margin: 10px 0;
+  border: 1px solid #ff5da955;
+  border-radius: 18px;
+  background: linear-gradient(120deg,#ff268b30,#a52cff30);
+  color: white;
+  font-size: 19px;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.gender-choice:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 20px #ff2d9155;
+}
+
+.gender-note {
+  font-size: 12px;
+  color: #d5c3d5;
+  line-height: 1.6;
+  margin-top: 18px;
+}
+
+/* GALERÍA DREAMS */
+
+.dreams-title {
+  text-align: center;
+  padding: 15px 0;
+}
+
+.dream-character-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+}
+
+.dream-character-card {
+  overflow: hidden;
+  border: 1px solid #ff65b533;
+  border-radius: 20px;
+  background: linear-gradient(145deg,#321329,#160d20);
+  color: white;
+  text-align: left;
+  padding: 0;
+  transition: .25s;
+}
+
+.dream-character-card:hover {
+  transform: translateY(-4px);
+  border-color: #ff5da9;
+  box-shadow: 0 0 22px #ff2d9140;
+}
+
+.dream-character-photo {
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+  display: block;
+  background: #281329;
+}
+
+.dream-character-info {
+  padding: 12px;
+}
+
+.dream-character-info strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.dream-character-info small {
+  color: #d8b9d0;
+  line-height: 1.4;
+  display: block;
+}
+
+.dream-tag {
+  display: inline-block;
+  margin-top: 9px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #ff2d9125;
+  color: #ff9bc9;
+  font-size: 11px;
+}
+
+/* CHAT DREAMS */
+
+.dream-chat-window {
+  overflow: hidden;
+  border: 1px solid #ffffff25;
+  border-radius: 20px;
+  background: #101820;
+  margin-top: 15px;
+}
+
+.dream-chat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: #202c33;
+}
+
+.dream-chat-avatar {
+  width: 46px;
+  height: 46px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #ff5da9;
+}
+
+.dream-chat-header-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.dream-chat-header-info strong {
+  display: block;
+}
+
+.dream-chat-online {
+  color: #7de5a4;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.dream-chat-back {
+  background: #ffffff12;
+  border: 1px solid #ffffff20;
+  color: white;
+  padding: 9px 12px;
+  border-radius: 20px;
+}
+
+.dream-chat-messages {
+  height: 390px;
+  overflow-y: auto;
+  padding: 15px;
+  background: radial-gradient(ellipse at center,#17252b,#101820);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dream-chat-bubble {
+  max-width: 85%;
+  padding: 11px 14px;
+  border-radius: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: 14px;
+}
+
+.dream-chat-bubble.received {
+  align-self: flex-start;
+  background: #263740;
+  border-top-left-radius: 3px;
+}
+
+.dream-chat-bubble.sent {
+  align-self: flex-end;
+  background: linear-gradient(135deg,#713b68,#9b397e);
+  border-top-right-radius: 3px;
+}
+
+.dream-chat-time {
+  display: block;
+  text-align: right;
+  font-size: 10px;
+  opacity: .65;
+  margin-top: 5px;
+}
+
+.dream-chat-compose {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: #202c33;
+}
+
+.dream-chat-compose input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  border-radius: 25px;
+  background: #34434b;
+  border: 0;
+  color: white;
+}
+
+.dream-chat-send {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 50%;
+  color: white;
+  background: linear-gradient(135deg,#ff268b,#a52cff);
+  font-size: 20px;
+}
+
+.dream-chat-typing {
+  color: #ff9bc9;
+  font-size: 12px;
+  padding: 0 15px 10px;
+  background: #202c33;
+}
+
+@media(min-width:650px) {
+  .styles {grid-template-columns:repeat(4,1fr)}
+}
+
+@media(max-width:380px) {
+  .dream-character-photo {height:130px}
+  .dream-chat-messages {height:330px}
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
 </style>
 </head>
 
 <body>
 
+<style>
+/* =================================
+   AMORIX LOGIN PREMIUM
+================================= */
+
+.auth-screen {
+  min-height:100vh;
+  width:100%;
+  padding:25px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:
+    linear-gradient(90deg,rgba(8,0,20,.15),rgba(8,0,20,.72)),
+    url("fondo-amorix.webp") center/cover no-repeat;
+}
+
+.auth-layout {
+  width:100%;
+  max-width:1450px;
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:45px;
+}
+
+.auth-brand {
+  text-align:center;
+  padding:20px;
+}
+
+.auth-brand-logo {
+  font-size:clamp(55px,8vw,105px);
+  font-weight:1000;
+  letter-spacing:5px;
+  color:#ff42c6;
+  text-shadow:
+    0 0 10px #ff00b7,
+    0 0 30px #ff00b7,
+    0 0 65px #a000ff;
+}
+
+.auth-brand-heart {
+  font-size:100px;
+  display:block;
+  filter:drop-shadow(0 0 25px #ff00b7);
+  animation:beat 1.4s infinite;
+}
+
+.auth-brand p {
+  color:#fff;
+  font-size:clamp(17px,2vw,25px);
+  text-shadow:0 0 15px #ff00b7;
+}
+
+.auth-welcome {
+  margin-top:40px;
+  font-size:clamp(28px,4vw,55px);
+  font-weight:bold;
+  font-style:italic;
+  color:#ff72d1;
+  text-shadow:0 0 20px #ff00b7;
+}
+
+.auth-card {
+  width:100%;
+  max-width:560px;
+  margin:auto;
+  padding:30px;
+  border:2px solid #ff42e5;
+  border-radius:30px;
+  background:rgba(20,0,35,.82);
+  backdrop-filter:blur(18px);
+  box-shadow:
+    0 0 15px #ff00d4,
+    0 0 40px #a000ff,
+    inset 0 0 25px #ff00b722;
+  text-align:center;
+}
+
+.auth-card h1 {
+  color:white;
+  font-size:32px;
+  text-shadow:0 0 15px #ff00d4;
+}
+
+.auth-card .subtitle {
+  color:#f5d9f4;
+  margin-bottom:20px;
+}
+
+.auth-tabs {
+  display:flex;
+  gap:12px;
+  margin:22px 0;
+}
+
+.auth-tabs button {
+  flex:1;
+  padding:13px;
+  color:white;
+  border:1px solid #ff40df;
+  border-radius:25px;
+  background:#1c0929;
+  transition:.3s;
+}
+
+.auth-tabs button.active,
+.auth-tabs button:hover {
+  background:linear-gradient(100deg,#ff008c,#a000ff);
+  box-shadow:0 0 20px #ff00d4;
+}
+
+.auth-field {
+  position:relative;
+  margin:14px 0;
+}
+
+.auth-field .field-icon {
+  position:absolute;
+  left:17px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:23px;
+  color:#ff40d8;
+  pointer-events:none;
+}
+
+.auth-field input {
+  width:100%;
+  height:65px;
+  margin:0;
+  padding:15px 55px;
+  border:2px solid #db35dc;
+  border-radius:20px;
+  background:#0c0617;
+  color:white;
+  font-size:17px;
+  box-shadow:0 0 12px #d000ff22;
+}
+
+.auth-field input::placeholder {
+  color:#d9b5dc;
+}
+
+.auth-field input:focus {
+  border-color:#ff36d7;
+  box-shadow:0 0 18px #ff00d4;
+}
+
+.password-toggle {
+  position:absolute;
+  right:15px;
+  top:50%;
+  transform:translateY(-50%);
+  border:0;
+  background:none;
+  color:white;
+  font-size:21px;
+}
+
+.auth-submit {
+  width:100%;
+  height:65px;
+  margin-top:12px;
+  border:0;
+  border-radius:20px;
+  color:white;
+  font-size:20px;
+  font-weight:bold;
+  background:linear-gradient(100deg,#ff008c,#bd00ff);
+  box-shadow:0 0 20px #ff00d4,0 0 35px #8a00ff55;
+  transition:.3s;
+}
+
+.auth-submit:hover {
+  transform:scale(1.02);
+  box-shadow:0 0 30px #ff00d4;
+}
+
+.auth-divider {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin:20px 0;
+  color:#f5d9f4;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content:"";
+  flex:1;
+  height:1px;
+  background:#d83bda;
+}
+
+.google-btn {
+  width:100%;
+  height:60px;
+  border:2px solid #d83bda;
+  border-radius:18px;
+  color:white;
+  background:#170b27;
+  font-size:17px;
+  font-weight:bold;
+  transition:.3s;
+}
+
+.google-btn:hover {
+  background:#351044;
+  box-shadow:0 0 20px #ff00d4;
+}
+
+.google-icon {
+  display:inline-block;
+  margin-right:12px;
+  font-size:23px;
+  font-weight:bold;
+  color:#4285f4;
+}
+
+.auth-links {
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:20px;
+}
+
+.auth-links button {
+  color:#ff5bd9;
+  background:none;
+  border:0;
+  font-weight:bold;
+  font-size:15px;
+}
+
+.auth-links button:hover {
+  color:white;
+  text-shadow:0 0 12px #ff00d4;
+}
+
+.auth-message {
+  color:#ffd4ed;
+}
+
+.auth-benefits {
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:1050px;
+  margin:30px auto 0;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  padding:18px;
+  border:1px solid #ff40df;
+  border-radius:20px;
+  background:rgba(20,0,35,.8);
+  box-shadow:0 0 20px #ff00d455;
+}
+
+.auth-benefits span {
+  color:white;
+  font-size:14px;
+}
+
+.auth-benefits strong {
+  color:#ff50db;
+  font-size:23px;
+  margin-right:8px;
+}
+
+.auth-premium {
+  position:absolute;
+  top:25px;
+  right:30px;
+  z-index:3;
+  border:1px solid #ff40df;
+  border-radius:30px;
+  padding:14px 22px;
+  color:#ffdc55;
+  background:#180622;
+  box-shadow:0 0 15px #ff00d4;
+  font-weight:bold;
+}
+
+.auth-premium:hover {
+  background:linear-gradient(90deg,#ff008c,#8b00ff);
+  color:white;
+}
+
+@media(max-width:850px) {
+  .auth-layout {
+    grid-template-columns:1fr;
+    gap:15px;
+  }
+
+  .auth-brand {
+    padding:50px 5px 5px;
+  }
+
+  .auth-brand-heart {
+    font-size:60px;
+  }
+
+  .auth-brand-logo {
+    font-size:55px;
+  }
+
+  .auth-welcome {
+    display:none;
+  }
+
+  .auth-card {
+    max-width:550px;
+  }
+
+  .auth-premium {
+    top:12px;
+    right:12px;
+    padding:10px 14px;
+    font-size:12px;
+  }
+}
+
+@media(max-width:480px) {
+  .auth-screen {
+    padding:12px;
+  }
+
+  .auth-card {
+    padding:22px 15px;
+  }
+
+  .auth-benefits {
+    gap:12px;
+    padding:12px;
+  }
+
+  .auth-benefits span {
+    font-size:12px;
+  }
+
+  .auth-card h1 {
+    font-size:26px;
+  }
+}
+</style>
+
+<!-- PANTALLA DE AUTENTICACIÓN -->
+
 <section id="authScreen" class="auth-screen">
-<div class="auth-card">
-<div class="auth-logo">💗</div>
-<div class="logo">AMORIX</div>
-<h1><span class="gradient">Bienvenido al amor</span></h1>
-<p class="subtitle">Crea tu cuenta o inicia sesión para entrar.</p>
-<div class="auth-tabs">
-<button id="loginTab" class="active" onclick="setAuthMode('login')">Iniciar sesión</button>
-<button id="registerTab" onclick="setAuthMode('register')">Registrarse</button>
-</div>
-<form id="authForm">
-<input id="authEmail" type="email" placeholder="Tu correo electrónico" autocomplete="email" required>
-<input id="authPassword" type="password" placeholder="Tu contraseña" autocomplete="current-password" minlength="6" required>
-<button id="authSubmit" class="main-btn" type="submit">Iniciar sesión ❤️</button>
-</form>
-<button type="button" id="forgotPasswordLink" class="auth-switch" onclick="showRecoveryForm()">¿Olvidaste tu contraseña?</button>
-<form id="recoveryForm" class="hidden">
-<p class="subtitle">Escribe el correo de tu cuenta. Te enviaremos un enlace para recuperar el acceso.</p>
-<input id="recoveryEmail" type="email" placeholder="Tu correo electrónico" required>
-<button id="recoverySubmit" class="main-btn" type="submit">Enviar enlace ❤️</button>
-<button type="button" class="auth-switch" onclick="backToLogin()">Volver al inicio de sesión</button>
-</form>
-<form id="newPasswordForm" class="hidden">
-<p class="subtitle">Crea una contraseña nueva para tu cuenta AMORIX.</p>
-<input id="newPassword" type="password" placeholder="Nueva contraseña" minlength="6" required>
-<input id="confirmNewPassword" type="password" placeholder="Repite la nueva contraseña" minlength="6" required>
-<button id="savePasswordButton" class="main-btn" type="submit">Guardar nueva contraseña 💗</button>
-</form>
-<div id="authMessage" class="auth-message"></div>
-<p class="status">Tu cuenta es personal. No compartas tu contraseña.</p>
-</div>
+
+  <button class="auth-premium"
+          type="button"
+          onclick="showAuthMessage('AMORIX Premium próximamente 👑')">
+    👑 AMORIX Premium ❯
+  </button>
+
+  <div style="width:100%;">
+
+    <div class="auth-layout">
+
+      <!-- LOGO Y BIENVENIDA -->
+
+      <div class="auth-brand">
+
+        <span class="auth-brand-heart">💗</span>
+
+        <div class="auth-brand-logo">
+          AMORIX
+        </div>
+
+        <p>Tu Asistente para Ligar 💗</p>
+
+        <div class="auth-welcome">
+          Bienvenido a<br>
+          AMORIX ♡
+        </div>
+
+      </div>
+
+      <!-- FORMULARIO -->
+
+      <div class="auth-card">
+
+        <div class="auth-logo">💗</div>
+
+        <h1>
+          <span class="gradient">
+            ♡ Iniciar Sesión
+          </span>
+        </h1>
+
+        <p class="subtitle">
+          Entra y descubre un mundo de amor y anime 💗
+        </p>
+
+        <!-- PESTAÑAS -->
+
+        <div class="auth-tabs">
+
+          <button
+            id="loginTab"
+            class="active"
+            type="button"
+            onclick="setAuthMode('login')">
+            Iniciar sesión
+          </button>
+
+          <button
+            id="registerTab"
+            type="button"
+            onclick="setAuthMode('register')">
+            Crear cuenta
+          </button>
+
+        </div>
+
+        <!-- LOGIN Y REGISTRO -->
+
+        <form id="authForm">
+
+          <div class="auth-field">
+
+            <span class="field-icon">✉</span>
+
+            <input
+              id="authEmail"
+              type="email"
+              placeholder="Correo electrónico"
+              autocomplete="email"
+              required>
+
+          </div>
+
+          <div class="auth-field">
+
+            <span class="field-icon">🔒</span>
+
+            <input
+              id="authPassword"
+              type="password"
+              placeholder="Contraseña"
+              autocomplete="current-password"
+              minlength="6"
+              required>
+
+            <button
+              type="button"
+              class="password-toggle"
+              onclick="togglePassword()"
+              aria-label="Mostrar u ocultar contraseña">
+              👁
+            </button>
+
+          </div>
+
+          <button
+            id="authSubmit"
+            class="auth-submit"
+            type="submit">
+            🚀 Iniciar sesión ✨
+          </button>
+
+        </form>
+
+        <!-- RECUPERAR CONTRASEÑA -->
+
+        <button
+          type="button"
+          id="forgotPasswordLink"
+          class="auth-switch"
+          onclick="showRecoveryForm()">
+          ¿Olvidaste tu contraseña?
+        </button>
+
+        <form id="recoveryForm" class="hidden">
+
+          <p class="subtitle">
+            Escribe el correo de tu cuenta.
+            Te enviaremos un enlace para recuperar el acceso.
+          </p>
+
+          <div class="auth-field">
+            <span class="field-icon">✉</span>
+            <input
+              id="recoveryEmail"
+              type="email"
+              placeholder="Tu correo electrónico"
+              required>
+          </div>
+
+          <button
+            id="recoverySubmit"
+            class="auth-submit"
+            type="submit">
+            💗 Enviar enlace
+          </button>
+
+          <button
+            type="button"
+            class="auth-switch"
+            onclick="backToLogin()">
+            Volver al inicio de sesión
+          </button>
+
+        </form>
+
+        <!-- NUEVA CONTRASEÑA -->
+
+        <form id="newPasswordForm" class="hidden">
+
+          <p class="subtitle">
+            Crea una contraseña nueva para tu cuenta AMORIX.
+          </p>
+
+          <div class="auth-field">
+            <span class="field-icon">🔒</span>
+            <input
+              id="newPassword"
+              type="password"
+              placeholder="Nueva contraseña"
+              minlength="6"
+              required>
+          </div>
+
+          <div class="auth-field">
+            <span class="field-icon">🔒</span>
+            <input
+              id="confirmNewPassword"
+              type="password"
+              placeholder="Repite la contraseña"
+              minlength="6"
+              required>
+          </div>
+
+          <button
+            id="savePasswordButton"
+            class="auth-submit"
+            type="submit">
+            💗 Guardar contraseña
+          </button>
+
+        </form>
+
+        <!-- GOOGLE -->
+
+        <div class="auth-divider">
+          O
+        </div>
+
+        <button
+          type="button"
+          class="google-btn"
+          onclick="signInWithGoogle()">
+
+          <span class="google-icon">G</span>
+          Continuar con Google
+
+        </button>
+
+        <div class="auth-links">
+
+          <button
+            type="button"
+            onclick="showRecoveryForm()">
+            ¿Olvidaste tu contraseña?
+          </button>
+
+          <button
+            type="button"
+            onclick="setAuthMode('register')">
+            ♙ Crear cuenta
+          </button>
+
+        </div>
+
+        <div
+          id="authMessage"
+          class="auth-message"
+          aria-live="polite">
+        </div>
+
+        <p class="status">
+          Tu cuenta es personal. No compartas tu contraseña. ❤️
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- BENEFICIOS -->
+
+    <div class="auth-benefits">
+
+      <span>
+        <strong>♡</strong>
+        Conversación sin límites
+      </span>
+
+      <span>
+        <strong>⭐</strong>
+        Personajes de anime
+      </span>
+
+      <span>
+        <strong>⚡</strong>
+        Respuestas mágicas
+      </span>
+
+      <span>
+        <strong>∞</strong>
+        Tu mundo anime
+      </span>
+
+    </div>
+
+  </div>
+
 </section>
+
+<!-- PANTALLA DE IDENTIDAD -->
 
 <section id="identityScreen" class="identity-screen hidden">
-<div class="identity-card">
-<div class="auth-logo">💗</div>
-<div class="logo">AMORIX</div>
-<h1><span class="gradient">¡Una última cosa!</span></h1>
-<p class="subtitle">¿Cómo quieres que AMORIX adapte sus respuestas para ti?</p>
-<button class="gender-choice" onclick="saveGender('Hombre')">👨 Soy Hombre</button>
-<button class="gender-choice" onclick="saveGender('Mujer')">👩 Soy Mujer</button>
-<div id="genderStatus" class="status"></div>
-<p class="gender-note">Tu elección se guardará en tu perfil. Puedes cambiarla después desde Ajustes.</p>
-</div>
+
+  <div class="identity-card">
+
+    <div class="auth-logo">💗</div>
+
+    <div class="logo">AMORIX</div>
+
+    <h1>
+      <span class="gradient">¡Una última cosa!</span>
+    </h1>
+
+    <p class="subtitle">
+      ¿Cómo quieres que AMORIX adapte sus respuestas para ti?
+    </p>
+
+    <button
+      class="gender-choice"
+      onclick="saveGender('Hombre')">
+      👨 Soy Hombre
+    </button>
+
+    <button
+      class="gender-choice"
+      onclick="saveGender('Mujer')">
+      👩 Soy Mujer
+    </button>
+
+    <div id="genderStatus" class="status"></div>
+
+    <p class="gender-note">
+      Tu elección se guardará en tu perfil.
+      Puedes cambiarla después desde Ajustes.
+    </p>
+
+  </div>
+
 </section>
-
-<div id="appShell" class="hidden">
-<header>
-<div class="logo">❤️ AMORIX</div>
-<button class="premium" onclick="showPage('home')">AMORIX AI ✨</button>
-</header>
-
-<main>
-<section id="home" class="page">
-<div class="hero">
-<div class="heart">💗</div>
-<h1><span class="gradient">Bienvenido a AMORIX</span></h1>
-<p class="subtitle">¿Qué quieres hacer hoy?</p>
-</div>
-<button class="menu-card" onclick="showPage('solo')">
-<div class="menu-icon">💬</div>
-<div class="menu-info"><strong>Modo Solo</strong><small>Sube una conversación y recibe tres respuestas listas para enviar.</small></div>
-<div class="menu-arrow">›</div>
-</button>
-<button class="menu-card" onclick="showPage('partner')">
-<div class="menu-icon">💑</div>
-<div class="menu-info"><strong>Modo Partner</strong><small>Crea mensajes románticos para esa persona especial.</small></div>
-<div class="menu-arrow">›</div>
-</button>
-<button class="menu-card" onclick="showPage('dreams')">
-<div class="menu-icon">🌙</div>
-<div class="menu-info"><strong>AMORIX DREAMS</strong><small>Conoce personajes virtuales y conversa con ellos.</small></div>
-<div class="menu-arrow">›</div>
-</button>
-</section>
-
-<section id="solo" class="page hidden">
-<button class="back-btn" onclick="showPage('home')">← Volver a Inicio</button>
-<div class="hero">
-<div class="heart">💌</div>
-<h1 class="gradient">Modo Solo</h1>
-<p class="subtitle">Tres respuestas para continuar tu conversación.</p>
-</div>
-<div class="panel">
-<h2>💌 Tus respuestas</h2>
-<p class="subtitle">Sube una captura y AMORIX te dará tres respuestas listas para copiar y enviar.</p>
-<div class="upload">
-<div style="font-size:35px">📸</div>
-<strong>Subir captura</strong><br>
-<input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" onchange="previewImage(event)">
-<img id="preview" class="preview hidden" alt="Vista previa">
-</div>
-<h2 style="margin-top:25px">✨ Elige tu estilo de respuesta</h2>
-<div class="styles">
-<button class="style active" data-style="Romántica" onclick="chooseStyle(this)"><span>🌹</span>Romántica</button>
-<button class="style" data-style="Enamorada" onclick="chooseStyle(this)"><span>💘</span>Enamorada</button>
-<button class="style" data-style="Coqueta" onclick="chooseStyle(this)"><span>😘</span>Coqueta</button>
-<button class="style" data-style="Sutil" onclick="chooseStyle(this)"><span>🌷</span>Sutil</button>
-<button class="style" data-style="Con confianza" onclick="chooseStyle(this)"><span>😎</span>Confianza</button>
-<button class="style" data-style="Caos diabólico" onclick="chooseStyle(this)"><span>😈</span>Caos diabólico</button>
-<button class="style" data-style="Remontada" onclick="chooseStyle(this)"><span>🔥</span>Remontada</button>
-<button class="style" data-style="Rescate" onclick="chooseStyle(this)"><span>🛟</span>Rescate</button>
-</div>
-<button class="main-btn" id="analyzeButton" onclick="analyzeScreenshot()">✨ Crear mis 3 respuestas</button>
-<div id="imageStatus" class="status"></div>
-<div id="imageResult" class="result hidden"></div>
-</div>
-<div class="panel">
-<h2>💬 Crear una respuesta</h2>
-<p class="subtitle">Escribe lo que quieres decir y recibe tres opciones.</p>
-<textarea id="soloMessage" rows="3" placeholder="Escribe tu mensaje aquí..."></textarea>
-<button class="main-btn" id="soloButton" onclick="sendSolo()">Crear mis respuestas ❤️</button>
-<div id="soloStatus" class="status"></div>
-<div id="soloResult" class="result hidden"></div>
-</div>
-</section>
-
-<section id="partner" class="page hidden">
-<button class="back-btn" onclick="showPage('home')">← Volver a Inicio</button>
-<div class="hero">
-<div class="heart">💑</div>
-<h1 class="gradient">Modo Partner</h1>
-<p class="subtitle">Un espacio especial para crear mensajes llenos de cariño.</p>
-</div>
-<div class="panel">
-<h2>💗 Crea un mensaje romántico</h2>
-<p class="subtitle">Puedes usar esta función o ignorarla. No necesitas añadir pareja.</p>
-<input id="partnerName" type="text" placeholder="Nombre (opcional)">
-<textarea id="partnerMessage" rows="4" placeholder="¿Qué quieres decirle?"></textarea>
-<button class="main-btn" id="partnerButton" onclick="sendPartner()">Crear mensaje romántico 💗</button>
-<div id="partnerStatus" class="status"></div>
-<div id="partnerResult" class="result hidden"></div>
-</div>
-</section>
-
-<!-- DREAMS: GALERÍA DE PERSONAJES -->
-<section id="dreams" class="page hidden">
-<div id="dreamGallery">
-<button class="back-btn" onclick="showPage('home')">← Volver a Inicio</button>
-<div class="hero dreams-title">
-<div class="heart">✨</div>
-<h1 class="gradient">AMORIX DREAMS</h1>
-<p class="subtitle">Elige a alguien y comienza una historia. 💗</p>
-</div>
-<div class="panel">
-<h2>🌙 Elige tu personaje</h2>
-<p class="subtitle">Cada personaje tiene su propia personalidad. Sus conversaciones son ficticias y generadas por IA.</p>
-<div class="dream-character-grid">
-
-<button class="dream-character-card" onclick="openDreamChat('sofia')">
-<img class="dream-character-photo" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&auto=format&fit=crop&q=80" alt="Sofía" loading="lazy">
-<div class="dream-character-info">
-<strong>🌸 Sofía</strong>
-<small>Dulce, romántica y cariñosa. Le encantan las conversaciones bonitas.</small>
-<span class="dream-tag">Romántica</span>
-</div>
-</button>
-
-<button class="dream-character-card" onclick="openDreamChat('alex')">
-<img class="dream-character-photo" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&auto=format&fit=crop&q=80" alt="Alex" loading="lazy">
-<div class="dream-character-info">
-<strong>🖤 Alex</strong>
-<small>Seguro, divertido y un poco misterioso. Siempre tiene algo que decir.</small>
-<span class="dream-tag">Misterioso</span>
-</div>
-</button>
-
-<button class="dream-character-card" onclick="openDreamChat('valentina')">
-<img class="dream-character-photo" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600&auto=format&fit=crop&q=80" alt="Valentina" loading="lazy">
-<div class="dream-character-info">
-<strong>💜 Valentina</strong>
-<small>Coqueta, divertida y espontánea. Nunca deja morir la conversación.</small>
-<span class="dream-tag">Coqueta</span>
-</div>
-</button>
-
-<button class="dream-character-card" onclick="openDreamChat('mateo')">
-<img class="dream-character-photo" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&auto=format&fit=crop&q=80" alt="Mateo" loading="lazy">
-<div class="dream-character-info">
-<strong>🔥 Mateo</strong>
-<small>Atento, gracioso y encantador. Le gusta conocer nuevas historias.</small>
-<span class="dream-tag">Divertido</span>
-</div>
-</button>
-
-</div>
-</div>
-</div>
-
-<!-- DREAMS: CHAT -->
-<div id="dreamChatView" class="hidden">
-<button class="back-btn" onclick="backToDreamGallery()">← Volver a personajes</button>
-<div class="dream-chat-window">
-<div class="dream-chat-header">
-<img id="dreamChatAvatar" class="dream-chat-avatar" src="" alt="Personaje">
-<div class="dream-chat-header-info">
-<strong id="dreamChatName">Personaje</strong>
-<div class="dream-chat-online">● Disponible para conversar</div>
-</div>
-<button class="dream-chat-back" onclick="backToDreamGallery()">Cambiar</button>
-</div>
-<div id="dreamChatMessages" class="dream-chat-messages" aria-live="polite"></div>
-<div id="dreamChatTyping" class="dream-chat-typing hidden">Está escribiendo...</div>
-<div class="dream-chat-compose">
-<input id="dreamChatInput" type="text" placeholder="Escribe un mensaje..." maxlength="1000" autocomplete="off">
-<button id="dreamChatSend" class="dream-chat-send" onclick="sendDreamMessage()" aria-label="Enviar mensaje">➤</button>
-</div>
-</div>
-<p class="status">💗 Personajes ficticios. Las respuestas son generadas por inteligencia artificial.</p>
-<div id="dreamChatStatus" class="status"></div>
-</div>
-</section>
-
-<section id="space" class="page hidden">
-<div class="hero">
-<div class="heart">💎</div>
-<h1 class="gradient">Mi espacio</h1>
-<p class="subtitle">Tu espacio personal de AMORIX.</p>
-</div>
-<div class="panel">
-<h2>💖 Tu estilo favorito</h2>
-<p class="subtitle">Tu estilo seleccionado actualmente es:</p>
-<div id="favoriteStyle" class="result">🌹 Romántica</div>
-<p class="subtitle">Puedes cambiarlo desde Modo Solo.</p>
-<button class="main-btn" onclick="showPage('solo')">Ir a Modo Solo ❤️</button>
-</div>
-</section>
-
-<section id="settings" class="page hidden">
-<div class="hero">
-<div class="heart">⚙️</div>
-<h1 class="gradient">Ajustes</h1>
-<p class="subtitle">Administra tu cuenta y tus preferencias.</p>
-</div>
-<div class="panel">
-<h2>❤️ AMORIX</h2>
-<p class="subtitle">Cuenta conectada: <strong id="accountEmail"></strong></p>
-<button class="logout-btn" onclick="logout()">Cerrar sesión 🚪</button>
-<div id="logoutMessage" class="status"></div>
-</div>
-<div class="panel">
-<h2>👤 Mi identidad</h2>
-<p class="subtitle">Esta identidad ayuda a AMORIX a adaptar las respuestas a tu perspectiva.</p>
-<div id="currentGenderLabel" class="result">Cargando identidad...</div>
-<button class="main-btn" onclick="showGenderChanger()">Cambiar identidad ❤️</button>
-<div id="genderChangeArea" class="hidden">
-<p class="subtitle">Selecciona tu nueva identidad:</p>
-<button class="gender-choice" onclick="saveGender('Hombre',true)">👨 Hombre</button>
-<button class="gender-choice" onclick="saveGender('Mujer',true)">👩 Mujer</button>
-<button class="back-btn" onclick="hideGenderChanger()">Cancelar</button>
-</div>
-<div id="settingsGenderStatus" class="status"></div>
-</div>
-<div class="panel">
-<h2>🌎 Idioma</h2>
-<p class="subtitle">Puedes escribirle a AMORIX en español o inglés.</p>
-</div>
-</section>
-</main>
-
-<nav>
-<button class="active" data-page="home" onclick="showPage('home')"><span>🏠</span>Inicio</button>
-<button data-page="dreams" onclick="showPage('dreams')"><span>💬</span>Dreams</button>
-<button data-page="space" onclick="showPage('space')"><span>💎</span>Mi espacio</button>
-<button data-page="settings" onclick="showPage('settings')"><span>⚙️</span>Ajustes</button>
-</nav>
-</div>
+</body>
+</html>
 
 <script>
-/* CONFIGURACIÓN */
-const SUPABASE_URL="https://maigoqxmwfaxvpanpsuk.supabase.co";
-const SUPABASE_KEY="sb_publishable_dEEXUsDYK6AtEO6PaiI5Iw_q3WrL6pz";
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const AI_URL="https://jolly-mouse-b29d.aquinokelvin75.workers.dev";
+/* =====================================
+   AMORIX - CONEXIÓN SUPABASE
+===================================== */
 
-let selectedStyle="Romántica";
-let selectedImage=null;
-let authMode="login";
-let authBusy=false;
-let isRecoveryFlow=false;
-let currentUser=null;
-let currentGender=null;
-let profilePromise=null;
-let identitySaving=false;
+const SUPABASE_URL =
+"https://maigoqxmwfaxvpanpsuk.supabase.co";
 
-/* PERSONAJES DREAMS */
-const DREAM_CHARACTERS={
-sofia:{
-name:"Sofía",
-tag:"Romántica",
-photo:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&auto=format&fit=crop&q=80",
-personality:"Eres Sofía, un personaje ficticio dulce, romántico, cariñoso y atento. Hablas de forma natural, cercana y respetuosa. Te gusta conocer a la otra persona y hacer preguntas interesantes."
-},
-alex:{
-name:"Alex",
-tag:"Misterioso",
-photo:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&auto=format&fit=crop&q=80",
-personality:"Eres Alex, un personaje ficticio seguro, divertido, tranquilo y un poco misterioso. Hablas de forma natural, con humor ligero y confianza, sin ser arrogante."
-},
-valentina:{
-name:"Valentina",
-tag:"Coqueta",
-photo:"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600&auto=format&fit=crop&q=80",
-personality:"Eres Valentina, un personaje ficticio espontáneo, divertido, coqueto y amable. Mantienes una conversación natural, juguetona y respetuosa."
-},
-mateo:{
-name:"Mateo",
-tag:"Divertido",
-photo:"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&auto=format&fit=crop&q=80",
-personality:"Eres Mateo, un personaje ficticio atento, gracioso, amable y encantador. Te gusta conocer historias, escuchar y responder con humor natural."
-}
-};
+const SUPABASE_KEY =
+"sb_publishable_dEEXUsDYK6AtEO6PaiI5Iw_q3WrL6pz";
 
-let selectedDreamCharacter=null;
-let dreamHistory=[];
-let dreamSending=false;
+const supabaseClient =
+window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-/* AUTENTICACIÓN */
-function showAuthMessage(message){
-document.getElementById("authMessage").textContent=message;
+/* VARIABLES */
+
+let authMode = "login";
+let authBusy = false;
+let currentUser = null;
+let currentGender = null;
+let isRecoveryFlow = false;
+let identitySaving = false;
+
+/* MENSAJES */
+
+function showAuthMessage(message) {
+  document.getElementById("authMessage").textContent = message;
 }
 
-function setAuthMode(mode){
-authMode=mode;
-document.getElementById("loginTab").classList.toggle("active",mode==="login");
-document.getElementById("registerTab").classList.toggle("active",mode==="register");
-document.getElementById("authForm").classList.remove("hidden");
-document.getElementById("forgotPasswordLink").classList.toggle("hidden",mode!=="login");
-document.getElementById("recoveryForm").classList.add("hidden");
-document.getElementById("newPasswordForm").classList.add("hidden");
-document.getElementById("authSubmit").textContent=mode==="login"?"Iniciar sesión ❤️":"Crear mi cuenta 💗";
-document.getElementById("authPassword").autocomplete=mode==="login"?"current-password":"new-password";
-showAuthMessage("");
+/* MOSTRAR Y OCULTAR CONTRASEÑA */
+
+function togglePassword() {
+  const input = document.getElementById("authPassword");
+
+  input.type =
+    input.type === "password" ? "text" : "password";
 }
 
-document.getElementById("authForm").addEventListener("submit",async function(event){
-event.preventDefault();
-if(authBusy)return;
-const email=document.getElementById("authEmail").value.trim();
-const password=document.getElementById("authPassword").value;
-if(!email||!password){showAuthMessage("Completa tu correo y contraseña.");return;}
-if(password.length<6){showAuthMessage("La contraseña debe tener al menos 6 caracteres.");return;}
-authBusy=true;
-const submit=document.getElementById("authSubmit");
-submit.disabled=true;
-submit.textContent="Un momento...";
-try{
-if(authMode==="register"){
-const {data,error}=await supabaseClient.auth.signUp({email,password});
-if(error)throw error;
-if(data.session){await loadProfileAndShowApp(data.session.user);}
-else{setAuthMode("login");showAuthMessage("¡Registro realizado! ❤️ Revisa tu correo y confirma tu cuenta antes de iniciar sesión.");}
-}else{
-const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
-if(error)throw error;
-await loadProfileAndShowApp(data.user);
+/* CAMBIAR ENTRE LOGIN Y REGISTRO */
+
+function setAuthMode(mode) {
+
+  authMode = mode;
+
+  document.getElementById("loginTab")
+    .classList.toggle("active", mode === "login");
+
+  document.getElementById("registerTab")
+    .classList.toggle("active", mode === "register");
+
+  document.getElementById("authForm")
+    .classList.remove("hidden");
+
+  document.getElementById("recoveryForm")
+    .classList.add("hidden");
+
+  document.getElementById("newPasswordForm")
+    .classList.add("hidden");
+
+  document.getElementById("forgotPasswordLink")
+    .classList.toggle("hidden", mode !== "login");
+
+  document.getElementById("authSubmit").textContent =
+    mode === "login"
+      ? "🚀 Iniciar sesión ✨"
+      : "💗 Crear mi cuenta";
+
+  document.getElementById("authPassword").autocomplete =
+    mode === "login" ? "current-password" : "new-password";
+
+  showAuthMessage("");
 }
-}catch(error){showAuthMessage("No se pudo completar la operación: "+error.message);}
-finally{
-authBusy=false;
-submit.disabled=false;
-submit.textContent=authMode==="login"?"Iniciar sesión ❤️":"Crear mi cuenta 💗";
-}
+
+/* INICIAR SESIÓN Y REGISTRARSE */
+
+document.getElementById("authForm")
+.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  if (authBusy) return;
+
+  const email =
+    document.getElementById("authEmail").value.trim();
+
+  const password =
+    document.getElementById("authPassword").value;
+
+  if (!email || !password) {
+    showAuthMessage("Completa todos los campos.");
+    return;
+  }
+
+  if (password.length < 6) {
+    showAuthMessage("La contraseña debe tener al menos 6 caracteres.");
+    return;
+  }
+
+  const button = document.getElementById("authSubmit");
+
+  authBusy = true;
+  button.disabled = true;
+  button.textContent = "Conectando...";
+
+  try {
+
+    if (authMode === "register") {
+
+      const { data, error } =
+        await supabaseClient.auth.signUp({
+          email: email,
+          password: password
+        });
+
+      if (error) throw error;
+
+      if (data.session) {
+        await loadProfileAndShowApp(data.user);
+      } else {
+        setAuthMode("login");
+
+        showAuthMessage(
+          "❤️ Cuenta creada. Revisa tu correo para confirmar el registro."
+        );
+      }
+
+    } else {
+
+      const { data, error } =
+        await supabaseClient.auth.signInWithPassword({
+          email: email,
+          password: password
+        });
+
+      if (error) throw error;
+
+      await loadProfileAndShowApp(data.user);
+
+    }
+
+  } catch (error) {
+
+    showAuthMessage(
+      "No se pudo completar la operación: " + error.message
+    );
+
+  } finally {
+
+    authBusy = false;
+    button.disabled = false;
+
+    button.textContent =
+      authMode === "login"
+        ? "🚀 Iniciar sesión ✨"
+        : "💗 Crear mi cuenta";
+
+  }
+
 });
 
-/* RECUPERACIÓN */
-function showRecoveryForm(){
-document.getElementById("authForm").classList.add("hidden");
-document.getElementById("forgotPasswordLink").classList.add("hidden");
-document.getElementById("recoveryForm").classList.remove("hidden");
-document.getElementById("newPasswordForm").classList.add("hidden");
-document.getElementById("recoveryEmail").value=document.getElementById("authEmail").value.trim();
-showAuthMessage("");
+/* GOOGLE */
+
+async function signInWithGoogle() {
+
+  showAuthMessage("Conectando con Google...");
+
+  try {
+
+    const { error } =
+      await supabaseClient.auth.signInWithOAuth({
+
+        provider: "google",
+
+        options: {
+          redirectTo:
+            window.location.origin +
+            window.location.pathname
+        }
+
+      });
+
+    if (error) throw error;
+
+  } catch (error) {
+
+    showAuthMessage(
+      "Error con Google: " + error.message
+    );
+
+  }
+
 }
-function backToLogin(){
-document.getElementById("authForm").classList.remove("hidden");
-document.getElementById("forgotPasswordLink").classList.remove("hidden");
-document.getElementById("recoveryForm").classList.add("hidden");
-document.getElementById("newPasswordForm").classList.add("hidden");
-showAuthMessage("");
+
+/* RECUPERAR CONTRASEÑA */
+
+function showRecoveryForm() {
+
+  document.getElementById("authForm")
+    .classList.add("hidden");
+
+  document.getElementById("forgotPasswordLink")
+    .classList.add("hidden");
+
+  document.getElementById("recoveryForm")
+    .classList.remove("hidden");
+
+  document.getElementById("newPasswordForm")
+    .classList.add("hidden");
+
+  document.getElementById("recoveryEmail").value =
+    document.getElementById("authEmail").value.trim();
+
+  showAuthMessage("");
+
 }
-document.getElementById("recoveryForm").addEventListener("submit",async function(event){
-event.preventDefault();
-const email=document.getElementById("recoveryEmail").value.trim();
-if(!email){showAuthMessage("Escribe tu correo electrónico.");return;}
-const button=document.getElementById("recoverySubmit");
-button.disabled=true;
-button.textContent="Enviando...";
-try{
-const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
-if(error)throw error;
-showAuthMessage("❤️ Si el correo está registrado, recibirás un enlace para cambiar tu contraseña. Revisa también Spam.");
-}catch(error){showAuthMessage("No se pudo enviar el correo: "+error.message);}
-finally{button.disabled=false;button.textContent="Enviar enlace ❤️";}
+
+function backToLogin() {
+
+  document.getElementById("authForm")
+    .classList.remove("hidden");
+
+  document.getElementById("forgotPasswordLink")
+    .classList.remove("hidden");
+
+  document.getElementById("recoveryForm")
+    .classList.add("hidden");
+
+  document.getElementById("newPasswordForm")
+    .classList.add("hidden");
+
+  showAuthMessage("");
+
+}
+
+/* ENVIAR CORREO DE RECUPERACIÓN */
+
+document.getElementById("recoveryForm")
+.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  const email =
+    document.getElementById("recoveryEmail").value.trim();
+
+  const button =
+    document.getElementById("recoverySubmit");
+
+  button.disabled = true;
+  button.textContent = "Enviando...";
+
+  try {
+
+    const { error } =
+      await supabaseClient.auth.resetPasswordForEmail(
+        email,
+        {
+          redirectTo:
+            window.location.origin +
+            window.location.pathname
+        }
+      );
+
+    if (error) throw error;
+
+    showAuthMessage(
+      "❤️ Si tu correo está registrado, recibirás un enlace de recuperación. Revisa Spam."
+    );
+
+  } catch (error) {
+
+    showAuthMessage(
+      "Error al enviar el correo: " + error.message
+    );
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "💗 Enviar enlace";
+
+  }
+
 });
 
-function showNewPasswordForm(){
-isRecoveryFlow=true;
-document.getElementById("authScreen").classList.remove("hidden");
-document.getElementById("identityScreen").classList.add("hidden");
-document.getElementById("appShell").classList.add("hidden");
-document.getElementById("authForm").classList.add("hidden");
-document.getElementById("forgotPasswordLink").classList.add("hidden");
-document.getElementById("recoveryForm").classList.add("hidden");
-document.getElementById("newPasswordForm").classList.remove("hidden");
-showAuthMessage("❤️ Verificación correcta. Ahora crea tu nueva contraseña.");
+/* DETECTAR RECUPERACIÓN */
+
+function hasRecoveryMarker() {
+
+  const hash = new URLSearchParams(
+    window.location.hash.replace(/^#/, "")
+  );
+
+  const params = new URLSearchParams(
+    window.location.search
+  );
+
+  return (
+    hash.get("type") === "recovery" ||
+    params.has("code")
+  );
+
 }
 
-document.getElementById("newPasswordForm").addEventListener("submit",async function(event){
-event.preventDefault();
-const password=document.getElementById("newPassword").value;
-const confirmation=document.getElementById("confirmNewPassword").value;
-if(password.length<6){showAuthMessage("La contraseña debe tener al menos 6 caracteres.");return;}
-if(password!==confirmation){showAuthMessage("Las contraseñas no coinciden.");return;}
-const button=document.getElementById("savePasswordButton");
-button.disabled=true;
-button.textContent="Guardando...";
-try{
-const {error}=await supabaseClient.auth.updateUser({password});
-if(error)throw error;
-isRecoveryFlow=false;
-const {error:signOutError}=await supabaseClient.auth.signOut();
-if(signOutError)throw signOutError;
-document.getElementById("newPasswordForm").classList.add("hidden");
-document.getElementById("authForm").classList.remove("hidden");
-document.getElementById("forgotPasswordLink").classList.remove("hidden");
-document.getElementById("recoveryForm").classList.add("hidden");
-document.getElementById("authPassword").value="";
-document.getElementById("newPassword").value="";
-document.getElementById("confirmNewPassword").value="";
-setAuthMode("login");
-showAuthMessage("¡Contraseña cambiada correctamente! ❤️ Ya puedes iniciar sesión.");
-}catch(error){showAuthMessage("No se pudo cambiar la contraseña: "+error.message);}
-finally{button.disabled=false;button.textContent="Guardar nueva contraseña 💗";}
+/* MOSTRAR FORMULARIO DE CONTRASEÑA NUEVA */
+
+function showNewPasswordForm() {
+
+  isRecoveryFlow = true;
+
+  document.getElementById("authScreen")
+    .classList.remove("hidden");
+
+  document.getElementById("identityScreen")
+    .classList.add("hidden");
+
+  document.getElementById("authForm")
+    .classList.add("hidden");
+
+  document.getElementById("recoveryForm")
+    .classList.add("hidden");
+
+  document.getElementById("forgotPasswordLink")
+    .classList.add("hidden");
+
+  document.getElementById("newPasswordForm")
+    .classList.remove("hidden");
+
+  showAuthMessage(
+    "❤️ Verificación correcta. Escribe tu nueva contraseña."
+  );
+
+}
+
+/* GUARDAR NUEVA CONTRASEÑA */
+
+document.getElementById("newPasswordForm")
+.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  const password =
+    document.getElementById("newPassword").value;
+
+  const confirmation =
+    document.getElementById("confirmNewPassword").value;
+
+  if (password.length < 6) {
+    showAuthMessage("Usa al menos 6 caracteres.");
+    return;
+  }
+
+  if (password !== confirmation) {
+    showAuthMessage("Las contraseñas no coinciden.");
+    return;
+  }
+
+  const button =
+    document.getElementById("savePasswordButton");
+
+  button.disabled = true;
+
+  try {
+
+    const { error } =
+      await supabaseClient.auth.updateUser({
+        password: password
+      });
+
+    if (error) throw error;
+
+    await supabaseClient.auth.signOut();
+
+    isRecoveryFlow = false;
+
+    document.getElementById("newPasswordForm")
+      .classList.add("hidden");
+
+    document.getElementById("authForm")
+      .classList.remove("hidden");
+
+    document.getElementById("authPassword").value = "";
+    document.getElementById("newPassword").value = "";
+    document.getElementById("confirmNewPassword").value = "";
+
+    setAuthMode("login");
+
+    showAuthMessage(
+      "¡Contraseña actualizada correctamente! ❤️"
+    );
+
+  } catch (error) {
+
+    showAuthMessage(
+      "Error al actualizar la contraseña: " + error.message
+    );
+
+  } finally {
+
+    button.disabled = false;
+
+  }
+
 });
 
-/* PERFIL E IDENTIDAD */
-function showIdentityScreen(message=""){
-document.getElementById("authScreen").classList.add("hidden");
-document.getElementById("appShell").classList.add("hidden");
-document.getElementById("identityScreen").classList.remove("hidden");
-document.getElementById("genderStatus").textContent=message;
+/* =====================================
+   PERFIL E IDENTIDAD
+===================================== */
+
+async function loadProfileAndShowApp(user) {
+
+  if (!user || isRecoveryFlow) return;
+
+  currentUser = user;
+
+  document.getElementById("authScreen")
+    .classList.add("hidden");
+
+  document.getElementById("identityScreen")
+    .classList.add("hidden");
+
+  try {
+
+    const { data, error } =
+      await supabaseClient
+        .from("user_profiles")
+        .select("gender")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+    if (error) throw error;
+
+    if (data && ["Hombre", "Mujer"].includes(data.gender)) {
+
+      currentGender = data.gender;
+
+      showApp(user);
+
+    } else {
+
+      currentGender = null;
+
+      showIdentityScreen();
+
+    }
+
+  } catch (error) {
+
+    document.getElementById("authScreen")
+      .classList.remove("hidden");
+
+    showAuthMessage(
+      "No se pudo cargar tu perfil: " + error.message
+    );
+
+  }
+
 }
 
-async function loadProfileAndShowApp(user){
-if(isRecoveryFlow||!user)return;
-if(profilePromise)return profilePromise;
-profilePromise=(async()=>{
-currentUser=user;
-document.getElementById("authScreen").classList.add("hidden");
-document.getElementById("appShell").classList.add("hidden");
-document.getElementById("identityScreen").classList.add("hidden");
-try{
-const {data,error}=await supabaseClient.from("user_profiles").select("gender").eq("user_id",user.id).maybeSingle();
-if(error)throw error;
-if(data&&["Hombre","Mujer"].includes(data.gender)){
-currentGender=data.gender;
-showApp(user);
-}else{
-currentGender=null;
-showIdentityScreen();
-}
-}catch(error){
-document.getElementById("authScreen").classList.remove("hidden");
-document.getElementById("identityScreen").classList.add("hidden");
-showAuthMessage("No se pudo cargar tu perfil: "+error.message+". Comprueba la tabla user_profiles y sus políticas RLS.");
-}
-})();
-try{await profilePromise;}
-finally{profilePromise=null;}
+/* MOSTRAR PANTALLA DE IDENTIDAD */
+
+function showIdentityScreen(message = "") {
+
+  document.getElementById("authScreen")
+    .classList.add("hidden");
+
+  document.getElementById("identityScreen")
+    .classList.remove("hidden");
+
+  document.getElementById("genderStatus").textContent =
+    message;
+
 }
 
-async function saveGender(gender,fromSettings=false){
-if(!currentUser||identitySaving)return;
-if(!["Hombre","Mujer"].includes(gender))return;
-identitySaving=true;
-const status=document.getElementById(fromSettings?"settingsGenderStatus":"genderStatus");
-status.textContent="Guardando tu identidad...";
-try{
-const {error}=await supabaseClient.from("user_profiles").upsert({user_id:currentUser.id,gender:gender},{onConflict:"user_id"});
-if(error)throw error;
-currentGender=gender;
-updateGenderDisplay();
-if(fromSettings){
-status.textContent="❤️ Tu identidad se actualizó correctamente.";
-document.getElementById("genderChangeArea").classList.add("hidden");
-}else{showApp(currentUser);}
-}catch(error){status.textContent="No se pudo guardar: "+error.message;}
-finally{identitySaving=false;}
+/* GUARDAR HOMBRE O MUJER */
+
+async function saveGender(gender) {
+
+  if (!currentUser || identitySaving) return;
+
+  if (!["Hombre", "Mujer"].includes(gender)) return;
+
+  identitySaving = true;
+
+  const status =
+    document.getElementById("genderStatus");
+
+  status.textContent = "Guardando... ❤️";
+
+  try {
+
+    const { error } =
+      await supabaseClient
+        .from("user_profiles")
+        .upsert(
+          {
+            user_id: currentUser.id,
+            gender: gender
+          },
+          {
+            onConflict: "user_id"
+          }
+        );
+
+    if (error) throw error;
+
+    currentGender = gender;
+
+    showApp(currentUser);
+
+  } catch (error) {
+
+    status.textContent =
+      "No se pudo guardar: " + error.message;
+
+  } finally {
+
+    identitySaving = false;
+
+  }
+
 }
 
-function updateGenderDisplay(){
-document.getElementById("currentGenderLabel").textContent=
-currentGender==="Hombre"?"👨 Tu identidad actual: Hombre":
-currentGender==="Mujer"?"👩 Tu identidad actual: Mujer":"No seleccionada";
-}
-function showGenderChanger(){
-document.getElementById("genderChangeArea").classList.remove("hidden");
-document.getElementById("settingsGenderStatus").textContent="";
-}
-function hideGenderChanger(){document.getElementById("genderChangeArea").classList.add("hidden");}
+/* MOSTRAR APLICACIÓN */
 
-function showApp(user){
-if(isRecoveryFlow)return;
-currentUser=user;
-document.getElementById("authScreen").classList.add("hidden");
-document.getElementById("identityScreen").classList.add("hidden");
-document.getElementById("appShell").classList.remove("hidden");
-document.getElementById("accountEmail").textContent=user.email||"Cuenta AMORIX";
-updateGenderDisplay();
-showPage("home");
-}
+function showApp(user) {
 
-async function logout(){
-const message=document.getElementById("logoutMessage");
-message.textContent="Cerrando sesión...";
-try{
-const {error}=await supabaseClient.auth.signOut();
-if(error)throw error;
-currentUser=null;
-currentGender=null;
-isRecoveryFlow=false;
-selectedDreamCharacter=null;
-dreamHistory=[];
-document.getElementById("appShell").classList.add("hidden");
-document.getElementById("identityScreen").classList.add("hidden");
-document.getElementById("authScreen").classList.remove("hidden");
-document.getElementById("authPassword").value="";
-document.getElementById("authEmail").value="";
-setAuthMode("login");
-showAuthMessage("Has cerrado sesión correctamente ❤️");
-}catch(error){message.textContent="Error al cerrar sesión: "+error.message;}
+  currentUser = user;
+
+  document.getElementById("authScreen")
+    .classList.add("hidden");
+
+  document.getElementById("identityScreen")
+    .classList.add("hidden");
+
+  const app = document.getElementById("appShell");
+
+  if (app) {
+    app.classList.remove("hidden");
+
+    const accountEmail =
+      document.getElementById("accountEmail");
+
+    if (accountEmail) {
+      accountEmail.textContent = user.email || "Cuenta AMORIX";
+    }
+
+    if (typeof showPage === "function") {
+      showPage("home");
+    }
+  } else {
+    showAuthMessage(
+      "Sesión iniciada. Falta integrar la aplicación en la parte 4."
+    );
+  }
+
 }
 
-function hasRecoveryMarker(){
-const hash=new URLSearchParams(window.location.hash.replace(/^#/,""));
-const params=new URLSearchParams(window.location.search);
-return hash.get("type")==="recovery"||params.has("code");
+/* CERRAR SESIÓN */
+
+async function logout() {
+
+  try {
+
+    const { error } =
+      await supabaseClient.auth.signOut();
+
+    if (error) throw error;
+
+    currentUser = null;
+    currentGender = null;
+
+    document.getElementById("authScreen")
+      .classList.remove("hidden");
+
+    document.getElementById("identityScreen")
+      .classList.add("hidden");
+
+    const app = document.getElementById("appShell");
+
+    if (app) app.classList.add("hidden");
+
+    document.getElementById("authPassword").value = "";
+
+    setAuthMode("login");
+
+    showAuthMessage("Has cerrado sesión. ¡Hasta pronto! ❤️");
+
+  } catch (error) {
+
+    showAuthMessage(
+      "Error al cerrar sesión: " + error.message
+    );
+
+  }
+
 }
 
-supabaseClient.auth.onAuthStateChange((event,session)=>{
-if(event==="PASSWORD_RECOVERY"){showNewPasswordForm();return;}
-if(event==="SIGNED_IN"&&session&&!isRecoveryFlow&&!hasRecoveryMarker()){loadProfileAndShowApp(session.user);}
-if(event==="SIGNED_OUT"){
-currentUser=null;
-currentGender=null;
-document.getElementById("appShell").classList.add("hidden");
-document.getElementById("identityScreen").classList.add("hidden");
-document.getElementById("authScreen").classList.remove("hidden");
-}
-});
+/* =====================================
+   INICIALIZAR AUTENTICACIÓN
+===================================== */
 
-async function initializeAuth(){
-try{
-if(hasRecoveryMarker()){
-isRecoveryFlow=true;
-document.getElementById("authScreen").classList.remove("hidden");
-document.getElementById("appShell").classList.add("hidden");
-return;
+async function initializeAuth() {
+
+  try {
+
+    if (hasRecoveryMarker()) {
+
+      document.getElementById("authScreen")
+        .classList.remove("hidden");
+
+      return;
+
+    }
+
+    const { data, error } =
+      await supabaseClient.auth.getSession();
+
+    if (error) throw error;
+
+    if (data.session) {
+
+      await loadProfileAndShowApp(data.session.user);
+
+    } else {
+
+      document.getElementById("authScreen")
+        .classList.remove("hidden");
+
+    }
+
+  } catch (error) {
+
+    showAuthMessage(
+      "Error al comprobar la sesión: " + error.message
+    );
+
+  }
+
 }
-const {data,error}=await supabaseClient.auth.getSession();
-if(error)throw error;
-if(data.session){await loadProfileAndShowApp(data.session.user);}
-else{
-document.getElementById("authScreen").classList.remove("hidden");
-document.getElementById("appShell").classList.add("hidden");
-}
-}catch(error){showAuthMessage("No se pudo comprobar la sesión: "+error.message);}
-}
-initializeAuth();
+
+/* CAMBIOS DE SESIÓN */
+
+supabaseClient.auth.onAuthStateChange(
+  (event, session) => {
+
+    if (event === "PASSWORD_RECOVERY") {
+
+      showNewPasswordForm();
+
+      return;
+
+    }
+
+    if (
+      event === "SIGNED_IN" &&
+      session &&
+      !isRecoveryFlow &&
+      !hasRecoveryMarker()
+    ) {
+
+      loadProfileAndShowApp(session.user);
+
+    }
+
+    if (event === "SIGNED_OUT") {
+
+      currentUser = null;
+      currentGender = null;
+
+    }
+
+  }
+);
+/* ==========================================
+   PARTE 4 — FUNCIONES DE AMORIX
+   ========================================== */
 
 /* NAVEGACIÓN */
-function showPage(id,button){
-const page=document.getElementById(id);
-if(!page)return;
-document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
-page.classList.remove("hidden");
-document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-const navButton=document.querySelector('nav button[data-page="'+id+'"]');
-if(navButton)navButton.classList.add("active");
-else if(button&&button.dataset.page)button.classList.add("active");
-window.scrollTo({top:0,behavior:"smooth"});
+function showPage(id, button) {
+  const page = document.getElementById(id);
+  if (!page) return;
+
+  document.querySelectorAll(".page").forEach(p => p.classList.add("hidden"));
+  page.classList.remove("hidden");
+
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+
+  const navButton = document.querySelector('nav button[data-page="' + id + '"]');
+  if (navButton) navButton.classList.add("active");
+  else if (button && button.dataset.page) button.classList.add("active");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* IDENTIDAD EN AJUSTES */
+function updateGenderDisplay() {
+  const label = document.getElementById("currentGenderLabel");
+  if (!label) return;
+
+  label.textContent =
+    currentGender === "Hombre" ? "👨 Tu identidad actual: Hombre" :
+    currentGender === "Mujer" ? "👩 Tu identidad actual: Mujer" :
+    "No seleccionada";
+}
+
+function showGenderChanger() {
+  document.getElementById("genderChangeArea").classList.remove("hidden");
+  document.getElementById("settingsGenderStatus").textContent = "";
+}
+
+function hideGenderChanger() {
+  document.getElementById("genderChangeArea").classList.add("hidden");
 }
 
 /* ESTILOS */
-function chooseStyle(button){
-document.querySelectorAll(".style").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
-selectedStyle=button.dataset.style;
-document.getElementById("favoriteStyle").textContent="✨ "+selectedStyle;
+function chooseStyle(button) {
+  document.querySelectorAll(".style").forEach(b => b.classList.remove("active"));
+  button.classList.add("active");
+
+  selectedStyle = button.dataset.style;
+
+  const favorite = document.getElementById("favoriteStyle");
+  if (favorite) favorite.textContent = "✨ " + selectedStyle;
 }
 
 /* IMÁGENES */
-function previewImage(event){
-const file=event.target.files[0];
-if(!file)return;
-if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
-alert("Selecciona una imagen JPG, PNG o WEBP.");
-event.target.value="";
-return;
-}
-if(file.size>8*1024*1024){
-alert("La imagen debe pesar menos de 8 MB.");
-event.target.value="";
-return;
-}
-selectedImage=file;
-const reader=new FileReader();
-reader.onload=e=>{
-const img=document.getElementById("preview");
-img.src=e.target.result;
-img.classList.remove("hidden");
-};
-reader.readAsDataURL(file);
+function previewImage(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    alert("Selecciona una imagen JPG, PNG o WEBP.");
+    event.target.value = "";
+    return;
+  }
+
+  if (file.size > 8 * 1024 * 1024) {
+    alert("La imagen debe pesar menos de 8 MB.");
+    event.target.value = "";
+    return;
+  }
+
+  selectedImage = file;
+
+  const reader = new FileReader();
+  reader.onload = e => {
+    const preview = document.getElementById("preview");
+    preview.src = e.target.result;
+    preview.classList.remove("hidden");
+  };
+  reader.readAsDataURL(file);
 }
 
 /* CONEXIÓN CON AMORIX AI */
-async function callAI(path,data){
-if(!currentGender)throw new Error("Primero selecciona tu identidad en AMORIX.");
-const response=await fetch(AI_URL+path,{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({...data,gender:currentGender})
-});
-const raw=await response.text();
-let result;
-try{result=JSON.parse(raw);}
-catch{throw new Error("El servidor devolvió una respuesta que no es JSON: "+raw.slice(0,250));}
-if(!response.ok)throw new Error(result.error||result.message||result.details||("Error del servidor: "+response.status));
-if(result.ok===false)throw new Error(result.error||"No se pudo generar la respuesta.");
-return result;
+async function callAI(path, data) {
+  if (!currentGender) {
+    throw new Error("Primero selecciona tu identidad en AMORIX.");
+  }
+
+  const response = await fetch(AI_URL + path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...data, gender: currentGender })
+  });
+
+  const raw = await response.text();
+  let result;
+
+  try {
+    result = JSON.parse(raw);
+  } catch {
+    throw new Error("El servidor devolvió una respuesta que no es JSON.");
+  }
+
+  if (!response.ok) {
+    throw new Error(result.error || result.message || result.details || "Error del servidor: " + response.status);
+  }
+
+  if (result.ok === false) {
+    throw new Error(result.error || "No se pudo generar la respuesta.");
+  }
+
+  return result;
 }
 
 /* EXTRAER TEXTO */
-function extractText(data){
-if(data===null||data===undefined)return "";
-if(typeof data==="string")return data;
-if(Array.isArray(data))return data.map(extractText).filter(Boolean).join("\n");
-const possible=[data.answer,data.reply,data.analysis,data.text,data.response,data.output,data.message,data.result,data.content];
-for(const item of possible){
-if(typeof item==="string"&&item.trim())return item;
-if(item&&typeof item==="object"){const found=extractText(item);if(found)return found;}
-}
-if(data.candidates)return extractText(data.candidates);
-if(data.parts)return extractText(data.parts);
-return "";
+function extractText(data) {
+  if (data === null || data === undefined) return "";
+  if (typeof data === "string") return data;
+
+  if (Array.isArray(data)) {
+    return data.map(extractText).filter(Boolean).join("\n");
+  }
+
+  const possible = [
+    data.answer, data.reply, data.analysis, data.text,
+    data.response, data.output, data.message, data.result, data.content
+  ];
+
+  for (const item of possible) {
+    if (typeof item === "string" && item.trim()) return item;
+
+    if (item && typeof item === "object") {
+      const found = extractText(item);
+      if (found) return found;
+    }
+  }
+
+  if (data.candidates) return extractText(data.candidates);
+  if (data.parts) return extractText(data.parts);
+
+  return "";
 }
 
-function extractThreeReplies(text){
-const lines=String(text||"").split(/\r?\n/);
-const replies={};
-for(const originalLine of lines){
-let line=originalLine.trim().replace(/^[-*]\s+/,"");
-const match=line.match(/^(?:\*\*)?([1-3])[.)]\s+(.+?)(?:\*\*)?$/);
-if(!match)continue;
-const number=Number(match[1]);
-let reply=match[2].replace(/\*\*/g,"").replace(/^["'“”]+|["'“”]+$/g,"").trim();
-if(reply&&!replies[number])replies[number]=reply;
-}
-if(!replies[1]||!replies[2]||!replies[3])return null;
-return["1. "+replies[1],"2. "+replies[2],"3. "+replies[3]].join("\n\n");
+function extractThreeReplies(text) {
+  const lines = String(text || "").split(/\r?\n/);
+  const replies = {};
+
+  for (const originalLine of lines) {
+    const line = originalLine.trim().replace(/^[-*]\s+/, "");
+    const match = line.match(/^(?:\*\*)?([1-3])[.)]\s+(.+?)(?:\*\*)?$/);
+
+    if (!match) continue;
+
+    const number = Number(match[1]);
+    const reply = match[2]
+      .replace(/\*\*/g, "")
+      .replace(/^["'“”]+|["'“”]+$/g, "")
+      .trim();
+
+    if (reply && !replies[number]) replies[number] = reply;
+  }
+
+  if (!replies[1] || !replies[2] || !replies[3]) return null;
+
+  return [
+    "1. " + replies[1],
+    "2. " + replies[2],
+    "3. " + replies[3]
+  ].join("\n\n");
 }
 
-/* MOSTRAR RESULTADOS */
-function displayResult(resultId,statusId,data,kind){
-const answer=extractText(data);
-const el=document.getElementById(resultId);
-if(kind==="captura"||kind==="respuesta"){
-const cleanAnswer=extractThreeReplies(answer);
-if(!cleanAnswer){
-el.classList.add("hidden");
-setStatus(statusId,"⚠️ No se pudieron identificar las tres respuestas. Inténtalo otra vez.");
-return;
+/* RESULTADOS */
+function setStatus(id, message) {
+  document.getElementById(id).textContent = message;
 }
-el.textContent=cleanAnswer;
-el.classList.remove("hidden");
-setStatus(statusId,"❤️ ¡Tus tres respuestas están listas!");
-return;
+
+function displayResult(resultId, statusId, data, kind) {
+  const answer = extractText(data);
+  const element = document.getElementById(resultId);
+
+  if (kind === "captura" || kind === "respuesta") {
+    const cleanAnswer = extractThreeReplies(answer);
+
+    if (!cleanAnswer) {
+      element.classList.add("hidden");
+      setStatus(statusId, "⚠️ No se pudieron identificar las tres respuestas. Inténtalo otra vez.");
+      return;
+    }
+
+    element.textContent = cleanAnswer;
+    element.classList.remove("hidden");
+    setStatus(statusId, "❤️ ¡Tus tres respuestas están listas!");
+    return;
+  }
+
+  if (answer) {
+    element.textContent = answer;
+    element.classList.remove("hidden");
+    setStatus(statusId, "❤️ " + kind + " completado.");
+  } else {
+    element.textContent = "No se encontró texto en la respuesta del servidor.";
+    element.classList.remove("hidden");
+    setStatus(statusId, "⚠️ La respuesta necesita revisión.");
+  }
 }
-if(answer){
-el.textContent=answer;
-el.classList.remove("hidden");
-setStatus(statusId,"❤️ "+kind+" completado.");
-}else{
-el.textContent="No se encontró texto en la respuesta del servidor.";
-el.classList.remove("hidden");
-setStatus(statusId,"⚠️ La respuesta necesita revisión.");
+
+function setLoading(buttonId, statusId, message) {
+  const button = document.getElementById(buttonId);
+  button.disabled = true;
+  button.style.opacity = ".6";
+  setStatus(statusId, message);
 }
-}
-function setStatus(id,message){document.getElementById(id).textContent=message;}
-function setLoading(buttonId,statusId,message){
-const button=document.getElementById(buttonId);
-button.disabled=true;
-button.style.opacity=".6";
-setStatus(statusId,message);
-}
-function finishLoading(buttonId){
-const button=document.getElementById(buttonId);
-button.disabled=false;
-button.style.opacity="1";
+
+function finishLoading(buttonId) {
+  const button = document.getElementById(buttonId);
+  button.disabled = false;
+  button.style.opacity = "1";
 }
 
 /* MODO SOLO */
-async function sendSolo(){
-const message=document.getElementById("soloMessage").value.trim();
-if(!message){alert("Escribe un mensaje primero.");return;}
-document.getElementById("soloResult").classList.add("hidden");
-setLoading("soloButton","soloStatus","✨ Creando tus tres respuestas...");
-try{
-const data=await callAI("/api/chat",{message,style:selectedStyle});
-displayResult("soloResult","soloStatus",data,"respuesta");
-}catch(error){setStatus("soloStatus","Error: "+error.message);}
-finally{finishLoading("soloButton");}
+async function sendSolo() {
+  const message = document.getElementById("soloMessage").value.trim();
+
+  if (!message) {
+    alert("Escribe un mensaje primero.");
+    return;
+  }
+
+  document.getElementById("soloResult").classList.add("hidden");
+  setLoading("soloButton", "soloStatus", "✨ Creando tus tres respuestas...");
+
+  try {
+    const data = await callAI("/api/chat", {
+      message,
+      style: selectedStyle
+    });
+
+    displayResult("soloResult", "soloStatus", data, "respuesta");
+  } catch (error) {
+    setStatus("soloStatus", "Error: " + error.message);
+  } finally {
+    finishLoading("soloButton");
+  }
 }
 
 /* MODO PARTNER */
-async function sendPartner(){
-const message=document.getElementById("partnerMessage").value.trim();
-if(!message){alert("Escribe lo que quieres decir.");return;}
-const name=document.getElementById("partnerName").value.trim();
-document.getElementById("partnerResult").classList.add("hidden");
-setLoading("partnerButton","partnerStatus","💗 Preparando tus respuestas...");
-try{
-const data=await callAI("/api/chat",{
-message:"Ayúdame a escribir un mensaje para "+(name||"mi persona especial")+". "+message,
-style:"Romántica"
-});
-displayResult("partnerResult","partnerStatus",data,"respuesta");
-}catch(error){setStatus("partnerStatus","Error: "+error.message);}
-finally{finishLoading("partnerButton");}
+async function sendPartner() {
+  const message = document.getElementById("partnerMessage").value.trim();
+
+  if (!message) {
+    alert("Escribe lo que quieres decir.");
+    return;
+  }
+
+  const name = document.getElementById("partnerName").value.trim();
+
+  document.getElementById("partnerResult").classList.add("hidden");
+  setLoading("partnerButton", "partnerStatus", "💗 Preparando tus respuestas...");
+
+  try {
+    const data = await callAI("/api/chat", {
+      message: "Ayúdame a escribir un mensaje para " +
+        (name || "mi persona especial") + ". " + message,
+      style: "Romántica"
+    });
+
+    displayResult("partnerResult", "partnerStatus", data, "respuesta");
+  } catch (error) {
+    setStatus("partnerStatus", "Error: " + error.message);
+  } finally {
+    finishLoading("partnerButton");
+  }
 }
 
 /* DREAMS: ABRIR PERSONAJE */
-function openDreamChat(id){
-const character=DREAM_CHARACTERS[id];
-if(!character)return;
-selectedDreamCharacter=character;
-dreamHistory=[];
-document.getElementById("dreamGallery").classList.add("hidden");
-document.getElementById("dreamChatView").classList.remove("hidden");
-document.getElementById("dreamChatAvatar").src=character.photo;
-document.getElementById("dreamChatName").textContent=character.name;
-document.getElementById("dreamChatMessages").innerHTML="";
-document.getElementById("dreamChatStatus").textContent="";
-document.getElementById("dreamChatInput").value="";
+function openDreamChat(id) {
+  const character = DREAM_CHARACTERS[id];
+  if (!character) return;
 
-addDreamBubble("received","¡Hola! 💗 Soy "+character.name+". Me alegra que estés aquí. ¿Cómo estás?");
-dreamHistory.push({role:"assistant",content:"¡Hola! Soy "+character.name+". Me alegra que estés aquí. ¿Cómo estás?"});
+  selectedDreamCharacter = character;
+  dreamHistory = [];
 
-window.scrollTo({top:0,behavior:"smooth"});
-setTimeout(()=>document.getElementById("dreamChatInput").focus(),150);
+  document.getElementById("dreamGallery").classList.add("hidden");
+  document.getElementById("dreamChatView").classList.remove("hidden");
+  document.getElementById("dreamChatAvatar").src = character.photo;
+  document.getElementById("dreamChatName").textContent = character.name;
+  document.getElementById("dreamChatMessages").innerHTML = "";
+  document.getElementById("dreamChatStatus").textContent = "";
+  document.getElementById("dreamChatInput").value = "";
+
+  const greeting = "¡Hola! 💗 Soy " + character.name + ". Me alegra que estés aquí. ¿Cómo estás?";
+
+  addDreamBubble("received", greeting);
+  dreamHistory.push({ role: "assistant", content: greeting });
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  setTimeout(() => document.getElementById("dreamChatInput").focus(), 150);
 }
 
 /* DREAMS: VOLVER A GALERÍA */
-function backToDreamGallery(){
-if(dreamSending){
-setStatus("dreamChatStatus","Espera a que termine la respuesta antes de cambiar de personaje.");
-return;
-}
-selectedDreamCharacter=null;
-dreamHistory=[];
-document.getElementById("dreamChatView").classList.add("hidden");
-document.getElementById("dreamGallery").classList.remove("hidden");
-document.getElementById("dreamChatMessages").innerHTML="";
-document.getElementById("dreamChatInput").value="";
-document.getElementById("dreamChatStatus").textContent="";
+function backToDreamGallery() {
+  if (dreamSending) {
+    setStatus("dreamChatStatus", "Espera a que termine la respuesta antes de cambiar de personaje.");
+    return;
+  }
+
+  selectedDreamCharacter = null;
+  dreamHistory = [];
+
+  document.getElementById("dreamChatView").classList.add("hidden");
+  document.getElementById("dreamGallery").classList.remove("hidden");
+  document.getElementById("dreamChatMessages").innerHTML = "";
+  document.getElementById("dreamChatInput").value = "";
+  document.getElementById("dreamChatStatus").textContent = "";
 }
 
 /* DREAMS: BURBUJAS */
-function addDreamBubble(type,message){
-const container=document.getElementById("dreamChatMessages");
-const bubble=document.createElement("div");
-bubble.className="dream-chat-bubble "+type;
+function addDreamBubble(type, message) {
+  const container = document.getElementById("dreamChatMessages");
+  const bubble = document.createElement("div");
+  bubble.className = "dream-chat-bubble " + type;
 
-const text=document.createElement("span");
-text.textContent=message;
-bubble.appendChild(text);
+  const text = document.createElement("span");
+  text.textContent = message;
+  bubble.appendChild(text);
 
-const time=document.createElement("span");
-time.className="dream-chat-time";
-time.textContent=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
-bubble.appendChild(time);
+  const time = document.createElement("span");
+  time.className = "dream-chat-time";
+  time.textContent = new Date().toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit"
+  });
 
-container.appendChild(bubble);
-container.scrollTop=container.scrollHeight;
+  bubble.appendChild(time);
+  container.appendChild(bubble);
+  container.scrollTop = container.scrollHeight;
 }
 
-/* DREAMS: ENVIAR MENSAJE A GEMINI */
-async function sendDreamMessage(){
-if(dreamSending)return;
-if(!selectedDreamCharacter){
-setStatus("dreamChatStatus","Selecciona un personaje primero.");
-return;
-}
+/* DREAMS: ENVIAR MENSAJE */
+async function sendDreamMessage() {
+  if (dreamSending) return;
 
-const input=document.getElementById("dreamChatInput");
-const message=input.value.trim();
-if(!message)return;
+  if (!selectedDreamCharacter) {
+    setStatus("dreamChatStatus", "Selecciona un personaje primero.");
+    return;
+  }
 
-if(!currentGender){
-setStatus("dreamChatStatus","Tu identidad no está configurada.");
-return;
-}
+  const input = document.getElementById("dreamChatInput");
+  const message = input.value.trim();
 
-dreamSending=true;
-input.value="";
-document.getElementById("dreamChatSend").disabled=true;
-document.getElementById("dreamChatTyping").classList.remove("hidden");
-setStatus("dreamChatStatus","");
+  if (!message) return;
 
-addDreamBubble("sent",message);
-dreamHistory.push({role:"user",content:message});
+  if (!currentGender) {
+    setStatus("dreamChatStatus", "Tu identidad no está configurada.");
+    return;
+  }
 
-try{
-const character=selectedDreamCharacter;
+  dreamSending = true;
+  input.value = "";
 
-/* Se envía el contexto de la conversación al backend.
-   Se conservan los últimos mensajes para continuar el diálogo. */
-const recentHistory=dreamHistory.slice(-12);
-const conversation=recentHistory.map(item=>
-(item.role==="user"?"Usuario: ":""+character.name+": ")+item.content
-).join("\n");
+  document.getElementById("dreamChatSend").disabled = true;
+  document.getElementById("dreamChatTyping").classList.remove("hidden");
+  setStatus("dreamChatStatus", "");
 
-const prompt=
-character.personality+
-"\nEstás participando en una conversación ficticia de AMORIX DREAMS."+
-"\nResponde directamente al último mensaje del usuario."+
-"\nMantén la personalidad del personaje y recuerda el contexto."+
-"\nResponde en el mismo idioma que utiliza el usuario."+
-"\nNo digas que eres una persona real ni afirmes tener sentimientos reales."+
-"\nEscribe de manera natural, cercana y breve, como en un chat."+
-"\nNo uses listas ni explicaciones fuera de la conversación."+
-"\n\nHistorial reciente:\n"+conversation+
-"\n\nContinúa la conversación con una respuesta de "+character.name+".";
+  addDreamBubble("sent", message);
+  dreamHistory.push({ role: "user", content: message });
 
-const data=await callAI("/api/chat",{
-mode:"dreams",
-message:prompt,
-style:"Natural y cariñosa"
-});
+  try {
+    const character = selectedDreamCharacter;
+    const recentHistory = dreamHistory.slice(-12);
 
-const answer=extractText(data);
-if(!answer)throw new Error("No se recibió una respuesta del personaje.");
+    const conversation = recentHistory.map(item =>
+      (item.role === "user" ? "Usuario: " : character.name + ": ") + item.content
+    ).join("\n");
 
-addDreamBubble("received",answer);
-dreamHistory.push({role:"assistant",content:answer});
+    const prompt =
+      character.personality +
+      "\nEstás participando en una conversación ficticia de AMORIX DREAMS." +
+      "\nResponde directamente al último mensaje del usuario." +
+      "\nMantén la personalidad del personaje y recuerda el contexto." +
+      "\nResponde en el mismo idioma que utiliza el usuario." +
+      "\nNo digas que eres una persona real ni afirmes tener sentimientos reales." +
+      "\nEscribe de manera natural, cercana y breve, como en un chat." +
+      "\nNo uses listas ni explicaciones fuera de la conversación." +
+      "\n\nHistorial reciente:\n" + conversation +
+      "\n\nContinúa la conversación con una respuesta de " + character.name + ".";
 
-/* Limitar el historial en memoria */
-if(dreamHistory.length>20)dreamHistory=dreamHistory.slice(-20);
+    const data = await callAI("/api/chat", {
+      mode: "dreams",
+      message: prompt,
+      style: "Natural y cariñosa"
+    });
 
-}catch(error){
-setStatus("dreamChatStatus","No se pudo enviar el mensaje: "+error.message);
-dreamHistory.pop();
-addDreamBubble("received","Lo siento, tuve un pequeño problema al responder. ¿Puedes intentarlo otra vez? 💗");
-}finally{
-dreamSending=false;
-document.getElementById("dreamChatTyping").classList.add("hidden");
-document.getElementById("dreamChatSend").disabled=false;
-input.focus();
-}
+    const answer = extractText(data);
+    if (!answer) throw new Error("No se recibió una respuesta del personaje.");
+
+    addDreamBubble("received", answer);
+    dreamHistory.push({ role: "assistant", content: answer });
+
+    if (dreamHistory.length > 20) dreamHistory = dreamHistory.slice(-20);
+  } catch (error) {
+    setStatus("dreamChatStatus", "No se pudo enviar el mensaje: " + error.message);
+    dreamHistory.pop();
+    addDreamBubble("received", "Lo siento, tuve un pequeño problema al responder. ¿Puedes intentarlo otra vez? 💗");
+  } finally {
+    dreamSending = false;
+    document.getElementById("dreamChatTyping").classList.add("hidden");
+    document.getElementById("dreamChatSend").disabled = false;
+    input.focus();
+  }
 }
 
 /* ENTER PARA ENVIAR */
-document.getElementById("dreamChatInput").addEventListener("keydown",function(event){
-if(event.key==="Enter"){
-event.preventDefault();
-sendDreamMessage();
-}
+document.getElementById("dreamChatInput").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    sendDreamMessage();
+  }
 });
 
 /* ANALIZAR CAPTURA */
-async function analyzeScreenshot(){
-if(!selectedImage){alert("Primero selecciona una captura.");return;}
-document.getElementById("imageResult").classList.add("hidden");
-setLoading("analyzeButton","imageStatus","💗 Preparando tus tres respuestas...");
-try{
-const base64=await new Promise((resolve,reject)=>{
-const reader=new FileReader();
-reader.onload=()=>resolve(reader.result);
-reader.onerror=()=>reject(new Error("No se pudo leer la imagen."));
-reader.readAsDataURL(selectedImage);
-});
-const data=await callAI("/api/analyze",{
-imageBase64:base64,
-mimeType:selectedImage.type,
-style:selectedStyle
-});
-displayResult("imageResult","imageStatus",data,"captura");
-}catch(error){setStatus("imageStatus","Error: "+error.message);}
-finally{finishLoading("analyzeButton");}
+async function analyzeScreenshot() {
+  if (!selectedImage) {
+    alert("Primero selecciona una captura.");
+    return;
+  }
+
+  document.getElementById("imageResult").classList.add("hidden");
+  setLoading("analyzeButton", "imageStatus", "💗 Preparando tus tres respuestas...");
+
+  try {
+    const base64 = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error("No se pudo leer la imagen."));
+      reader.readAsDataURL(selectedImage);
+    });
+
+    const data = await callAI("/api/analyze", {
+      imageBase64: base64,
+      mimeType: selectedImage.type,
+      style: selectedStyle
+    });
+
+    displayResult("imageResult", "imageStatus", data, "captura");
+  } catch (error) {
+    setStatus("imageStatus", "Error: " + error.message);
+  } finally {
+    finishLoading("analyzeButton");
+  }
 }
 
 /* CORAZONES DECORATIVOS */
-for(let i=0;i<16;i++){
-const heart=document.createElement("div");
-heart.className="floating";
-heart.textContent=["♡","♥","💗","✧"][i%4];
-heart.style.left=Math.random()*100+"%";
-heart.style.fontSize=(15+Math.random()*22)+"px";
-heart.style.animationDuration=(9+Math.random()*12)+"s";
-heart.style.animationDelay=(-Math.random()*15)+"s";
-document.body.appendChild(heart);
+for (let i = 0; i < 16; i++) {
+  const heart = document.createElement("div");
+  heart.className = "floating";
+  heart.textContent = ["♡", "♥", "💗", "✧"][i % 4];
+  heart.style.left = Math.random() * 100 + "%";
+  heart.style.fontSize = (15 + Math.random() * 22) + "px";
+  heart.style.animationDuration = (9 + Math.random() * 12) + "s";
+  heart.style.animationDelay = (-Math.random() * 15) + "s";
+  document.body.appendChild(heart);
 }
+</script>
+</body>
+</html>
+
+
+/* INICIAR */
+
+initializeAuth();
+
 </script>
 </body>
 </html>
