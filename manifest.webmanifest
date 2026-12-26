@@ -1,0 +1,13 @@
+{
+  "background_color": "#0b060f",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "AMORIX - Tu Asistente para Ligar",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "AMORIX",
+  "start_url": "/",
+  "theme_color": "#100610",
+  "id": "amorix-app",
+  "description": "AMORIX es tu asistente inteligente para ligar, analizar conversaciones y crear respuestas con inteligencia artificial."
+}
