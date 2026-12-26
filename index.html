@@ -543,6 +543,29 @@ button:disabled{cursor:not-allowed;opacity:.6}
 <h2>🌎 Idioma</h2>
 <p class="subtitle">Puedes escribirle a AMORIX en español o inglés.</p>
 </div>
+<div class="panel">
+<h2>📲 Descargar AMORIX</h2>
+<p class="subtitle">Instala AMORIX en tu dispositivo para tenerlo siempre a mano.</p>
+<a href="https://github.com/aquinokelvin75-sys/AMORIX/raw/refs/heads/main/AMORIX.apk"
+   download
+   class="main-btn"
+   style="display:block;text-align:center;text-decoration:none;">
+  📲 Descargar AMORIX para Android
+</a>
+<button type="button" class="main-btn" onclick="document.getElementById('iosInstallHelp').classList.toggle('hidden')">
+  🍎 Cómo instalar AMORIX en iPhone
+</button>
+<div id="iosInstallHelp" class="result hidden">
+  <strong>Instalar AMORIX en la pantalla de inicio:</strong>
+  <ol style="text-align:left;line-height:1.8;padding-left:22px;">
+    <li>Abre AMORIX en <strong>Safari</strong>.</li>
+    <li>Toca el botón <strong>Compartir</strong> (cuadrado con una flecha hacia arriba).</li>
+    <li>Selecciona <strong>Añadir a pantalla de inicio</strong>.</li>
+    <li>Toca <strong>Añadir</strong>.</li>
+  </ol>
+  El icono de AMORIX aparecerá en la pantalla de inicio de tu iPhone. 💗
+</div>
+</div>
 </section>
 </main>
 
@@ -1447,15 +1470,6 @@ if ("serviceWorker" in navigator) {
 </script>});
 }
 </script>
-
-<!-- BOTÓN DE DESCARGA AMORIX -->
-<a
-  href="https://github.com/aquinokelvin75-sys/AMORIX/raw/refs/heads/main/AMORIX.apk"
-  download
-  style="position:fixed;bottom:20px;right:20px;z-index:9999;background:linear-gradient(90deg,#ff2d91,#a855f7);color:white;padding:15px 22px;border-radius:30px;text-decoration:none;font-weight:bold;box-shadow:0 0 20px #ff2d91;"
->
-  📲 Descargar AMORIX para Android
-</a>
 
 </body>
 </html>
